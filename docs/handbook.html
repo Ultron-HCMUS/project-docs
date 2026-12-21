@@ -348,6 +348,7 @@ Mọi người xem giúp mình ghi đúng ý chưa, có gì thiếu cứ trả l
 <li><strong>Đã hiểu nhưng còn khác ý.</strong> Cứ nêu cả hai cách nghĩ để bàn khi họp. Ví dụ “Mình nghiêng về hỏi lại, còn Phát nghĩ có thể dùng quyền đã cấp. Hai ví dụ này đủ để tụi mình thử rồi.”</li>
 </ul>
 <p>Khi dùng Approve trên PR chính, <strong>5/5</strong> cho biết năm bạn còn lại xác nhận đã đọc và thấy bản đó đủ để bàn. Góp ý cho một phần vẫn khác với việc xem hết bản chung. Nếu có thay đổi ảnh hưởng đến cách hiểu, báo lại để mọi người xem. Những PR phụ có thể nhờ người phù hợp xem theo nội dung. Đừng suy ra nhóm đã chọn phương án nào từ số lượt duyệt.</p>
+<p><a href="#merge-rules">Quy tắc gộp vào <code>main</code></a> yêu cầu PR có ít nhất một người khác duyệt và các luồng review được giải quyết. Khi phần thay đổi được sửa, cần duyệt lại. GitHub không tự kiểm tra mốc 5/5 của buổi họp.</p>
 <h2 id="hoan-tat">4. Trong và sau buổi họp</h2>
 <p>Người chủ trì mở bản cả nhóm đã xem và dẫn thẳng vào câu hỏi còn khác ý. Cả nhóm thử các ví dụ, trao đổi và quyết định phần đã đủ căn cứ. Câu nào còn vướng thì thống nhất cách tìm hiểu tiếp. Trước khi tan họp, nhắc lại kết quả và xem ai nhận buổi tới.</p>
 <p>Sau họp, người chủ trì <strong>đính kèm biên bản trong bình luận trên PR đã dùng để họp</strong>, hoặc dẫn tới tệp đầy đủ nếu đã lưu trong repo. Mời cả nhóm kiểm tra xem có thiếu hoặc ghi sai ý nào không. Dán link bình luận vào Issue ban đầu, cập nhật tiêu đề và mô tả, giữ lời giao ban đầu. Bàn giao phần còn mở rồi đóng Issue.</p>
@@ -376,18 +377,37 @@ Mọi người xem giúp mình ghi đúng ý chưa, có gì thiếu cứ trả l
 <p>Trong gói mẫu, giải nén cả thư mục rồi mở trang chính <code>examples/meetings/issue-10/agenda/index.html</code>. Từ đó có thể xem hai cách trả lời và hình minh họa. Mở biên bản minh họa <code>minutes/summary.html</code> để xem cách ghi điều đã thống nhất, câu còn mở và hướng tiếp theo.</p>
 <h2>Tìm lại sau họp</h2>
 <p>Gửi biên bản trong bình luận trên PR chính. Nếu biên bản là một trang HTML phụ thuộc nhiều tệp, có thể dẫn tới bản đầy đủ trong repo. Đưa link bình luận vào Issue để lần sau tìm theo chủ đề là thấy cả tài liệu và kết quả. <a href="#close-issue">Xem mẫu cập nhật Issue</a>.</p>
-<div class="next"><a href="#tai-lieu">↑ Đầu trang</a><a href="#mau">Mẫu dùng ngay →</a></div></article><article id="mau"><div class="micro">SAO CHÉP VÀ ĐIỀN THÔNG TIN</div><h1>Mẫu dùng trên GitHub</h1><div class="toc"><a href="#khung">Issue và PR</a><a href="#hoso">Tệp tài liệu</a><a href="#y-kien">Bình luận mẫu</a></div><h2 id="khung">Tạo Issue và Pull Request</h2><p>Mở một mẫu để sao chép các ý cần có. Bạn có thể dùng HTML, slide, PDF hoặc bất kỳ định dạng dễ xem nào. Với mẫu Issue và PR, đưa dòng đầu vào tiêu đề, rồi thay các gợi ý còn lại bằng nội dung của nhóm. Khi chưa có repo, có thể dùng ngay phần này để ghi nội dung buổi họp.</p><details id="hop-tuan"><summary>Issue · Chuẩn bị buổi họp tiếp theo</summary><pre><code>[Meeting] Prepare the agenda for Sunday
+<div class="next"><a href="#tai-lieu">↑ Đầu trang</a><a href="#mau">Mẫu dùng ngay →</a></div></article><article id="mau"><div class="micro">SAO CHÉP VÀ ĐIỀN THÔNG TIN</div><h1>Mẫu dùng trên GitHub</h1><div class="toc"><a href="#khung">Issue và PR</a><a href="#hoso">Tệp tài liệu</a><a href="#y-kien">Bình luận mẫu</a></div><h2 id="khung">Tạo Issue và Pull Request</h2><p>Chọn ví dụ gần với việc đang làm. Dòng đầu là tiêu đề. Sửa nội dung theo tình huống của bạn và bỏ các phần không cần. Bạn cũng có thể mở Issue trống. <a href="#sub-issues">Xem cách tạo Issue con</a>.</p><details id="hop-tuan"><summary>Issue · Chuẩn bị buổi họp tiếp theo <code>meeting</code></summary><pre><code>[Meeting] Prepare the agenda for Sunday
 
-Buổi tới · [ngày, giờ]
-Hôm nay nhóm vừa chốt […].
-[…] nhận soạn tài liệu và dẫn buổi sau. Cả sáu cùng theo dõi và góp ý cho nhau.
-Nhánh […] · PR […] · Mở tệp […]</code></pre></details><details id="de-xuat"><summary>Issue · Một câu hỏi cần tìm hiểu</summary><pre><code>[Research] Compare options for sharing availability
+## Nhóm đã đi tới đâu? Buổi tới ai chủ trì?
+Nhóm đã rõ yêu cầu đề bài. Vỹ nhận chuẩn bị và dẫn buổi tới.
 
-## Bạn đang vướng chỗ nào?
-Nêu tình huống, vì sao nó đáng bàn và điều bạn muốn mọi người góp ý. Thêm link liên quan nếu có.</code></pre></details><details id="cong-viec"><summary>Issue · Việc tài liệu hoặc task con</summary><pre><code>[Docs] Add a diagram for pending invitations
+## Mọi người cùng xem gì?
+Nên bàn kiến trúc ngay hay thử một lần hẹn lịch trước?</code></pre></details><details id="task"><summary>Issue · Theo dõi một việc <code>task</code></summary><pre><code>[Task] Check the sample meeting files offline
 
-## Bạn đang chuẩn bị phần nào?
-Ghi ngắn gọn việc cần làm, phần liên quan và nơi mọi người có thể xem hoặc góp ý.</code></pre></details><details id="pr"><summary>PR · Từ bản đầu đến khi xin duyệt</summary><pre><code>[Meeting] Draft the agenda for Sunday
+## Mình cần làm gì?
+Thử mở bộ tài liệu họp trên máy khác khi không có mạng.
+
+## Làm xong thì xem kết quả ở đâu?
+Mở trang chính, thử hình và các liên kết nội bộ rồi báo chỗ bị lỗi.</code></pre></details><details id="de-xuat"><summary>Issue · Tìm hiểu một câu hỏi <code>research</code></summary><pre><code>[Research] Compare ways to share availability
+
+## Bạn đang muốn làm rõ điều gì?
+Khi một người nói riêng là bận, Ultron được báo gì cho cả nhóm?
+
+## Tìm hiểu bằng cách nào?
+So sánh hai trường hợp có và chưa được phép báo bận.</code></pre></details><details id="proposal"><summary>Issue · Đề xuất một hướng đi <code>proposal</code></summary><pre><code>[Proposal] Try a scheduling scenario before choosing an architecture
+
+## Bạn đề xuất gì và vì sao?
+Thử một lần hẹn bữa tối trước để biết Ultron cần nhớ gì.
+
+## Bạn muốn nghe ý kiến ở điểm nào?
+Thử một tình huống như vậy đã đủ để so sánh kiến trúc chưa?</code></pre></details><details id="cong-viec"><summary>Issue · Viết hoặc sửa tài liệu <code>documentation</code></summary><pre><code>[Docs] Add a diagram for pending invitations
+
+## Tài liệu nào cần bổ sung hoặc sửa?
+Bổ sung sơ đồ ở mục Đổi phiên.
+
+## Bạn muốn người đọc hiểu thêm điều gì?
+Cho thấy điều gì xảy ra với lời mời thứ hai khi người dùng xác nhận lời mời thứ nhất.</code></pre></details><details id="pr"><summary>PR · Từ bản đầu đến khi xin duyệt</summary><pre><code>[Meeting] Draft the agenda for Sunday
 
 Refs #[số Issue nếu có]
 
@@ -556,8 +576,55 @@ Còn mở […] · Người nhận […] · Hẹn […]
 Hướng tiếp theo […] · Issue buổi tới […]
 </code></pre>
 <p>Dán link bình luận có biên bản vào Issue. Sửa tiêu đề và mô tả theo <a href="#close-issue">mẫu đóng Issue</a>. Giữ lại phần giao ban đầu.</p>
-<div class="next"><a href="#mau">↑ Đầu trang</a><a href="#github">Dùng GitHub →</a></div></article><article id="github"><div class="micro">ISSUE  /  PULL REQUEST</div><h1>Cả nhóm trao đổi trên GitHub thế nào?</h1><p>Ví dụ Vỹ nhận buổi tới ở #10 và mở PR #14. Thay các số này bằng số thật khi dùng. Nhóm có thể mở thêm task và PR tùy công việc phát sinh.</p>
-<h2>Khi vừa nhận việc</h2>
+<div class="next"><a href="#mau">↑ Đầu trang</a><a href="#github">Dùng GitHub →</a></div></article><article id="github"><div class="micro">ISSUE  /  PULL REQUEST</div><h1>Cả nhóm trao đổi trên GitHub thế nào?</h1><div class="toc"><a href="#issue-kinds">Nhãn và mẫu</a><a href="#sub-issues">Issue con</a><a href="#merge-rules">Điều kiện gộp</a><a href="#khung">Mẫu để sao chép</a></div><p>Ví dụ Vỹ nhận buổi tới ở #10 và mở PR #14. Thay các số này bằng số thật khi dùng. Nhóm có thể mở thêm task và PR tùy công việc phát sinh.</p>
+<h2 id="issue-kinds">Mở Issue cho việc gì?</h2>
+<p>Có thể mở Issue bất kỳ lúc nào, kể cả khi chưa có buổi họp. Chọn mẫu gần với việc đang làm hoặc dùng <strong>Blank issue</strong> nếu chỉ cần vài dòng. Các ô gợi ý đều có thể bỏ qua.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Mình cần làm gì?</th>
+<th>Mẫu để bắt đầu</th>
+<th>Nhãn gắn sẵn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-th="Mình cần làm gì?">Chuẩn bị slide, đề cương và nội dung cả nhóm sẽ bàn</td>
+<td data-th="Mẫu để bắt đầu">Chuẩn bị buổi họp tiếp theo</td>
+<td data-th="Nhãn gắn sẵn"><code>meeting</code></td>
+</tr>
+<tr>
+<td data-th="Mình cần làm gì?">Theo dõi một việc cụ thể, độc lập hoặc thuộc một việc lớn hơn</td>
+<td data-th="Mẫu để bắt đầu">Theo dõi một việc</td>
+<td data-th="Nhãn gắn sẵn"><code>task</code></td>
+</tr>
+<tr>
+<td data-th="Mình cần làm gì?">Tìm nguồn, kiểm tra giả định, so sánh các lựa chọn</td>
+<td data-th="Mẫu để bắt đầu">Tìm hiểu một câu hỏi</td>
+<td data-th="Nhãn gắn sẵn"><code>research</code></td>
+</tr>
+<tr>
+<td data-th="Mình cần làm gì?">Có một hướng muốn cả nhóm phản biện trước khi chọn</td>
+<td data-th="Mẫu để bắt đầu">Đề xuất một hướng đi</td>
+<td data-th="Nhãn gắn sẵn"><code>proposal</code></td>
+</tr>
+<tr>
+<td data-th="Mình cần làm gì?">Viết hoặc sửa tài liệu, bổ sung hình hay ví dụ</td>
+<td data-th="Mẫu để bắt đầu">Viết hoặc sửa tài liệu</td>
+<td data-th="Nhãn gắn sẵn"><code>documentation</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Ba nhãn còn lại có thể thêm khi cần. Dùng <code>blocked</code> khi đang chờ thông tin, quyền truy cập hoặc một việc khác. Ghi ngắn gọn đang chờ gì, gỡ nhãn khi làm tiếp được. Dùng <code>minutes</code> cho biên bản và <code>decision</code> khi đã có kết luận kèm nguồn. Ví dụ, nhóm có thể ghi kết luận ngay trên Issue đề xuất rồi đổi nhãn từ <code>proposal</code> sang <code>decision</code>.</p>
+<h2 id="sub-issues">Khi nào nên tách Issue con?</h2>
+<p>Nếu chỉ cần hỏi hoặc sửa nhanh, cứ bình luận tại chỗ. Nếu một phần có kết quả riêng cần theo dõi, có thể tách ra. <strong>Issue con dùng được cho mọi loại việc.</strong> Một việc độc lập không cần Issue cha.</p>
+<p>Ví dụ #10 là buổi họp về quyền chia sẻ. Phúc muốn thử xem khi người dùng đổi phiên, Ultron có nhầm hai lời mời không. Phúc có thể mở một Issue nghiên cứu riêng, gắn vào #10 rồi dẫn lại kết quả trên PR chuẩn bị buổi họp.</p>
+<ul>
+<li><strong>Tạo mới</strong> — Trong Issue cha, chọn <strong>Create sub-issue</strong>.</li>
+<li><strong>Gắn việc đã có</strong> — Mở menu cạnh <strong>Create sub-issue</strong>, chọn <strong>Add existing issue</strong>. Cách này cũng dùng được khi muốn mở bằng một mẫu trước rồi mới gắn vào Issue cha.</li>
+</ul>
+<p>Có thể tách tiếp nếu cần. Không cần thêm nhãn để đánh dấu việc con. <a href="https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/adding-sub-issues" rel="noreferrer" target="_blank">Xem hướng dẫn Issue con của GitHub</a>.</p>
+<h2>Khi nhận chuẩn bị một buổi họp</h2>
 <ol>
 <li>Tạo Issue, chọn người chủ trì. Chỉ cần vài dòng về điều vừa chốt, chỗ còn bí và lịch nếu đã biết.</li>
 <li>Từ <code>main</code>, tạo nhánh như <code>issue-10</code>, thêm bản đầu rồi đẩy lên. <a href="https://docs.github.com/en/pull-requests/how-tos/create-pull-requests/creating-a-pull-request" rel="noreferrer" target="_blank">Mở PR</a> vào <code>main</code>. Bản đầu có thể chỉ là mục tiêu và vài câu hỏi.</li>
@@ -571,11 +638,13 @@ Hướng tiếp theo […] · Issue buổi tới […]
 <li><strong>Comment</strong> để hỏi hoặc góp ý. <strong>Request changes</strong> khi cần sửa trước khi dùng. <strong>Approve</strong> trên PR đề cương khi đã đọc và thấy đủ nội dung để đem ra bàn. Nếu chưa rõ, cứ nói chỗ còn vướng để cùng gỡ.</li>
 </ul>
 <p>Các bạn có thể xem cách nhóm từng trao đổi qua nhiều vòng ở <a href="https://github.com/2609-AWAD-23-3/leetkob/issues/177" rel="noreferrer" target="_blank">Issue #177</a> và <a href="https://github.com/2609-AWAD-23-3/leetkob/pull/178" rel="noreferrer" target="_blank">PR #178 của LeeTKOB</a>.</p>
+<h2 id="merge-rules">Khi nào được gộp vào main?</h2>
+<p><a href="https://github.com/Ultron-HCMUS/project-docs/rules/30152278" rel="noreferrer" target="_blank">Quy tắc Protect main</a> áp dụng cho cả admin. Thay đổi đi qua PR, cần ít nhất <strong>một người khác Approve</strong> và phải giải quyết các luồng review còn mở. Khi phần thay đổi trên PR được sửa, GitHub bỏ lượt duyệt cũ để mọi người xem lại bản mới. Nhánh <code>main</code> được bảo vệ khỏi force-push và xóa.</p>
+<p><strong>5/5 cho đề cương</strong> giúp nhóm biết năm bạn còn lại đã sẵn sàng tham gia bàn. GitHub không tự kiểm tra mốc này. Một PR sửa lỗi chính tả vẫn cần một người khác duyệt, còn phương án của đồ án do cả nhóm quyết định khi họp.</p>
 <h2>Sau họp, gửi biên bản ở đâu?</h2>
 <p>Mở lại PR chính, vào <strong>Conversation</strong> và <a href="https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/attaching-files" rel="noreferrer" target="_blank">đính kèm biên bản trong bình luận</a>. Có thể kéo tệp PDF vào ô bình luận hoặc dán link tới bản đã lưu. Nếu PR đã merge mà phần trao đổi vẫn mở, cứ gửi bình luận tại đó. Nếu cuộc trao đổi bị khóa, đặt biên bản ở Issue để cả nhóm đọc được và dẫn lại trên PR khi có thể.</p>
 <p>Kiểm tra tệp mở được, sao chép link bình luận về Issue, bổ sung kết quả và hướng đi tiếp. <a href="#close-issue">Xem mẫu sau họp</a>.</p>
-<h2>Khi đưa bộ tài liệu lên GitHub</h2>
-<p>Đặt nội dung của bộ tài liệu ở gốc repo, gồm cả thư mục <code>.github/</code>. Nếu repo đã có mẫu, đối chiếu và giữ lại phần nhóm đang dùng. <a href="#pr">Mẫu PR</a> và các mẫu Issue chỉ giúp soạn nhanh. Mọi người có thể dùng ngay cách làm này với tính năng bình luận và review sẵn có.</p>
+<p><a href="https://github.com/Ultron-HCMUS/project-docs/labels" rel="noreferrer" target="_blank">Mở danh sách nhãn</a> · <a href="#pr">Mẫu PR</a> · <a href="#y-kien">Mẫu trao đổi</a></p>
 <div class="next"><a href="#github">↑ Đầu trang</a><a href="#bat-dau">Tổng quan →</a></div></article></main>
 <div id="toast" role="status"></div><dialog id="manual"><strong>Chọn và sao chép nội dung bên dưới</strong><textarea readonly aria-label="Nội dung cần sao chép"></textarea><form method="dialog"><button class="button">Đóng</button></form></dialog>
 <script>const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
