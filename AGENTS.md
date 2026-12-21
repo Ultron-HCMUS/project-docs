@@ -20,4 +20,18 @@ Dùng bối cảnh được chia sẻ cho công việc đang làm. Đọc đúng
 - Phân biệt điều nhóm đã chốt, đề xuất đang bàn và giả định. Lượt duyệt tài liệu chỉ nói lên mức sẵn sàng cho buổi họp. Chỉ ghi kết luận có căn cứ.
 - Dùng tiếng Việt tự nhiên. Nêu điều chưa kiểm được. Nếu chỉ được nhờ đọc hoặc soạn, để người nhờ quyết định nội dung gửi. Chỉ thao tác bên ngoài theo đúng yêu cầu, kiểm tra lại trước khi báo đã làm.
 
+## Khi được giao commit
+
+- Mỗi commit giải quyết một việc có thể xem lại độc lập. Gom các tệp đi cùng nhau, chẳng hạn trang ví dụ và hình của trang đó. Tách việc sửa quy ước, thêm biểu mẫu và cập nhật hướng dẫn agent nếu chúng có mục đích riêng.
+- Dùng tiêu đề tiếng Anh theo dạng `type(scope): verb + description`. Mở đầu phần mô tả bằng động từ nguyên mẫu. Dùng `docs` cho tài liệu và `chore` cho cấu hình, mẫu GitHub. Chọn scope ngắn theo phần thay đổi, ví dụ `meetings`, `templates`, `agents` hoặc `github`.
+- Khi có Issue, cách tiêu đề một dòng trống rồi ghi `Refs #<số Issue>` trong phần thân. Thay bằng số thật và chỉ dẫn những Issue liên quan. Ví dụ dưới đây dùng số minh họa.
+
+```text
+docs(meetings): add the agenda for the scheduling discussion
+
+Refs #10
+```
+
+Trước khi commit, kiểm tra đúng nhánh, xem phần đã chọn bằng `git diff --cached` và chạy `git diff --cached --check`. Chỉ đưa vào các tệp thuộc việc được giao. Giữ sổ cá nhân, tệp tạm và bản sao lưu ở ngoài repo.
+
 Mỗi tệp `CLAUDE.md` trong bộ tài liệu nhập `AGENTS.md` cùng thư mục. Sửa hướng dẫn tại `AGENTS.md` để cả hai dùng chung.

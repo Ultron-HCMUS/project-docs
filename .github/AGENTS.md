@@ -7,4 +7,6 @@ Theo [hướng dẫn chung](../AGENTS.md) và [cách nhóm dùng GitHub](../guid
 - **Review.** Đọc ý kiến các bên và phần đã sửa. Khi phản hồi, dẫn góp ý cũ và vị trí thay đổi nếu có. Có thể mời một bạn xem một phần hoặc mời lại cả nhóm. Phân biệt góp ý, yêu cầu sửa và duyệt bản để họp. 5/5 trên PR chính là cách nhóm theo dõi năm bạn còn lại đã sẵn sàng. Không áp con số ấy cho từng PR phụ. Kiểm tra yêu cầu thực tế của repo nếu được nhờ gộp.
 - **Sau họp.** Đính kèm biên bản hoặc link bản đầy đủ trong bình luận trên PR đã dùng, kể cả khi đã merge nếu còn bình luận được. Dẫn link bình luận về Issue, giữ lời giao ban đầu và ghi kết quả cùng phần bàn giao. Nếu chưa đăng được, trả bản nháp và nói rõ chỗ còn thiếu.
 
+Trước khi đẩy nhánh, đối chiếu [quy ước commit](../AGENTS.md#khi-được-giao-commit) và các Issue liên quan. Khi được giao mở PR nháp, kiểm tra đúng nhánh nguồn, nhánh đích, trạng thái Draft và danh sách người được mời. Nếu người dùng chỉ muốn lưu nháp thì để trống danh sách reviewer.
+
 Chỉ gửi, duyệt, gộp hoặc đóng khi được yêu cầu đúng việc đó. Khi được giao thao tác, đọc lại kết quả và báo link thật.
