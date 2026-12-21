@@ -29,6 +29,8 @@ Tự hỏi “Nếu một bạn hỏi Chủ nhật họp gì, mình kể lại �
 
 Khi dùng Approve trên PR chính, **5/5** cho biết năm bạn còn lại xác nhận đã đọc và thấy bản đó đủ để bàn. Góp ý cho một phần vẫn khác với việc xem hết bản chung. Nếu có thay đổi ảnh hưởng đến cách hiểu, báo lại để mọi người xem. Những PR phụ có thể nhờ người phù hợp xem theo nội dung. Đừng suy ra nhóm đã chọn phương án nào từ số lượt duyệt.
 
+[Quy tắc gộp vào `main`](guide/github.md#khi-nào-được-gộp-vào-main) yêu cầu PR có ít nhất một người khác duyệt và các luồng review được giải quyết. Khi phần thay đổi được sửa, cần duyệt lại. GitHub không tự kiểm tra mốc 5/5 của buổi họp.
+
 ## 4. Trong và sau buổi họp
 
 Người chủ trì mở bản cả nhóm đã xem và dẫn thẳng vào câu hỏi còn khác ý. Cả nhóm thử các ví dụ, trao đổi và quyết định phần đã đủ căn cứ. Câu nào còn vướng thì thống nhất cách tìm hiểu tiếp. Trước khi tan họp, nhắc lại kết quả và xem ai nhận buổi tới.

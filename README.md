@@ -15,6 +15,10 @@ Trước buổi họp, mỗi người đều có thể kể lại **tụi mình 
 
 Người chủ trì cũng tham gia trao đổi như mọi người. Có thể chia thêm việc, mở thêm Issue hay PR nếu thấy tiện. Dù chia thế nào, cả sáu vẫn cùng xem và hiểu nội dung chung.
 
+## Có việc cần làm ngay?
+
+[Mở Issue](https://github.com/Ultron-HCMUS/project-docs/issues/new/choose) cho buổi họp, công việc cụ thể, câu hỏi nghiên cứu, đề xuất hoặc tài liệu. Bạn cũng có thể mở Issue trống. Nếu muốn theo dõi một phần riêng, [tạo Issue con hoặc gắn việc có sẵn](guide/github.md#khi-nào-nên-tách-issue-con). Cả nhóm vẫn xem được kết quả từ việc chung.
+
 ## Theo dõi một buổi họp
 
 Ví dụ tuần này Vỹ chủ trì. Các số dưới đây chỉ để minh họa.
