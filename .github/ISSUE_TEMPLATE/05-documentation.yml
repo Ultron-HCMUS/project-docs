@@ -1,0 +1,24 @@
+name: "Viết hoặc sửa tài liệu"
+description: "Bổ sung tài liệu, sơ đồ, slide hoặc sửa chỗ khó hiểu."
+title: "[Docs] "
+labels: ["documentation"]
+body:
+  - type: markdown
+    attributes:
+      value: "Có thể mở riêng hoặc làm Issue con. Nếu chỉ cần sửa một câu trên PR đang mở, cứ góp ý ngay tại đó."
+  - type: textarea
+    id: task
+    attributes:
+      label: "Tài liệu nào cần bổ sung hoặc sửa?"
+      description: "Ghi tên tệp, mục hoặc link nếu có."
+      placeholder: "Bổ sung sơ đồ ở mục Đổi phiên."
+    validations:
+      required: false
+  - type: textarea
+    id: change
+    attributes:
+      label: "Bạn muốn người đọc hiểu thêm điều gì?"
+      description: "Mô tả chỗ đang thiếu hoặc cách xem lại bản đã sửa."
+      placeholder: "Cho thấy điều gì xảy ra với lời mời thứ hai khi người dùng xác nhận lời mời thứ nhất."
+    validations:
+      required: false

@@ -1,0 +1,24 @@
+name: "Theo dõi một việc"
+description: "Ghi lại việc cần làm, độc lập hoặc thuộc một Issue lớn hơn."
+title: "[Task] "
+labels: ["task"]
+body:
+  - type: markdown
+    attributes:
+      value: "Việc này có thể đứng riêng. Nếu thuộc một Issue khác, chọn Add existing issue ở menu cạnh Create sub-issue trên Issue cha."
+  - type: textarea
+    id: task
+    attributes:
+      label: "Mình cần làm gì?"
+      description: "Ghi ngắn gọn phần việc và lý do."
+      placeholder: "Thử mở bộ tài liệu họp trên máy khác khi không có mạng."
+    validations:
+      required: false
+  - type: textarea
+    id: result
+    attributes:
+      label: "Làm xong thì xem kết quả ở đâu?"
+      description: "Nêu cách kiểm tra hoặc bổ sung link kết quả sau."
+      placeholder: "Mở trang chính, thử hình và các liên kết nội bộ rồi báo chỗ bị lỗi."
+    validations:
+      required: false

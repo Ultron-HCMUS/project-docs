@@ -1,0 +1,24 @@
+name: "Đề xuất một hướng đi"
+description: "Đưa ra phương án để cả nhóm cân nhắc và phản biện."
+title: "[Proposal] "
+labels: ["proposal"]
+body:
+  - type: markdown
+    attributes:
+      value: "Ghi rõ đây là một đề xuất. Sau khi nhóm quyết định, có thể bổ sung kết luận và link biên bản ngay tại đây."
+  - type: textarea
+    id: idea
+    attributes:
+      label: "Bạn đề xuất gì và vì sao?"
+      description: "Nêu vấn đề và hướng muốn thử."
+      placeholder: "Thử một lần hẹn bữa tối trước để biết Ultron cần nhớ gì."
+    validations:
+      required: false
+  - type: textarea
+    id: options
+    attributes:
+      label: "Bạn muốn nghe ý kiến ở điểm nào?"
+      description: "Có thể thêm lựa chọn khác, điểm đánh đổi hoặc điều còn thiếu."
+      placeholder: "Thử một tình huống như vậy đã đủ để so sánh kiến trúc chưa?"
+    validations:
+      required: false
