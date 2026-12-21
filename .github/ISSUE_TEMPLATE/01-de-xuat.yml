@@ -1,0 +1,14 @@
+name: "Một câu hỏi cần tìm hiểu"
+description: "Đưa ra một hướng để mọi người cùng góp ý."
+title: "[Research] Explore "
+body:
+  - type: markdown
+    attributes:
+      value: "Nếu đang trao đổi trên một Issue hoặc PR khác, có thể tiếp tục ở đó."
+  - type: textarea
+    id: question
+    attributes:
+      label: "Bạn đang vướng chỗ nào?"
+      description: "Nêu tình huống, vì sao nó đáng bàn và điều bạn muốn mọi người góp ý. Thêm link liên quan nếu có."
+    validations:
+      required: false

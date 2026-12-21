@@ -1,0 +1,14 @@
+name: "Chuẩn bị buổi họp tiếp theo"
+description: "Một người chủ trì, cả sáu cùng chuẩn bị và góp ý."
+title: "[Meeting] Prepare the next agenda"
+body:
+  - type: markdown
+    attributes:
+      value: "Có thể bắt đầu bằng vài dòng. Khi có PR chính hoặc tài liệu, dẫn link để mọi người cùng xem."
+  - type: textarea
+    id: handoff
+    attributes:
+      label: "Tụi mình đang ở đâu? Ai dẫn buổi tới?"
+      description: "Ghi điều vừa chốt, câu còn vướng và lịch nếu đã biết. Nếu chưa biết nên bàn gì, cứ nêu chỗ đang bí."
+    validations:
+      required: false
