@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quy trình làm việc nhóm Ultron</title><style>*{box-sizing:border-box}html{scroll-padding-top:36px}body{margin:0;background:#fbfbf9;color:#182e38;font:16px/1.67 "Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}button,input,select{font:inherit;color:inherit}a{color:#00685f;text-underline-offset:3px}a:hover{color:#003b36}button,.button{cursor:pointer}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #ee944c;outline-offset:4px}aside{position:fixed;inset:0 auto 0 0;width:245px;background:#102d36;color:white;display:flex;flex-direction:column;overflow:auto;padding:30px 17px 22px}
+.brand{display:flex;align-items:center;gap:12px;color:white;text-decoration:none;font-size:22px;font-weight:720;letter-spacing:2px;padding:0 11px}.brand:hover{color:white}.brand svg{width:35px;height:38px}.brand i{display:block;color:#bfd6d7;letter-spacing:.3px;font-style:normal;font-size:12px;font-weight:450;line-height:1.45}
+nav{margin:34px 0}.group{padding:10px 13px 9px;color:#98b4b8;font:700 11px/1.4 "Segoe UI",sans-serif;letter-spacing:1.35px}nav a{display:flex;align-items:center;gap:12px;color:#f3f8f7;border-radius:7px;text-decoration:none;margin:3px 0;padding:11px 13px;font-weight:500;font-size:15px}nav a span{font:12px Consolas,monospace;color:#a2c8c7}nav a:hover{color:#fff;background:#20424b}nav a[aria-current]{background:#25505a;color:#d0fff6}nav a[aria-current] span{color:#9df4de}.foot{margin-top:auto;border-top:1px solid #35525a;padding:17px 10px 0;color:#a9c1c5;font-size:13px}.foot button{background:none;border:0;color:#e4fbf7;padding:0;margin-bottom:10px;font-weight:600}
+select{display:none}main{max-width:1240px;margin-left:245px;padding:36px clamp(24px,4vw,78px) 68px}article{max-width:1010px;margin:auto;overflow-wrap:anywhere}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.3;letter-spacing:-.025em}h1{font-size:clamp(31px,3.3vw,49px);font-weight:720;margin-bottom:17px;text-wrap:balance}h2{font-size:25px;margin:38px 0 16px}h3{font-size:20px;margin:26px 0 13px}p,ol,ul{margin:0 0 16px}ol,ul{padding-left:23px}li{padding-left:5px;margin-bottom:9px}li::marker{color:#027467;font-weight:700}
+.micro,small{color:#00685f;font-weight:700;letter-spacing:1.4px;font-size:12px}.micro{margin-bottom:10px}.lead{border-radius:16px;padding:clamp(24px,3vw,42px);background:#dff3ea;position:relative;overflow:hidden}.lead p,.sub{font-size:18px;line-height:1.55;color:#35545b;max-width:710px}.lead h1{margin-bottom:11px}.cta{display:flex;gap:24px;align-items:center;flex-wrap:wrap;margin-top:23px}.button{background:#056a60;border:0;border-radius:8px;color:white;text-decoration:none;display:inline-flex;justify-content:center;align-items:center;gap:16px;padding:10px 18px;font-weight:600;font-size:15px}.button:hover{background:#034c45;color:white}.button:disabled{opacity:.6;cursor:default}.button span{font-size:19px;line-height:1}a.plain,.intro a,.notice a{font-weight:600;font-size:15px}
+.intro{margin:32px 0 17px;display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}.intro h2{margin:0}.flow{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #d6e0de;border-radius:12px;background:white}.flow>div{padding:19px 18px}.flow h3{margin:9px 0;font-size:18px}.flow p,.notice p{font-size:15.5px;color:#385057;line-height:1.55;margin:0}.flow>div+div{border-left:1px solid #dee6e4}.flow small{font-size:11px;letter-spacing:.85px}.pair{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:19px}.notice{padding:18px 22px;border-radius:12px;background:#fcf1dc}.notice b{font-size:18px}.notice p{margin:5px 0}.mint{background:#e5f2f0}.short li{margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-size:15.5px;text-align:left;line-height:1.55;background:white}td,th{padding:14px;vertical-align:top;border-bottom:1px solid #d8e3e1}tr:last-child td{border:0}th{background:#e7f0ef;color:#203f45}td:first-child{font-weight:600;min-width:134px}tbody tr:nth-of-type(even){background:#f7f9f8}.table{border-radius:10px;border:1px solid #d8e3e1;margin:16px 0 20px;overflow:auto}.toc{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0 28px}.toc a{border:1px solid #c4dad6;background:white;border-radius:6px;font-size:14px;font-weight:600;padding:6px 12px;text-decoration:none}.toc a:hover{background:#e2f6f2}
+code{font: .94em/1.55 Consolas,monospace;background:#e8edee;border-radius:4px;padding:1px 4px}pre{padding:17px 21px;white-space:pre-wrap;background:#f1f6f6;margin:0}pre code{font:15.5px/1.65 "Segoe UI",sans-serif;background:transparent;padding:0}.snippet{border:1px solid #d2e0e1;border-radius:10px;overflow:hidden;margin-bottom:20px}.bar{background:#e6f0ef;display:flex;justify-content:space-between;align-items:center;padding:8px 17px;color:#356164;font-size:14px}.copy{background:white;border:1px solid #b0ccca;color:#00685f;font-weight:650;padding:5px 11px;border-radius:6px}.copy:hover{border-color:#00685f}
+details{border-top:1px solid #cddad8}summary{padding:16px 2px;cursor:pointer;font-weight:600;color:#065f59}.pick{display:flex;align-items:end;gap:15px;flex-wrap:wrap;margin-top:24px}.pick label{display:grid;font-weight:600;gap:5px}.pick input{border:1px solid #93b1b0;background:white;border-radius:7px;min-height:45px;padding:7px 11px}.hint{color:#536b73;font-size:14px;margin-top:7px}#timeline{display:grid;gap:0;margin:19px 0 26px}#timeline>div{display:grid;grid-template-columns:180px 1fr;gap:20px;padding:13px 12px;border-bottom:1px solid #d8e3e1}#timeline>div.meet{background:#dff3ea}#timeline strong{display:block;color:#00685f}#timeline span{font-size:14px;color:#486367}#timeline p{margin:0}#timeline p b{display:block}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);padding:12px 22px;background:#102d36;border-radius:10px;color:white;font-size:15px;z-index:6;min-width:230px;text-align:center}#toast:empty{display:none}#manual{max-width:92vw;border:1px solid #719e94;border-radius:10px;padding:24px}textarea{width:500px;max-width:76vw;height:200px;display:block;margin:16px 0}dialog::backdrop{background:#0d2a32aa}.next{margin-top:38px;border-top:1px solid #c8d8d6;padding-top:18px;display:flex;justify-content:space-between;font-size:15px;font-weight:600}
+@media(max-width:1150px){.flow{grid-template-columns:1fr 1fr}.flow>div:nth-child(3){border-left:0}.flow>div:nth-child(n+3){border-top:1px solid #dee6e4}}
+@media(max-width:920px){aside{position:static;padding:14px 18px;width:auto;flex-direction:row;justify-content:space-between;align-items:center;gap:10px}nav,.foot,.brand i{display:none}.brand{font-size:17px;padding:0;gap:6px}.brand svg{width:25px;height:30px}select{display:block;max-width:55%;min-width:0;background:#20434c;border:1px solid #476872;border-radius:6px;padding:8px;font-size:14px}main{margin:0;padding:24px}html{scroll-padding-top:15px}}
+@media(max-width:620px){main{padding:20px 16px 48px}.flow,.pair{grid-template-columns:1fr}.flow>div+div{border-left:0;border-top:1px solid #d8e3e1}.flow>div{padding:16px 20px}.lead{padding:23px 18px}.lead p,.sub{font-size:16px}.cta{gap:13px}.micro{font-size:10px}.intro h2,h2{font-size:22px}#timeline>div{grid-template-columns:1fr;gap:6px}#timeline strong,#timeline span{display:inline;margin-right:8px}table,tbody,tr,td{display:block}thead{display:none}td,td:first-child{border:0;padding:5px 14px;min-width:0}tr{padding:10px 0;border-bottom:1px solid #d2e2e1}td:before{content:attr(data-th);font-size:12px;font-weight:650;color:#00685f;display:block}tr:last-child{border:0}.next{flex-wrap:wrap;gap:8px}.pick label,.pick input{max-width:100%;min-width:0}}
+@media print{@page{margin:15mm}body{font-size:11pt;background:white}aside,.next,.toc,.bar,button,.cta,.intro a,#toast,#manual{display:none!important}main{margin:0;padding:0}article[hidden]{display:block!important}article+article{break-before:page}tr,.notice,.flow>div,summary{break-inside:avoid}h1,h2,h3,summary{break-after:avoid}h1{font-size:24pt}h2{font-size:17pt}a{color:inherit}table,pre code{font-size:10pt}.table,.snippet{overflow:visible}.pair,.flow{display:block}.lead{padding:0}.flow>div{border:0!important;padding:10px 14px}details{display:block}}main{padding-top:28px}aside{padding-top:24px}nav{margin:21px 0}nav a{padding:9px 12px}h1{font-size:clamp(32px,3.1vw,47px);margin-bottom:11px}h2{font-size:24px}.sub{max-width:850px;line-height:1.5}blockquote{background:#edf5f1;border-left:3px solid #4e9689;margin:15px 0;padding:15px 19px;border-radius:0 10px 10px 0}blockquote p:last-child{margin:0}
+.mapbox{background:#fff;border:1px solid #d3dfde;padding:15px 23px 18px;border-radius:16px;margin:22px 0 14px}.maphint{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}.maphint span{font-size:13px;color:#597078}.weekroot{width:max-content;max-width:100%;padding:12px 36px 15px;text-align:center;border-radius:11px;color:#fff;margin:auto;background:#143b46;position:relative}.weekroot .micro{color:#97ead8;font-size:11px;margin-bottom:3px}.weekroot h2{font-size:21px;margin:0 0 2px}.weekroot p{font-size:15px;margin:0;color:#e5faf7}.weekroot:after{content:"";position:absolute;height:18px;width:2px;top:100%;left:calc(50% - 1px);background:#65a599}.branches{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;position:relative;margin-top:35px}.branches:before{content:"";height:2px;position:absolute;top:-18px;left:calc(16.6667% - 6px);right:calc(16.6667% - 6px);background:#65a599}.branches>div{background:#e9f6ef;border:1px solid #c7e3d6;border-radius:10px;padding:12px 16px;position:relative}.branches>div:before{content:"";height:18px;width:2px;background:#65a599;position:absolute;bottom:100%;left:calc(50% - 1px)}.branches>div:after{content:"";height:8px;width:8px;position:absolute;top:-5px;left:calc(50% - 4px);background:#318776;border-radius:50%}.branches small{display:block;font-size:11px;letter-spacing:1px}.branches b{display:block;font-size:17px;line-height:1.28;margin:4px 0}.branches p,.meaning p{font-size:15px;color:#2e4b51;margin:0;line-height:1.45}.mapnote{font-size:14.5px;margin:10px 0 13px;text-align:center;color:#3b555b}.proposal,.meaning{display:flex;gap:16px;align-items:center;line-height:1.45;font-size:15.5px}.proposal{background:#f2f0fc;border-radius:9px;padding:12px 18px;color:#35335e}.proposal>b{font-size:17px;white-space:nowrap;color:#574798;border-right:1px solid #cdc6e8;padding-right:17px}.meaning{background:#fff0d6;padding:14px 22px;border-radius:12px}.meaning>span{font-weight:720;color:#915415;font-size:28px}.meaning b{font-size:18px}.jump{margin-top:18px}.plangrid,.duo{display:grid;grid-template-columns:1fr 1fr;gap:17px}.plangrid{padding:20px;background:#edf5f1;border-radius:12px;margin:20px 0 7px}.plangrid label{display:grid;gap:7px;font-weight:620;min-width:0;font-size:15px}.plangrid input{font-weight:450;background:white;border:1px solid #a8bfbb;border-radius:7px;padding:10px 12px;width:100%;min-width:0}.preview{border:1px solid #bfd4d0;overflow:hidden;border-radius:11px}.preview .bar{font-size:16px}.preview>div+div{white-space:pre-wrap;background:#fff;padding:18px 20px}.copy:disabled{opacity:.5;cursor:default}#timeline>div{grid-template-columns:210px 1fr}
+.talk{background:#e5f3ef;border:1px solid #c4ded8;border-radius:16px;padding:clamp(20px,3vw,44px);margin-top:26px}.talk h2{font-size:clamp(26px,2.45vw,38px);max-width:845px;margin:13px 0 26px;line-height:1.24}.talk small{letter-spacing:1.75px}.duo p{background:#fff;border-radius:10px;padding:18px 21px;line-height:1.45;font-size:19px}.duo b{display:block;font-size:15px;color:#00685f;margin-bottom:8px}.prompt{font-weight:660;font-size:21px;line-height:1.42;margin-top:7px}.want{margin:14px 0 0;color:#3b585a}.deckctl{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 0}.deckctl .copy{font-size:15px;padding:9px 17px}.talk li{font-size:20px;margin:12px 0}
+@media(max-width:1100px){.mapbox{padding:14px}.branches>div{padding:12px}.branches b{font-size:16px}}
+@media(max-width:700px){.plangrid,.duo,.branches,#timeline>div{grid-template-columns:1fr}.plangrid{padding:12px}.weekroot{padding:14px 12px;width:100%;text-align:left}.weekroot h2{font-size:19px}.weekroot:after{display:none}.branches{gap:11px;margin:14px 0 14px 28px}.branches:before{width:2px;height:auto;right:auto;top:-14px;bottom:0;left:-16px}.branches>div:before{width:16px;height:2px;top:49%;left:-16px}.branches>div:after{left:-5px;top:calc(49% - 3px)}.mapnote{text-align:left}.meaning{padding:15px}.meaning b{font-size:16px}.proposal,.meaning{display:block}.proposal>b{display:block;border:0}.maphint{gap:0}.talk h2{font-size:25px}.duo p,.prompt,.talk li{font-size:17px}.duo{gap:0}.jump{gap:14px}.sub{font-size:16px}}
+@media print{.talk[hidden]{display:block!important}.talk,.mapbox{break-inside:avoid}.deckctl,.jump{display:none}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.weekroot,.weekroot .micro,.weekroot p{color:#123;background:white}.weekroot{border:1px solid #567}.plangrid{display:none}.preview{overflow:visible}.preview .bar{display:none}}
+.weekroot{max-width:min(580px,100%);padding-inline:22px}.jump{gap:19px}#timeline>div{grid-template-columns:245px 1fr}@media(max-width:920px){aside{position:sticky;top:0;z-index:5}html{scroll-padding-top:83px}.weekroot{padding-inline:14px}}@media(max-width:700px){#timeline>div{grid-template-columns:1fr}}
+.plangrid select,.plangrid textarea{display:block;max-width:100%;width:100%;border:1px solid #a8bfbb;border-radius:7px;font-size:16px;font-weight:450;background:white;color:#182e38;padding:10px 12px;min-width:0;font-family:inherit}.plangrid textarea{margin:0;height:108px;resize:vertical;line-height:1.4}.plangrid .wide{grid-column:1/-1}.changes small,.changes b{display:block;margin-bottom:7px}.changes small{font-size:11px}.changes b{line-height:1.4}.closing+.preview,.preview+.preview{margin-top:16px}.preview>div+div{overflow-wrap:anywhere}#tai-lieu pre code{font-family:Consolas,monospace;font-size:14px}.jump{column-gap:17px}.jump a.plain{font-size:14px}.carried{border-left:3px solid #00766a;padding:8px 18px}@media(max-width:700px){#tai-lieu pre{overflow:auto;white-space:pre}#tai-lieu pre code{font-size:13px}.bar{gap:6px}.preview .copy{font-size:13px}}
+nav{margin:15px 0}nav a{padding:8px 11px}.ask{margin-bottom:14px}.process{display:flex;flex-wrap:wrap;gap:8px;font-size:16px;margin:22px 0}.process b{background:#155054;color:#fff;padding:8px 12px;border-radius:9px}.process b:not(:last-child):after{content:' →';color:#90ead4}#agent .preview>div+div{line-height:1.52;font-size:16px}#agent blockquote p{color:#24444b}.talk{margin-top:20px;padding:clamp(20px,2.4vw,34px)}.talk h2{margin:12px 0 17px}#agent .wide{grid-column:1/-1}
+@media(max-height:770px) and (min-width:921px){nav a{padding:6px 11px}.group{padding-top:4px}.foot{padding-top:8px}aside{padding-top:19px}.talk{padding:22px}.talk h2{font-size:29px}.talk .duo p{font-size:17px;margin-bottom:10px}.talk .prompt{font-size:19px}}
+.twoway,.twostyles{display:grid;grid-template-columns:minmax(0,1fr) 52px minmax(0,1fr);align-items:stretch}
+.twoway>div,.twostyles>div{background:#e0f4ed;color:#11473e;border-radius:11px;padding:14px 18px}
+.twoway>div:last-child{background:#f0eefe;color:#433c7d}
+.twoway>span{display:grid;place-items:center;font-size:32px;color:#38786d}
+.twoway small{color:inherit;font-weight:760;font-size:13px;letter-spacing:1px}
+.twoway h2{font-size:20px;color:inherit;margin:4px 0}
+.sync p,.twostyles p,.flexline{line-height:1.46;font-size:16px;margin:5px 0 0}
+.sync>p,.flexline{margin:14px 0 0;color:#3c5558}
+.choiceheading{margin:22px 0 11px;font-size:22px}
+.twostyles{grid-template-columns:1fr 1fr;gap:16px}
+.twostyles>div{border:1px solid #cfdfdb;background:white;color:#203e45}
+.twostyles b{color:#0d6961;font-size:17px}
+.flexline{margin:12px 0 15px}
+.meaning>span{white-space:nowrap}
+#lich .preview+.preview{margin-top:13px}
+#lich .preview>div+div{overflow-wrap:anywhere}
+@media(max-width:700px){.twoway,.twostyles{grid-template-columns:1fr}.twoway>span{transform:rotate(90deg);height:36px;line-height:1}.twoway h2{font-size:18px}.sync .maphint span{display:none}.twostyles{gap:9px}.twoway>div,.twostyles>div{padding:13px}.meaning{align-items:start}}
+@media print{.sync,.twostyles{break-inside:avoid}}
+#bat-dau>.sub{max-width:980px;margin-bottom:18px}.roles>div{background:#fff}.roles b{font-size:18px}.sync{margin:16px 0}.chat p{font-size:17px;border:1px solid #d3dfde;margin:0 0 8px}#bat-dau h1{font-size:clamp(31px,2.95vw,44px);text-wrap:balance}#bat-dau .meaning span{flex-shrink:0}
+@media(max-width:700px){#bat-dau h1{font-size:29px}.chat p{margin-bottom:0}.chat{gap:10px;margin-bottom:13px}}
+
+.minutes-tip{display:flex;align-items:baseline;gap:16px;margin:18px 0;padding:15px 20px;border-left:4px solid #298578;background:#e6f3ee;border-radius:0 11px 11px 0;font-size:16px;line-height:1.55;color:#23494a}.minutes-tip>b{color:#12554f;white-space:nowrap}.minutes-tip span,.preview>div+div{min-width:0;overflow-wrap:anywhere}#issueTitle,#prTitle,#newtitle{font-weight:650;color:#143f4b}.plangrid label[hidden]{display:none}#minutesPreview{margin-top:14px}#lich .preview .bar,#minutesPreview .bar{flex-wrap:wrap;gap:6px}#lich .preview .bar button{white-space:nowrap}@media(max-width:700px){.minutes-tip{display:grid;gap:4px;padding:14px}.preview .bar button{font-size:13px}}</style></head>
+<body><aside><a class="brand" href="#bat-dau" aria-label="Ultron, trang đầu">
+<svg viewBox="0 0 40 42" fill="none" aria-hidden="true"><path d="M5 4V22Q5 36 20 38Q35 36 35 22V4" stroke="#90ead4" stroke-width="5"/><path d="M14 4v18q0 5 6 6q6-1 6-6V4" stroke="#f1f9f6" stroke-width="5"/></svg>
+<div>ULTRON<i>Đồ án tốt nghiệp</i></div></a><nav aria-label="Mục lục"><div class="group" >LÀM VIỆC CÙNG NHAU</div><a href="#bat-dau"><span>01</span>Tổng quan</a><a href="#thu"><span>02</span>Ví dụ một tuần</a><a href="#chieu"><span>03</span>Chiếu thử</a><a href="#lich"><span>04</span>Lịch tuần</a><a href="#dong-issue"><span>05</span>Sau họp</a><a href="#agent"><span>06</span>Làm cùng agent</a><a href="#quy-uoc"><span>07</span>Quy ước nhóm</a><div class="group" style="margin-top:19px">KHO TÀI LIỆU</div><a href="#tai-lieu"><span>08</span>Thư mục họp</a><a href="#mau"><span>09</span>Mẫu dùng ngay</a><a href="#github"><span>10</span>Dùng GitHub</a></nav>
+<select aria-label="Chuyển mục" id="chapters"><option value="bat-dau">Tổng quan</option><option value="thu">Ví dụ một tuần</option><option value="chieu">Chiếu thử</option><option value="lich">Lịch tuần</option><option value="dong-issue">Sau họp</option><option value="agent">Làm cùng agent</option><option value="quy-uoc">Quy ước nhóm</option><option value="tai-lieu">Thư mục họp</option><option value="mau">Mẫu dùng ngay</option><option value="github">Dùng GitHub</option></select><div class="foot"><button onclick="window.print()">In toàn bộ sổ tay ↗</button><div>Sổ tay v9 · Repo tài liệu</div></div></aside>
+<main><article id="bat-dau"><div class="micro">ULTRON   /   CÁCH NHÓM CHUẨN BỊ MỖI BUỔI HỌP</div>
+<h1>Một việc, sáu người cùng chịu trách nhiệm</h1>
+<p class="sub">Trước khi họp, mỗi người đều kể được bằng lời của mình <b>nhóm sẽ bàn gì, vì sao cần bàn lúc này và còn chỗ nào chưa thống nhất.</b> Đến lúc họp, cả nhóm cùng xem ví dụ, nghe ý nhau rồi mới quyết định.</p>
+<div class="twostyles roles">
+<div><b>Vỹ chủ trì tuần này</b><p>Vỹ chuẩn bị slide hoặc tài liệu dễ xem, tổng hợp góp ý, sửa những chỗ còn thiếu và dẫn buổi họp.</p></div>
+<div><b>Cả sáu cùng chuẩn bị</b><p>Vượng, Phúc, Phát, Phú và Quân cùng Vỹ theo dõi từ đầu. Mọi người đọc cả bản, góp ý cho nhau và xem lại chỗ vừa sửa.</p></div>
+</div>
+<div class="mapbox sync">
+<div class="maphint"><b>Cả nhóm cùng xem và góp ý ở đâu?</b><span>Ví dụ tuần của Vỹ</span></div>
+<div class="twoway">
+<div><small>ISSUE #10</small><h2>Buổi tới tụi mình bàn gì?</h2><p>Vỹ ghi điều đã rõ và hướng đề xuất. Cả nhóm hỏi nhau vì sao nên bàn việc này trước, còn thiếu gì.</p></div>
+<span aria-hidden="true">↔</span>
+<div><small>PR #14   ·   issue-10 → main</small><h2>Mình sẽ xem tài liệu nào?</h2><p>Vỹ dẫn tới khung, sơ đồ và ví dụ. Cả nhóm đọc, phản biện lẫn nhau và xem lại những chỗ đã sửa.</p></div>
+</div>
+<p>Vỹ có thể hỏi Vượng khi mới có khung hoặc soạn xong rồi mời cả năm. Mọi người góp ý và xem lại bao nhiêu lần cũng được. <b>Có thể tách thêm task hoặc PR</b> miễn cả sáu vẫn theo dõi được bản sẽ mang ra họp.</p></div>
+<div class="meaning"><span>5/5</span><div><b>“Mình hiểu buổi tới sẽ bàn gì. Bản này đủ để đem ra họp rồi.”</b><br/>Khi cả năm bạn cùng duyệt đề cương, Phú và Phát vẫn có thể nghiêng về hai cách giải khác nhau. Cả nhóm sẽ bàn khi họp.</div></div>
+<div class="cta jump"><a class="button" href="#thu">Xem ví dụ cả tuần →</a><a href="#lich">Soạn Issue và PR</a><a href="#agent">Làm cùng agent</a><a href="#dong-issue">Gửi biên bản</a><a href="#chieu">Chiếu thử</a></div>
+<div class="minutes-tip"><b>Sau họp</b><span>Vỹ đính kèm biên bản trong bình luận trên PR #14 rồi dán link bình luận vào Issue #10, ghi kết quả và bàn giao.</span></div>
+<h2>Phát và Phú đang hiểu khác nhau ở đâu?</h2>
+<div class="duo chat"><p><b>Phát</b>“Nếu mình nhắn ‘tối đó mình bận’ thì Ultron báo cả nhà là mình không đi được thôi nhỉ?”</p><p><b>Phú trả lời Phát</b>“Ủa, nếu mình chỉ nói riêng với Ultron chứ chưa nhờ báo giúp thì sao?”</p></div>
+<p>Vỹ đặt hai lời nhắn cạnh nhau trong tài liệu. Cả nhóm đọc trước để hiểu vì sao hai bạn khác ý. Hôm họp, nhóm thử từng trường hợp rồi bàn khi nào Ultron cần hỏi lại.</p>
+<p><a href="#duyet">Khi nào mình nên duyệt, khi nào cần hỏi lại? →</a></p><h2>Theo dõi một buổi họp</h2>
+<p>Ví dụ tuần này Vỹ chủ trì. Các số dưới đây chỉ để minh họa.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Lúc nào?</th>
+<th>Tụi mình làm gì?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-th="Lúc nào?">Lúc nhận buổi tới</td>
+<td data-th="Tụi mình làm gì?">Vỹ ghi vài dòng trên Issue #10 và mở PR #14 từ bản đầu. Chưa biết nên bàn gì thì ghi đúng chỗ đang bí để cả nhóm cùng nghĩ.</td>
+</tr>
+<tr>
+<td data-th="Lúc nào?">Trong tuần</td>
+<td data-th="Tụi mình làm gì?">Vỹ có thể hỏi Vượng ngay khi có khung hoặc soạn xong rồi mời cả năm. Mọi người cùng đọc, góp ý cho nhau và xem lại bản sửa.</td>
+</tr>
+<tr>
+<td data-th="Lúc nào?">Trước họp</td>
+<td data-th="Tụi mình làm gì?">Từ #10 hoặc #14, ai cũng tìm được bản sẽ dùng. Cả sáu biết vấn đề cần bàn. Những ý khác nhau vẫn được giữ lại.</td>
+</tr>
+<tr>
+<td data-th="Lúc nào?">Khi họp</td>
+<td data-th="Tụi mình làm gì?">Vỹ dẫn buổi họp. Cả nhóm cùng xem ví dụ, nghe các cách giải thích và quyết định phần đã đủ căn cứ.</td>
+</tr>
+<tr>
+<td data-th="Lúc nào?">Sau họp</td>
+<td data-th="Tụi mình làm gì?">Vỹ đính kèm biên bản trong bình luận trên #14. Dẫn lại bình luận ở #10, cập nhật tiêu đề và mô tả theo nội dung thực tế, bàn giao rồi đóng Issue.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="next"><a href="#bat-dau">↑ Đầu trang</a><a href="#thu">Ví dụ một tuần →</a></div></article><article id="thu"><div class="micro">ISSUE #10  /  VỸ CHỦ TRÌ</div><h1>Cả sáu cùng chuẩn bị thế nào?</h1><p>Vỹ nhận soạn tài liệu và dẫn buổi tới. Từ lúc có #10, cả sáu cùng theo dõi, góp ý cho nhau và xem lại chỗ đã sửa. Đến hôm họp, thử hỏi Phú hay Quân thì bạn nào cũng kể được nhóm sắp bàn gì. Các lời thoại, số Issue và PR dưới đây là ví dụ.</p>
+<h2>Cuối buổi · Vỹ nhận #10 và mở luôn PR</h2>
+<p>Cả nhóm mới làm rõ yêu cầu của đề tài. Ultron là một trợ lý phục vụ nhiều người, có thông tin riêng và chung, có phân quyền. Chưa ai chắc nên khảo sát, vẽ kiến trúc hay thử một tình huống trước.</p>
+<pre><code class="language-text">[Meeting] Prepare the agenda for Sunday
+Tụi mình họp lại lúc 20 giờ Chủ nhật.
+Hôm nay tụi mình mới chốt cách hiểu đề.
+Vỹ nhận chuẩn bị nội dung và dẫn buổi sau.
+</code></pre>
+<p>Vỹ tạo nhánh <code>issue-10</code> từ <code>main</code>, thêm một trang đầu tiên có mục tiêu buổi họp, commit rồi đẩy lên GitHub. Vỹ mở PR #14 từ nhánh đó vào <code>main</code>, ghi <code>Refs #10</code> và gắn đường dẫn PR lên đầu #10.</p>
+<p>Ví dụ phần Vỹ đưa lên PR #14 lúc mới nhận việc.</p>
+<pre><code class="language-text">[Meeting] Draft the agenda for Sunday
+
+Refs #10
+Mình đang chuẩn bị cho buổi 20 giờ Chủ nhật. Mình sẽ cập nhật tài liệu ở đây.
+Mở trước · docs/meetings/issue-10/agenda/index.html
+</code></pre>
+<p>Muốn biết tuần này nhóm định làm gì thì xem #10. Muốn đọc bản mới nhất và góp ý từng chỗ thì mở #14. Vỹ có thể làm hết trên đó. Nếu nhóm tách thêm task hoặc PR, Vỹ dẫn lại phần liên quan để cả sáu cùng xem.</p>
+<h2>Thứ Hai · Vỹ muốn nhờ Vượng xem khung trước</h2>
+<p>Đây là một cách làm. Vỹ có thể đưa thẳng khung này vào tệp chính trên PR.</p>
+<pre><code class="language-text">1. Mình vừa chốt được gì từ đề bài?
+2. Tuần này nên thử một luồng hẹn lịch hay bàn kiến trúc luôn?
+3. Nếu chọn hẹn lịch, Ultron sẽ xử lý từng bước ra sao?
+4. Mình dùng kết quả nào để biết lúc nào bắt đầu so sánh kiến trúc?
+</code></pre>
+<p>Vỹ chọn Vượng ở mục Reviewers và nói rõ mình đang muốn được góp ý về điều gì.</p>
+<blockquote>
+<p><strong>Vỹ</strong> — Vượng ơi, bạn xem giúp mình cái khung này ổn chưa? Có phần nào nên đưa lên trước, phần nào thừa hoặc thiếu không? Mình đang viết tiếp, bạn cứ comment thôi nhé.</p>
+</blockquote>
+<blockquote>
+<p><strong>Vượng</strong> — Mình thấy thiếu chỗ nói cuối buổi tụi mình sẽ có gì. Nếu chỉ đi qua bốn câu này thì có khi họp xong vẫn chưa biết làm gì tiếp.</p>
+</blockquote>
+<blockquote>
+<p><strong>Vỹ</strong> — Ừ, mình thêm một sơ đồ và bảng ai được xem gì. Mình định lấy ba trường hợp cho mọi người thử, bạn xem lại giúp mình khi mình cập nhật nhé.</p>
+</blockquote>
+<p>Vỹ thêm tài liệu rồi nhờ Vượng xem lại trên #14. Vượng có thể hỏi tiếp. Một lời nhờ xem khung không biến Vượng thành người phải làm phần đó.</p>
+<h2>Hoặc Vỹ viết xong rồi mới nhờ cả năm người xem</h2>
+<p>Vẫn là PR #14 đã mở lúc nhận việc. Vỹ có thể tự làm cùng agent từ đầu đến cuối, không cần đợi người khác duyệt khung. Khi đã có bản đủ để mọi người xem, Vỹ gửi yêu cầu review tới Vượng, Phúc, Phát, Phú và Quân.</p>
+<blockquote>
+<p><strong>Vỹ</strong> — Mình làm xong bản để họp rồi. Mọi người xem giúp hướng này ổn chưa, thiếu gì, thừa gì, phần nào hỏi hơi sớm? Nếu thấy đủ để đem ra họp thì duyệt giúp mình nhé.</p>
+</blockquote>
+<p>Hai cách trên đều được. Vỹ cũng có thể hỏi Quân về một chỗ khó, sửa xong nhờ Phúc xem lại rồi mới mời đủ năm bạn. Không có thứ tự bắt buộc.</p>
+<h2>Cả nhóm tiếp tục góp ý trên #10 và #14</h2>
+<blockquote>
+<p><strong>Quân, dưới Issue</strong> — Sao mình chưa bàn số agent luôn? Mình muốn biết làm xong phần hẹn lịch thì sẽ dùng nó thế nào.</p>
+</blockquote>
+<blockquote>
+<p><strong>Vỹ</strong> — Mình muốn dùng cùng một tình huống để so hai cách tổ chức hệ thống. Nếu chưa rõ trường hợp nào Ultron cần hỏi lại, tụi mình khó biết kiến trúc nào phù hợp. Mình vừa bổ sung ý này vào #10 và trong bản để chiếu.</p>
+</blockquote>
+<blockquote>
+<p><strong>Phúc, trên PR</strong> — Nếu có hai lời mời cùng chờ mà mình sang phiên khác rồi nói “được” thì Ultron sẽ cập nhật lời mời nào?</p>
+</blockquote>
+<blockquote>
+<p><strong>Vỹ</strong> — Phúc ơi, mình vừa sửa mục “Đổi phiên” theo góp ý của bạn. Mình thêm hai lời mời, một của gia đình, một của nhóm. Bạn xem lại giúp mình nhé.</p>
+</blockquote>
+<blockquote>
+<p><strong>Phúc, xem lại</strong> — Mình thấy hai lời mời rồi. Nhưng nếu mình xác nhận đi ăn, lời mời họp có bị đổi theo không? Sơ đồ đang dừng ngay lúc mình trả lời.</p>
+</blockquote>
+<blockquote>
+<p><strong>Vỹ</strong> — Mình thêm bước kiểm tra cả hai lời mời sau khi trả lời. Mình để link tới bản vừa sửa ngay dưới góp ý cũ. Phúc xem lại giúp mình đoạn cuối nhé.</p>
+</blockquote>
+<blockquote>
+<p><strong>Phúc</strong> — Mình đã thử đi lại theo sơ đồ. Giờ mình kiểm tra được từng lời mời rồi. Phần này ổn, mình đọc tiếp các mục còn lại.</p>
+</blockquote>
+<blockquote>
+<p><strong>Phát</strong> — Câu “mình bận” thì báo cả nhà là không đi được thôi nhỉ? Đâu cần nói lý do.</p>
+</blockquote>
+<blockquote>
+<p><strong>Phú, trả lời Phát</strong> — Khoan, nếu mình chỉ tâm sự với Ultron là mình bận thì sao? Lúc đó mình chưa nhờ báo cả nhà mà.</p>
+</blockquote>
+<blockquote>
+<p><strong>Phát</strong> — Ừ, mình lại đang nghĩ tới trường hợp đã nhờ báo giúp. Vỹ ơi, đưa hai câu đó cạnh nhau để hôm họp mình thử được không?</p>
+</blockquote>
+<blockquote>
+<p><strong>Vỹ</strong> — Mình thêm cả hai rồi. Mọi người xem mục “Quyền chia sẻ” trên #14 nhé. Mình để mở câu khi nào Ultron cần hỏi lại.</p>
+</blockquote>
+<p>Phú góp ý thẳng với Phát. Vỹ đưa hai cách hiểu vào tài liệu để ai mở lên cũng thấy nhóm đang vướng gì. Ai thấy thiếu có thể góp ý tiếp. Một người đã nêu đúng ý thì các bạn khác cứ đọc và kiểm tra, không cần lặp lại cho đủ lượt.</p>
+<h2>Trước buổi họp · Hỏi thử Phú xem Chủ nhật họp gì</h2>
+<blockquote>
+<p><strong>Phú</strong> — Tụi mình sẽ thử một lần hẹn cả nhà đi ăn. Cần xem lúc nào Ultron được báo bận, khi nào phải chờ và làm sao biết mình vừa trả lời lời mời nào. Hiểu mấy chỗ đó rồi mới có cơ sở bàn kiến trúc. Riêng chuyện có cần hỏi lại trước khi báo bận thì tụi mình còn khác ý, Chủ nhật sẽ thử cả hai cách.</p>
+</blockquote>
+<p>Phú có thể duyệt bản để họp dù vẫn còn khác ý với Phát. Cả sáu đều cần hiểu buổi tới ở mức đó. Đây là cách tự kiểm tra, không cần đăng bài tóm tắt riêng. Nếu Vỹ sửa phần khiến mọi người có thể hiểu khác đi, Vỹ nhắn lại để các bạn xem chỗ vừa đổi.</p>
+<h2>Hôm họp · Vỹ mở bản cả nhóm đã xem</h2>
+<p>Trong ví dụ này, cả năm bạn đã duyệt đề cương trên #14. Vỹ mở sơ đồ, bảng quyền và ba tình huống. Vỹ mời một bạn đi theo sơ đồ để thử.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Tình huống</th>
+<th>Tụi mình cần kiểm tra gì?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-th="Tình huống">Nói riêng “mình đi khám”</td>
+<td data-th="Tụi mình cần kiểm tra gì?">Ultron được báo bận không? Ai được biết lý do?</td>
+</tr>
+<tr>
+<td data-th="Tình huống">Lịch trống nhưng chưa trả lời</td>
+<td data-th="Tụi mình cần kiểm tra gì?">Chỗ nào giữ trạng thái chờ? Khi nào được coi là đã đồng ý?</td>
+</tr>
+<tr>
+<td data-th="Tình huống">Hai lời mời đang chờ, đổi phiên rồi trả lời “được”</td>
+<td data-th="Tụi mình cần kiểm tra gì?">Dựa vào đâu để tìm đúng lời mời? Khi nào cần hỏi lại?</td>
+</tr>
+</tbody>
+</table></div>
+<p>Nếu mọi người giải thích được cả ba tình huống, tuần sau có thể so sánh quy trình viết sẵn với cách để trợ lý chọn công cụ hoặc gọi agent. Dùng cùng ba trường hợp để kiểm tra quyền, cách giữ trạng thái, chi phí và độ trễ. Nếu vẫn chưa rõ quyền chia sẻ thì ưu tiên làm rõ bằng ví dụ trước. Chọn hướng nào là việc của buổi họp.</p>
+<h2>Sau buổi họp · Đính kèm biên bản trên #14 rồi cập nhật #10</h2>
+<p>Ví dụ lần này nhóm thống nhất lịch trống chưa đủ để coi là nhận lời. Việc tự báo bận khi chưa được phép vẫn còn mở. Vượng nhận chuẩn bị buổi tiếp theo ở #15, sẽ mang hai trường hợp ra so sánh vào thứ Ba.</p>
+<p>Vỹ mở <strong>Conversation của PR #14</strong> đã dùng để chuẩn bị, viết bình luận dưới đây rồi kéo tệp biên bản vào ô bình luận. Cách này vẫn dùng được khi #14 đã merge và cuộc trao đổi còn mở.</p>
+<pre><code class="language-text">Biên bản họp Chủ nhật · Issue #10
+
+Mình đính kèm biên bản của buổi vừa rồi. Tụi mình đã thử ba tình huống.
+Đã thống nhất · Lịch trống chưa có nghĩa là nhận lời.
+Còn mở · Khi nào Ultron được báo bận mà không cần hỏi lại?
+Buổi tới · Vượng chuẩn bị hai ví dụ ở #15, gửi vào thứ Ba.
+Mọi người xem giúp mình ghi đúng ý chưa, có gì thiếu cứ trả lời ở đây nhé.
+</code></pre>
+<p>Vỹ kiểm tra tệp mở được, sao chép link bình luận đó sang #10 rồi đổi tiêu đề Issue thành <strong>[Meeting] Discuss when Ultron can share availability</strong>. Bổ sung kết quả, lý do, việc còn mở, link bản đã dùng và #15. Giữ lời giao ban đầu. Bàn giao xong mới đóng #10.</p>
+<p><strong>Muốn xem nhóm từng review thế nào?</strong> Trong <a href="https://github.com/2609-AWAD-23-3/leetkob/issues/177" rel="noreferrer" target="_blank">Issue #177 của LeeTKOB</a> có link tới từng lượt review trên <a href="https://github.com/2609-AWAD-23-3/leetkob/pull/178" rel="noreferrer" target="_blank">PR #178</a>. Người sửa dẫn lại góp ý cũ, chỉ rõ bản mình vừa sửa và mời bạn kia kiểm tra tiếp. Ví dụ của Phúc và Vỹ ở trên áp dụng cách trao đổi đó cho tài liệu họp.</p>
+<div class="next"><a href="#thu">↑ Đầu trang</a><a href="#chieu">Chiếu thử →</a></div></article><article id="chieu"><div class="micro">ĐỀ CƯƠNG MINH HỌA  /  PR #14</div>
+<h1>Tuần này mình thử làm gì?</h1>
+<p class="sub">Cả sáu đã xem đề xuất của Vỹ. Hôm nay tụi mình thử ba tình huống hẹn lịch để biết Ultron cần nhớ gì, cần xin phép lúc nào và đã đủ cơ sở để bàn kiến trúc chưa.</p>
+<div aria-live="polite" id="slides">
+<section class="talk"><small>01   /   HƯỚNG ĐỀ XUẤT</small><h2>Một trợ lý dùng chung. Còn bên trong cần những gì?</h2><div class="duo"><p><b>Có thể bàn kiến trúc ngay</b>Vẽ thử cách các phần phối hợp. Khó so sánh nếu chưa biết hệ thống phải làm được gì trong tình huống cụ thể.</p><p><b>Vỹ đề nghị thử luồng trước</b>Mẹ nhờ Ultron hỏi cả nhà đi ăn. Mỗi người trả lời riêng. Dùng ví dụ này để xác định chỗ phải nhớ, chờ hoặc xin phép.</p></div><div class="prompt">Mình dùng gì để thử hôm nay?</div><p class="want">Một sơ đồ và bảng ai được xem gì. Nhờ một bạn khác đi qua ba tình huống để kiểm tra.</p></section>
+<section class="talk"><small>02   /   BẢN NHÁP ĐỂ CẢ NHÓM THỬ</small><h2>Đi từ lời nhờ đến lúc báo kết quả</h2><div class="process"><b>Nhận lời nhờ</b><b>Hỏi riêng</b><b>Tìm đúng lời mời</b><b>Kiểm quyền</b><b>Báo kết quả</b></div><div class="duo"><p><b>Phú và Phát đang hiểu khác nhau</b>“Mình đi khám” và “Mình đi khám, báo mẹ là mình bận nhé”. Với từng câu, Ultron được nói gì với mẹ?</p><p><b>Lịch trống, chưa trả lời</b>Có thể nói lời mời đang chờ. Căn cứ nào cho phép coi là đã nhận lời?</p></div><div class="prompt">Ở từng bước, phải nhớ gì và được phép nói gì?</div></section>
+<section class="talk"><small>03   /   THỬ TÌNH HUỐNG PHÚC GÓP Ý</small><h2>Mở phiên khác rồi nói “được”. Được việc nào?</h2><div class="duo"><p><b>Lời mời thứ nhất</b>Mẹ rủ cả nhà đi ăn tối thứ Bảy.</p><p><b>Lời mời thứ hai</b>Nhóm đồ án hỏi tối thứ Bảy có họp được không.</p></div><div class="prompt">Ultron biết có hai lời mời. Có dấu hiệu nào đủ để xác định người dùng đang trả lời lời mời nào?</div><p class="want">Nếu chưa rõ, thử viết câu hỏi lại. Ghi trên sơ đồ lúc nào cần giữ trạng thái chờ và khi nào được cập nhật.</p></section>
+<section class="talk"><small>04   /   RỒI SAO NỮA?</small><h2>Đã đủ căn cứ để bàn kiến trúc chưa?</h2><div class="duo"><p><b>Nếu đã đi hết ba trường hợp</b>Vẽ hai phương án trên cùng một luồng. Một cách theo các bước viết sẵn. Một cách để trợ lý chọn công cụ hoặc gọi agent khi cần.</p><p><b>Nếu còn vướng quyền chia sẻ</b>Thử hai lời nhắn chỉ khác ở chỗ người dùng có cho phép báo bận hay chưa. Bổ sung bảng quyền rồi quay lại kiểm tra.</p></div><div class="prompt">Chọn bước tiếp theo dựa trên kết quả nào vừa quan sát được?</div><p class="want">Khi so kiến trúc, xem cách nào xử lý đúng, dễ kiểm quyền, dễ thử và cần bao nhiêu lượt gọi mô hình.</p></section>
+<section class="talk"><small>TRƯỚC KHI TAN HỌP</small><h2>Hôm nay tụi mình đã thống nhất được gì?</h2><ol><li>So điều đã hẹn với bản vừa thử. Ghi điều đã chốt và lý do.</li><li>Câu nào còn vướng? Lần tới mình thử gì để làm rõ?</li><li>Xem ai nhận chuẩn bị và dẫn buổi tới. Sau họp, Vỹ đính kèm biên bản vào PR #14 rồi cập nhật #10.</li></ol><div class="cta"><a class="button" href="#lich">Soạn Issue cho buổi tới →</a><a href="#bien-ban">Mở mẫu biên bản</a><a href="#dong-issue">Gửi biên bản trên PR</a></div></section>
+</div>
+<div class="deckctl"><button class="copy" id="backSlide">← Trước</button><span id="indicator"></span><button class="button" id="nextSlide">Tiếp →</button></div>
+<p class="hint">Ví dụ minh họa để nhóm dùng thử. Dùng phím ← và → để chuyển trang.</p><div class="next"><a href="#chieu">↑ Đầu trang</a><a href="#lich">Lịch tuần →</a></div></article><article id="lich"><div class="micro">TRƯỚC KHI TAN HỌP</div><h1>Mở Issue và PR chính cho buổi tới</h1>
+<p class="sub">Chỉ cần biết ai nhận buổi tới và nhóm đang vướng gì là có thể bắt đầu. Điền phần đã biết, bỏ trống giờ nếu chưa hẹn. Khi có bản đầu, Vỹ mở PR để mọi người cùng theo dõi và góp ý.</p>
+<div class="plangrid">
+<label>Ai sẽ chuẩn bị và dẫn buổi tới?<select id="host"><option value="">Chọn người nhận</option><option>Vỹ</option><option>Vượng</option><option>Phúc</option><option>Phát</option><option>Phú</option><option>Quân</option></select></label>
+<label>Đã chốt được gì hoặc đang bí ở đâu?<input id="topic" maxlength="420" placeholder="Ví dụ, mới làm rõ yêu cầu của đề"/></label>
+<label>Buổi này kết thúc lúc (nếu biết)<input id="end" max="2099-12-30T23:59" min="2001-01-01T00:00" type="datetime-local"/></label>
+<label>Buổi tới bắt đầu lúc (nếu biết)<input id="date" max="2100-12-31T23:59" min="2001-01-01T00:00" type="datetime-local"/></label>
+<label>Số Issue sau khi mở (nếu có)<input id="issueNumber" max="999999999" min="1" placeholder="Ví dụ, 10" step="1" type="number"/></label>
+<label>Muốn được góp ý trước lúc nào? (tùy chọn)<input id="asktime" type="datetime-local"/></label></div>
+<p class="hint" id="hint"></p>
+<div class="preview"><div class="bar"><b>Tiêu đề Issue</b><button class="copy" id="copyIssueTitle">Sao chép tiêu đề</button></div><div id="issueTitle"></div></div>
+<div class="preview"><div class="bar"><b>Mô tả Issue</b><button class="copy" id="copyissue">Sao chép mô tả</button></div><div id="shortissue"></div></div>
+<div class="preview"><div class="bar"><b>Tiêu đề PR</b><button class="copy" id="copyPrTitle">Sao chép tiêu đề</button></div><div id="prTitle"></div></div>
+<div class="preview"><div class="bar"><b>Mô tả PR</b><button class="copy" id="copypr">Sao chép mô tả</button></div><div id="shortPR"></div></div>
+<p class="hint">Gắn đường dẫn PR vào Issue sau khi mở. Nếu có thêm task hoặc PR, dẫn lại phần cần xem ở PR chính. <a href="#pr">Xem mẫu PR đầy đủ</a></p>
+<div class="intro"><h2>Cả nhóm chuẩn bị thế nào?</h2><button class="button" id="copyplan">Sao chép lịch</button></div>
+<div aria-live="polite" id="timeline"></div><p class="hint">Tất cả theo giờ Việt Nam. Trang này chạy trên máy của bạn, không gửi lên GitHub và không lưu nội dung khi tải lại.</p><div class="next"><a href="#lich">↑ Đầu trang</a><a href="#dong-issue">Sau họp →</a></div></article><article id="dong-issue"><div class="micro">SAU HỌP   /   PR #14   →   ISSUE #10</div><h1>Gửi biên bản rồi cập nhật Issue</h1>
+<p class="sub">Vỹ mở lại <b>PR #14 → Conversation</b> để cả nhóm tìm được bản đã dùng, những lần góp ý và biên bản ở cùng một chỗ. Nếu PR đã merge, Vỹ vẫn có thể bình luận ở đó khi cuộc trao đổi còn mở.</p>
+<h2>1. Đính kèm biên bản trên PR chính</h2>
+<div class="minutes-tip"><b>Trên GitHub</b><span>Dán bình luận bên dưới rồi <a href="https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/attaching-files" rel="noreferrer" target="_blank">kéo tệp biên bản vào ô bình luận</a>. Chờ tệp tải xong rồi gửi. Nếu đã lưu trong repo, dán link tới đúng bản mà cả nhóm mở được. <a href="#bien-ban">Mở mẫu biên bản</a></span></div>
+<div class="preview" id="minutesPreview"><div class="bar"><b>Bình luận trên PR</b><button class="copy" id="copyMinutes">Sao chép</button></div><div id="minutesText"></div></div>
+<p class="hint">Mẫu này lấy nội dung từ phần bạn điền bên dưới. Bạn tự đính kèm tệp trên GitHub. Trang này chỉ soạn lời nhắn.</p>
+<h2>2. Dẫn lại biên bản trên Issue</h2>
+<p>Mở thử biên bản rồi sao chép link tới bình luận vừa gửi. Dán link vào mô tả của #10, giữ lời giao ban đầu ở cuối. Vỹ ghi kết quả và việc còn mở, bàn giao xong mới đóng #10.</p>
+<div class="pair changes"><div class="notice"><small>LÚC VỪA GIAO   ·   #10</small><b>[Meeting] Prepare the agenda for Sunday</b><p>Vỹ nhận chuẩn bị và dẫn buổi sau. Chưa biết nhóm sẽ bàn gì.</p></div><div class="notice mint"><small>KHI ĐÃ HỌP XONG   ·   VẪN LÀ #10</small><b>[Meeting] Discuss when Ultron can share availability</b><p>Vỹ ghi kết quả, phần còn vướng và link bình luận có biên bản trên #14. Vượng nhận buổi tới ở #15.</p></div></div>
+<div class="intro"><h2>Soạn lại tiêu đề và mô tả</h2><span class="hint">Hai loại Issue có hai bản nháp riêng</span></div>
+<div class="plangrid closing">
+<label>Đang hoàn thiện Issue nào?<select id="kind"><option value="meeting">Issue tuần</option><option value="part">Việc tài liệu hoặc task con</option></select></label>
+<label>Ai nhận việc?<select id="owner"><option value="">Chọn người nhận</option><option>Quân</option><option>Vượng</option><option>Phúc</option><option>Phát</option><option>Phú</option><option>Vỹ</option></select></label>
+<label class="wide"><span id="subject-label">Tiêu đề Issue sau họp</span><input id="subject" maxlength="190" placeholder="[Meeting] Discuss when Ultron can share availability"/></label>
+<label><span id="record-label">Ngày họp, hướng đề xuất và nội dung đã bàn</span><textarea id="record" placeholder="Ngày họp, những câu đã đưa ra thảo luận…"></textarea></label>
+<label><span id="outcome-label">Kết quả thực tế, lý do và hướng tiếp theo</span><textarea id="outcome" placeholder="Nếu chưa chốt, ghi rõ còn thiếu gì."></textarea></label>
+<label>Còn gì cần theo dõi? Ai nhận nếu đã hẹn?<textarea id="remaining" placeholder="Ví dụ, Vượng gửi hai ví dụ ở #15 vào thứ Ba."></textarea></label>
+<label class="wide" id="attachmentField">Link bình luận có biên bản trên PR chính<input id="minutesLink" placeholder="Dán link bình luận sau khi đã gửi biên bản"/></label>
+<label><span id="links-label">Bản đã dùng, PR và Issue tuần sau</span><textarea id="links" placeholder="Dán đường dẫn thật, mỗi dòng một liên kết."></textarea></label>
+<label class="wide">Phần giao việc ban đầu cần giữ lại<textarea id="initial" placeholder="Chép lại nội dung gốc và các ghi chú cần giữ trước khi sửa mô tả trên GitHub."></textarea></label>
+</div>
+<div class="preview"><div class="bar"><b>Tiêu đề mới</b><button class="copy" id="copytitle">Sao chép tiêu đề</button></div><div id="newtitle"></div></div>
+<div class="preview"><div class="bar"><b>Mô tả mới</b><button class="copy" id="copydesc">Sao chép mô tả</button></div><div id="newdesc"></div></div>
+<p class="hint">Điền những gì đã có. Mục bỏ trống sẽ được lược đi khi bạn nhập nội dung. Giữ các liên kết và nội dung cũ còn cần thiết. Trang này không sửa hay đóng Issue trên GitHub. Dữ liệu sẽ mất khi tải lại.</p>
+<div class="notice mint"><b>Đóng được chưa?</b><p id="checknote">Mở thử biên bản từ link bình luận trên PR chính. Phần nào còn mở thì dẫn lại nơi nhóm sẽ trao đổi tiếp. Giữ lời giao ban đầu ở cuối mô tả.</p></div><div class="next"><a href="#dong-issue">↑ Đầu trang</a><a href="#agent">Làm cùng agent →</a></div></article><article id="agent"><div class="micro">ULTRON   /   CODEX VÀ CLAUDE CODE</div>
+<h1>Cùng agent chuẩn bị cho buổi họp</h1>
+<p class="sub">Mỗi người có thể kể lại cách mình hiểu buổi tới ở ô cuối rồi nhờ agent đối chiếu với tài liệu, kể cả khi chưa ai mời review. Chọn việc đang làm và sao chép lời nhờ bên dưới.</p>
+<div class="plangrid ask">
+<label>Đang cần làm gì?<select id="act"><option value="understand">Mình hiểu đúng nội dung buổi họp chưa?</option><option value="frame">Góp ý cho khung</option><option value="review">Đọc cả bản trước khi duyệt</option><option value="start">Đề xuất hướng tuần mới</option><option value="prepare">Viết tiếp trên PR đã mở</option><option value="revise">Xem lại sau khi sửa</option><option value="lead">Dẫn buổi họp</option><option value="close">Gửi biên bản và cập nhật Issue</option></select></label>
+<label>Mình là<select id="me"><option>Vỹ</option><option selected="">Vượng</option><option>Phúc</option><option>Phát</option><option>Phú</option><option>Quân</option></select></label>
+<label>Issue tuần<input id="ticket" placeholder="Số, liên kết hoặc đường dẫn bản mẫu"/></label>
+<label>PR, task con hoặc tài liệu liên quan<input id="source" placeholder="Số PR hoặc đường dẫn, nếu có"/></label>
+<label class="wide">Muốn nhờ xem kỹ chỗ nào?<input id="focus" placeholder="Ví dụ, mình hiểu buổi tới sẽ bàn khi nào Ultron được báo bận."/></label>
+</div>
+<div class="preview"><div class="bar"><b>Lời nhờ dành cho agent</b><button class="copy" id="copytask">Sao chép</button></div><div id="taskpreview"></div></div>
+<p class="hint">Dán vào cuộc trò chuyện với agent đang làm việc trong repo tài liệu. Dùng chung nội dung từ <code>AGENTS.md</code> và <code>CLAUDE.md</code>. Trang này không gửi dữ liệu đi.</p>
+<h2>Review lại sau khi Vỹ sửa</h2>
+<blockquote><p><b>Phúc</b>   Đọc lại góp ý của mình ở mục “Đổi phiên” và bản Vỹ vừa cập nhật nhé. Lần này mình đã kiểm tra được cả hai lời mời chưa? Nếu có PR riêng cho sơ đồ, mở bản đó luôn. Chỉ chỗ đã sửa, chỗ còn thiếu rồi cùng mình viết câu trả lời.</p></blockquote>
+<p>Phúc xem lại dẫn chứng, thử đi theo sơ đồ rồi tự quyết định có cần hỏi tiếp không. Nếu còn vướng, Phúc trả lời ngay dưới trao đổi cũ để Vỹ theo dõi.</p>
+<h2>Vượng nhận lời nhờ xem khung từ Vỹ</h2>
+<blockquote><p><b>Vượng</b>   Đọc #10 và PR #14 của Vỹ cùng mình nhé. Vỹ đang hỏi thứ tự các mục ổn chưa, có thiếu gì không. Bạn kể lại Vỹ định làm gì trước đã.</p></blockquote>
+<blockquote><p><b>Agent nói riêng với Vượng</b>   Vỹ muốn thử một tình huống hẹn lịch trước khi bàn kiến trúc. Mình thấy bốn câu đã đi từ đề bài đến cách xử lý. Nhưng nếu trả lời xong cả bốn, nhóm sẽ có gì để so hai cách làm? Trong khung chưa ghi chỗ này.</p></blockquote>
+<blockquote><p><b>Vượng</b>   Ừ, mình muốn Vỹ cho biết cuối buổi có gì cụ thể. Giúp mình viết ngắn gọn để góp ý trước nhé.</p></blockquote>
+<div class="notice"><b>Bình luận nháp gửi Vỹ</b><p>Vỹ ơi, thứ tự này mình thấy ổn. Bạn thêm giúp mình một dòng nói rõ cuối buổi mình sẽ có gì được không? Ví dụ, có sơ đồ và bảng ai được xem gì thì tụi mình dễ bàn kiến trúc tiếp hơn.</p></div>
+<p>Vượng gửi bình luận khi thấy ổn. Vỹ có thể mời Vượng xem lại ngay trên #14. Đến lúc Vỹ nhờ cả nhóm duyệt bản để họp, chọn “Đọc cả bản trước khi duyệt”.</p>
+<p class="hint">Lời thoại và số Issue là ví dụ. Khi xem bản thật, agent cần chỉ rõ phần đã đọc, bằng chứng và điều chưa kiểm được.</p><h2>Đặt hướng dẫn ở đâu?</h2>
+<p>Nhóm dùng chung nội dung trong <code>AGENTS.md</code>. Bên cạnh mỗi tệp có một <code>CLAUDE.md</code> chỉ chứa <code>@AGENTS.md</code>. Khi sửa hướng dẫn, cập nhật <code>AGENTS.md</code> ở đúng thư mục. Claude Code nhập nội dung từ đó.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Thư mục</th>
+<th>Khi nào cần xem hướng dẫn?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-th="Thư mục">Gốc repo</td>
+<td data-th="Khi nào cần xem hướng dẫn?">Hiểu mục tiêu và tìm hướng dẫn đúng việc.</td>
+</tr>
+<tr>
+<td data-th="Thư mục"><code>docs/meetings/</code></td>
+<td data-th="Khi nào cần xem hướng dẫn?">Chuẩn bị, review, dẫn họp và ghi biên bản.</td>
+</tr>
+<tr>
+<td data-th="Thư mục"><code>.github/</code></td>
+<td data-th="Khi nào cần xem hướng dẫn?">Làm việc với Issue, PR và bình luận.</td>
+</tr>
+<tr>
+<td data-th="Thư mục"><code>docs/decisions/</code></td>
+<td data-th="Khi nào cần xem hướng dẫn?">Ghi điều nhóm đã thực sự thống nhất.</td>
+</tr>
+<tr>
+<td data-th="Thư mục"><code>templates/</code></td>
+<td data-th="Khi nào cần xem hướng dẫn?">Chọn và chỉnh mẫu.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Nếu công cụ chưa đọc hướng dẫn của phần đang làm, có thể chỉ thẳng tên tệp. Ví dụ “Đọc AGENTS.md ở gốc và docs/meetings/AGENTS.md rồi xem PR cùng mình.” Các tệp hướng dẫn không tự cấp quyền GitHub hay gửi bình luận.</p>
+<p>Xem <a href="https://developers.openai.com/codex/guides/agents-md/" rel="noreferrer" target="_blank">hướng dẫn Codex</a> và <a href="https://code.claude.com/docs/en/memory#agents-md" rel="noreferrer" target="_blank">cách Claude Code đọc AGENTS.md và CLAUDE.md</a>.</p>
+<div class="next"><a href="#agent">↑ Đầu trang</a><a href="#quy-uoc">Quy ước nhóm →</a></div></article><article id="quy-uoc"><div class="micro">ULTRON  /  CÁCH NHÓM LÀM VIỆC</div><h1>Một buổi họp, sáu người cùng chuẩn bị</h1><div class="toc"><a href="#vai-tro">1. Ai làm gì?</a><a href="#so-do">2. Trao đổi trong tuần</a><a href="#duyet">3. Sẵn sàng để họp</a><a href="#hoan-tat">4. Họp và gửi biên bản</a></div><p><strong>Một người chủ trì. Cả sáu cùng chịu trách nhiệm về nội dung.</strong> Trước khi họp, mỗi người đều biết buổi tới bàn gì, vì sao và còn điểm nào chưa thống nhất. Đến lúc họp, cả nhóm mới quyết định.</p>
+<h2 id="vai-tro">1. Ai chuẩn bị, ai góp ý?</h2>
+<p>Ví dụ Vỹ nhận buổi tới. Vỹ soạn slide hoặc tài liệu để cả nhóm xem, chủ động hỏi những chỗ còn bí, tổng hợp phản hồi, sửa và dẫn buổi họp. Vượng, Phúc, Phát, Phú và Quân cùng theo dõi từ đầu. Mỗi bạn đọc toàn bộ nội dung sẽ bàn, góp ý cho Vỹ và trao đổi trực tiếp với các bạn khác.</p>
+<p>Nếu cả nhóm mới hiểu đề và chưa biết làm gì tiếp thì bắt đầu từ đó. Vỹ có thể viết “Tụi mình đã rõ Ultron phục vụ nhiều người. Bây giờ nên bàn kiến trúc luôn hay thử một tình huống trước? Mọi người nghĩ sao?”. Từ góp ý của cả nhóm, Vỹ phát triển thành nội dung cho buổi tới.</p>
+<h2 id="so-do">2. Trong tuần trao đổi thế nào?</h2>
+<p>Cách nhóm đang dùng là mở Issue khi giao buổi tới, có bản đầu thì mở luôn PR chính. Trên Issue, mọi người xem mục tiêu, trao đổi hướng đi và tìm link tài liệu. Trên PR, mọi người góp ý vào đúng phần đang đọc. Viết ở chỗ thuận tiện, dẫn link sang chỗ khác khi cần.</p>
+<ul>
+<li>Vỹ có thể gửi khung cho Vượng xem sớm, tự soạn xong rồi mời cả nhóm hoặc kết hợp cả hai. Ai cũng có thể góp ý trước khi được mời.</li>
+<li>Nếu Phúc muốn làm riêng sơ đồ, Phúc có thể mở task hoặc PR khác và gửi lại link. Vỹ đưa sơ đồ vào bản chung để mọi người xem cùng các phần còn lại.</li>
+<li>Cần sửa bao nhiêu lần thì trao đổi bấy nhiêu lần. Khi sửa xong, chỉ chỗ vừa đổi và nhờ người đã góp ý xem lại. Không cần mỗi người nhắc lại cùng một ý.</li>
+</ul>
+<p><strong>Ví dụ Phú trả lời Phát</strong> — “Bạn đang nói tới lúc mình đã nhờ Ultron báo giúp. Nếu mình chỉ kể riêng là mình bận thì sao? Tụi mình thử đặt hai câu cạnh nhau nhé.”</p>
+<p><a href="#thu">Xem ví dụ cả tuần</a> · <a href="#y-kien">Mẫu trao đổi</a></p>
+<h2 id="duyet">3. Khi nào mình thấy đủ để họp?</h2>
+<p>Tự hỏi “Nếu một bạn hỏi Chủ nhật họp gì, mình kể lại được chưa? Cả nhóm sẽ xem ví dụ nào? Mọi người đang hiểu khác nhau ở đâu?”. Mỗi người tự kiểm tra khi đọc, không cần nộp câu trả lời.</p>
+<ul>
+<li><strong>Chưa hiểu hoặc còn thiếu thông tin.</strong> Hỏi lại, chỉ rõ chỗ nào cần bổ sung và vì sao. Ví dụ “Trong sơ đồ mình chưa thấy ai nhận được câu trả lời riêng. Bạn thêm người nhận giúp mình nhé.”</li>
+<li><strong>Đã hiểu nhưng còn khác ý.</strong> Cứ nêu cả hai cách nghĩ để bàn khi họp. Ví dụ “Mình nghiêng về hỏi lại, còn Phát nghĩ có thể dùng quyền đã cấp. Hai ví dụ này đủ để tụi mình thử rồi.”</li>
+</ul>
+<p>Khi dùng Approve trên PR chính, <strong>5/5</strong> cho biết năm bạn còn lại xác nhận đã đọc và thấy bản đó đủ để bàn. Góp ý cho một phần vẫn khác với việc xem hết bản chung. Nếu có thay đổi ảnh hưởng đến cách hiểu, báo lại để mọi người xem. Những PR phụ có thể nhờ người phù hợp xem theo nội dung. Đừng suy ra nhóm đã chọn phương án nào từ số lượt duyệt.</p>
+<h2 id="hoan-tat">4. Trong và sau buổi họp</h2>
+<p>Người chủ trì mở bản cả nhóm đã xem và dẫn thẳng vào câu hỏi còn khác ý. Cả nhóm thử các ví dụ, trao đổi và quyết định phần đã đủ căn cứ. Câu nào còn vướng thì thống nhất cách tìm hiểu tiếp. Trước khi tan họp, nhắc lại kết quả và xem ai nhận buổi tới.</p>
+<p>Sau họp, người chủ trì <strong>đính kèm biên bản trong bình luận trên PR đã dùng để họp</strong>, hoặc dẫn tới tệp đầy đủ nếu đã lưu trong repo. Mời cả nhóm kiểm tra xem có thiếu hoặc ghi sai ý nào không. Dán link bình luận vào Issue ban đầu, cập nhật tiêu đề và mô tả, giữ lời giao ban đầu. Bàn giao phần còn mở rồi đóng Issue.</p>
+<p><a href="#bien-ban">Mẫu biên bản</a> · <a href="#close-issue">Mẫu cập nhật Issue</a></p>
+<div class="next"><a href="#quy-uoc">↑ Đầu trang</a><a href="#tai-lieu">Thư mục họp →</a></div></article><article id="tai-lieu"><div class="micro">TÀI LIỆU CHUNG</div><h1>Lưu tài liệu sao cho dễ tìm?</h1><p>Điều cần nhất là từ Issue hay PR chính, ai cũng biết <strong>mở tệp nào trước</strong> và tìm được biên bản sau buổi họp. Nếu chỉ có một bộ slide, dẫn thẳng tới slide. Nếu tài liệu có hình, sơ đồ hay nhiều nguồn, có thể đặt chúng cùng thư mục và dùng một trang HTML để mở đầu.</p>
+<h2>Ví dụ một buổi có nhiều tệp</h2>
+<pre><code class="language-text">docs/
+├── meetings/
+│   └── issue-10/
+│       ├── agenda/
+│       │   ├── index.html              ← mở ở đây
+│       │   ├── assets/style.css
+│       │   └── references/
+│       │       ├── sharing.html
+│       │       └── replies.svg
+│       └── minutes/summary.html         ← biên bản nếu lưu trong repo
+└── decisions/                           ← quyết định cần tra lại lâu dài
+</code></pre>
+<p>Dùng số Issue như <code>issue-10</code> giúp giữ đường dẫn ổn định khi đổi tiêu đề. Đây là một cách sắp xếp. Chỉ tạo thư mục cần dùng. HTML, slide, PDF, văn bản hay định dạng khác đều được miễn cả nhóm mở được.</p>
+<ul>
+<li><strong>Có nhiều tệp phụ?</strong> Dùng đường dẫn tương đối và gửi cả thư mục. Thử mở lại sau khi giải nén để kiểm tra hình và link.</li>
+<li><strong>Có thêm việc hoặc PR liên quan?</strong> Dẫn đến đúng tài liệu từ bản chung. Ví dụ Phúc vẽ sơ đồ ở PR riêng, Vỹ gắn sơ đồ vào phần cả nhóm sẽ xem.</li>
+<li><strong>Dùng link ngoài?</strong> Kiểm tra quyền xem. Nếu nội dung thay đổi thường xuyên, ghi bản đã dùng để hôm sau còn tra được.</li>
+</ul>
+<h2>Mở thử một bộ có nhiều tệp</h2>
+<p>Trong gói mẫu, giải nén cả thư mục rồi mở trang chính <code>examples/meetings/issue-10/agenda/index.html</code>. Từ đó có thể xem hai cách trả lời và hình minh họa. Mở biên bản minh họa <code>minutes/summary.html</code> để xem cách ghi điều đã thống nhất, câu còn mở và hướng tiếp theo.</p>
+<h2>Tìm lại sau họp</h2>
+<p>Gửi biên bản trong bình luận trên PR chính. Nếu biên bản là một trang HTML phụ thuộc nhiều tệp, có thể dẫn tới bản đầy đủ trong repo. Đưa link bình luận vào Issue để lần sau tìm theo chủ đề là thấy cả tài liệu và kết quả. <a href="#close-issue">Xem mẫu cập nhật Issue</a>.</p>
+<div class="next"><a href="#tai-lieu">↑ Đầu trang</a><a href="#mau">Mẫu dùng ngay →</a></div></article><article id="mau"><div class="micro">SAO CHÉP VÀ ĐIỀN THÔNG TIN</div><h1>Mẫu dùng trên GitHub</h1><div class="toc"><a href="#khung">Issue và PR</a><a href="#hoso">Tệp tài liệu</a><a href="#y-kien">Bình luận mẫu</a></div><h2 id="khung">Tạo Issue và Pull Request</h2><p>Mở một mẫu để sao chép các ý cần có. Bạn có thể dùng HTML, slide, PDF hoặc bất kỳ định dạng dễ xem nào. Với mẫu Issue và PR, đưa dòng đầu vào tiêu đề, rồi thay các gợi ý còn lại bằng nội dung của nhóm. Khi chưa có repo, có thể dùng ngay phần này để ghi nội dung buổi họp.</p><details id="hop-tuan"><summary>Issue · Chuẩn bị buổi họp tiếp theo</summary><pre><code>[Meeting] Prepare the agenda for Sunday
+
+Buổi tới · [ngày, giờ]
+Hôm nay nhóm vừa chốt […].
+[…] nhận soạn tài liệu và dẫn buổi sau. Cả sáu cùng theo dõi và góp ý cho nhau.
+Nhánh […] · PR […] · Mở tệp […]</code></pre></details><details id="de-xuat"><summary>Issue · Một câu hỏi cần tìm hiểu</summary><pre><code>[Research] Compare options for sharing availability
+
+## Bạn đang vướng chỗ nào?
+Nêu tình huống, vì sao nó đáng bàn và điều bạn muốn mọi người góp ý. Thêm link liên quan nếu có.</code></pre></details><details id="cong-viec"><summary>Issue · Việc tài liệu hoặc task con</summary><pre><code>[Docs] Add a diagram for pending invitations
+
+## Bạn đang chuẩn bị phần nào?
+Ghi ngắn gọn việc cần làm, phần liên quan và nơi mọi người có thể xem hoặc góp ý.</code></pre></details><details id="pr"><summary>PR · Từ bản đầu đến khi xin duyệt</summary><pre><code>[Meeting] Draft the agenda for Sunday
+
+Refs #[số Issue nếu có]
+
+Mình đang chuẩn bị […] vì […]. Mở trước [tệp hoặc link].
+
+Mình muốn nhờ mọi người xem giúp […]. Có gì thừa, thiếu hoặc chưa rõ không?</code></pre></details><h2 id="hoso">Khung nội dung dùng với mọi định dạng</h2><details id="weekly-review"><summary>Thuật lại và góp ý cho người đang review</summary><pre><code># Cùng một thành viên đọc và review
+
+## Nói riêng với người nhờ
+
+Mình hiểu buổi tới nhóm định bàn […] vì […]. Mọi người đã thống nhất […], còn khác ý ở […]. Xem ở [mục, slide, bình luận hoặc phiên bản]. Mình chưa kiểm tra được […].
+
+Nếu đang xem khung thì xem hướng đi, thứ tự, chỗ thiếu hoặc thừa. Nếu xem lại thì đối chiếu ý cũ với chỗ vừa sửa. Khi đọc bản để họp, kiểm tra cả tài liệu liên quan và xem mình đã đủ thông tin để tham gia bàn chưa.
+
+## Bình luận có thể gửi sau khi cùng xem lại
+
+“Ở đoạn […] mình hiểu là […]. Nếu gặp trường hợp […] thì sao? Mình nghĩ có thể […] vì […].”
+
+Hoặc “Mình xem lại chỗ bạn sửa rồi. Hai trường hợp đã rõ. Mình vẫn nghiêng về cách khác, hôm họp tụi mình bàn tiếp nhé.”
+
+Chỉ nêu điều có ích. Không cần viết nhận xét cho đủ số hay đăng phần trao đổi riêng.</code></pre></details><details id="close-issue"><summary>Sửa tiêu đề và mô tả trước khi đóng Issue</summary><pre><code># Họp xong, cập nhật Issue ban đầu
+
+Ví dụ lúc mới giao là **[Meeting] Prepare the agenda for Sunday**. Khi biết nội dung thực tế, đổi thành **[Meeting] Discuss when Ultron can share availability** để sau này dễ tìm.
+
+## Gợi ý phần mô tả
+
+Hôm […] nhóm đã bàn […].
+
+- Kết quả và lý do […]
+- Điều còn mở […] · Hướng tiếp theo và người nhận nếu có […]
+- Tài liệu đã dùng […] · PR chính […] · Bình luận có biên bản […]
+- Buổi sau hoặc việc liên quan […]
+
+## Lời giao lúc đầu
+
+[Giữ lại nội dung ban đầu để xem nhóm đã đi từ đâu.]
+
+Trước khi đóng, mở thử biên bản từ link trong Issue và xem việc còn vướng đã được bàn giao chưa. Nếu chính việc đang theo dõi vẫn còn dở, có thể tiếp tục ngay trên Issue này.</code></pre></details><details id="de-cuong-hop"><summary>Đề cương để cả nhóm duyệt trước buổi họp</summary><pre><code># Buổi tới tụi mình bàn gì?
+
+Dùng vài câu, một trang HTML, slide hoặc cách nào cả nhóm dễ xem. Có thể bắt đầu từ chỗ chưa rõ rồi bổ sung trong lúc trao đổi.
+
+- Hôm trước mình đã chốt […]. Bây giờ đang vướng […].
+- Mình muốn cả nhóm bàn […] vì […].
+- Cùng xem [ví dụ, sơ đồ, tài liệu hoặc bản thử].
+- Có bạn nghĩ […], có bạn lại nghĩ […]. Nếu thử trường hợp […] thì hai cách sẽ khác nhau ở đâu?
+- Sau khi bàn, mình có thể làm gì tiếp?
+
+Ví dụ “Tụi mình sẽ thử một lần hẹn lịch để xem Ultron được báo gì với cả nhà khi một người nhắn riêng. Có bạn nghĩ nên hỏi lại, có bạn nghĩ có thể dùng quyền đã cấp. Hôm họp mình thử cả hai.”
+
+Ghi chỗ mở tài liệu và dẫn tới phần liên quan nếu nhóm chia thêm việc. Để ngỏ câu trả lời đến khi cả nhóm bàn.</code></pre></details><details id="bien-ban"><summary>Biên bản họp</summary><pre><code># Buổi họp [ngày] · [chủ đề]
+
+Người dẫn […] · Tài liệu đã mở […] · Issue hoặc PR […]
+
+## Tụi mình đã bàn gì?
+
+- Đã xem hoặc thử […] và thấy […].
+- Đã thống nhất […] vì […].
+- Còn khác ý ở […] hoặc chưa đủ thông tin về […].
+
+## Buổi tới
+
+Nhóm muốn tìm hiểu tiếp […]. Người nhận […] · Thời gian nếu đã hẹn […] · Nơi theo dõi […]
+
+Có thể bỏ mục không cần. Nếu chưa có kết luận thì ghi đúng điều còn vướng. Gửi tệp này hoặc link đến bản đầy đủ trong bình luận trên PR chính, mời mọi người kiểm tra rồi dẫn bình luận về Issue.</code></pre></details><details id="quyet-dinh"><summary>Quyết định của nhóm</summary><pre><code># Quyết định của nhóm · [Điều đã thống nhất]
+
+Dùng khi nhóm muốn tra lại một quyết định về sau. Nếu mới có đề xuất, giữ câu hỏi đó trong tài liệu họp để cả nhóm cùng bàn.
+
+- Hôm [ngày], nhóm thống nhất […] trong trường hợp […].
+- Nhóm chọn cách này vì […]. Cách khác đã cân nhắc là […].
+- Có thể xem lại ở [biên bản hoặc đoạn trao đổi ghi rõ kết luận].
+
+Nếu có thay đổi, ghi thêm trước đây nhóm làm thế nào, vì sao đổi và tài liệu nào cần sửa. Phần còn mở hoặc lý do cần xem lại sau này cũng có thể ghi ở đây.</code></pre></details><details id="nghien-cuu"><summary>Ghi chép nghiên cứu và kết quả thử</summary><pre><code># Tìm hiểu · [Câu hỏi nhóm đang vướng]
+
+Tụi mình tìm hiểu chuyện này vì […]. Nếu có câu trả lời, nhóm sẽ hiểu rõ hơn […].
+
+## Mình đã đọc hoặc thử gì?
+
+Chọn phần phù hợp. Nếu đọc tài liệu, dẫn tới đoạn liên quan và ghi rõ điều tài liệu xác nhận. Nếu thử một cách làm, mô tả ngắn cách thử để bạn khác có thể thử lại.
+
+| Tình huống | Dự đoán ban đầu | Kết quả thực tế | Xem lại ở đâu? |
+| --- | --- | --- | --- |
+| … | … | … | … |
+
+## Mình rút ra điều gì?
+
+- Kết quả cho thấy […].
+- Mình nghĩ […] vì […]. Phần chưa kiểm tra được là […].
+- Mình muốn cả nhóm góp ý hoặc thử thêm […].
+
+Nếu có đề xuất từ kết quả này, nêu rõ lý do để cả nhóm cùng cân nhắc khi họp.</code></pre></details><details id="moc"><summary>Tổng kết một đợt làm việc</summary><pre><code># Nhìn lại [giai đoạn] · [Chủ đề]
+
+Dùng khi muốn xâu chuỗi kết quả của nhiều buổi họp. Có thể ghi vài dòng hoặc dùng bảng dưới đây.
+
+Lúc bắt đầu, tụi mình muốn làm rõ […].
+
+| Buổi họp | Nhóm đã thử hoặc bàn gì? | Đã chốt gì và vì sao? | Xem lại ở đâu? |
+| --- | --- | --- | --- |
+| … | … | … | … |
+
+## Sau đợt này
+
+- Nhóm đã làm được gì? Có điều gì khiến cả nhóm đổi hướng?
+- Còn câu hỏi nào chưa trả lời được? Buổi tới nên bàn gì?
+- Khi cùng chuẩn bị và góp ý cho nhau, cách nào hữu ích? Có điều gì muốn thử khác đi?</code></pre></details><details id="phan-hoi"><summary>Lưu phản hồi khi có</summary><pre><code># Góp ý về [chủ đề]
+
+Nếu cần lưu lại một góp ý, có thể ghi ngắn gọn ngay dưới Issue hoặc PR. Nếu đã có bình luận, dẫn lại bình luận đó để mọi người xem được cả cuộc trao đổi.
+
+- **Nhóm hỏi gì?** […]
+- **Người góp ý nói gì?** [Tên người góp ý, ngày, ý chính và nguồn được phép chia sẻ]
+- **Nhóm hiểu thế nào?** […] Có điểm nào cần hỏi lại không?
+- **Sau góp ý, nhóm đã làm gì?** [Chỗ đã sửa hoặc lý do giữ nguyên, nếu có]
+
+Nếu đây vẫn là một đề xuất, ghi rõ điều còn cần cả nhóm bàn. Nếu nhóm đã quyết định, có thể dẫn tới kết luận trong biên bản.</code></pre></details><h2 id="y-kien">Trao đổi với nhóm</h2><h3>Lúc nhận việc</h3>
+<pre><code class="language-text">[Meeting] Prepare the agenda for Sunday
+Buổi tới · [ngày, giờ]
+Hôm nay mình mới chốt […] và còn chưa rõ […].
+[…] nhận tổng hợp nội dung và dẫn buổi tới.
+Nhánh […] · PR […] · Mở bản ở […]
+</code></pre>
+<h3>Mở PR với bản đầu</h3>
+<pre><code class="language-text">[Meeting] Draft the agenda for Sunday
+
+Refs #[số Issue tuần]
+Mình đang chuẩn bị cho buổi […]
+Mở tệp này trước […] · Phần mình đang làm […]
+Lúc này mình muốn mọi người xem giúp […].
+</code></pre>
+<h3>Nhờ một bạn xem khung</h3>
+<pre><code class="language-text">Vượng ơi, mình vừa đưa khung lên PR. Bạn coi giúp mình thứ tự này ổn chưa?
+Có gì thừa, thiếu hay chưa nên nói tới ở buổi này không? Bạn góp ý thôi, chưa cần duyệt nhé.
+</code></pre>
+<h3>Trao đổi với một bạn khác đang review</h3>
+<pre><code class="language-text">Phát ơi, mình đọc ý của bạn thì thấy tụi mình đang hiểu câu “mình bận” khác nhau.
+Bạn đang nghĩ tới lúc người dùng đã nhờ báo giúp, còn mình nghĩ tới lúc chỉ nói riêng.
+Vỹ thêm cả hai trường hợp vào để hôm họp mình thử nhé?
+</code></pre>
+<h3>Mời xem lại lần nữa</h3>
+<pre><code class="language-text">Mình vừa sửa phần […] theo góp ý ở […] vì […].
+Mình giữ nguyên phần […] vì […].
+Bạn xem lại giúp mình còn vướng chỗ nào không nhé.
+</code></pre>
+<h3>Cập nhật hướng đi ở đầu Issue</h3>
+<pre><code class="language-text">Mình đề nghị tuần này […] vì […]
+Một cách khác là […] · Điều mình đang cân nhắc […]
+Hết tuần sẽ có […] để cả nhóm thử […]
+Nếu đủ căn cứ thì […] · Nếu còn vướng thì […]
+PR hiện tại […] · Tệp mở đầu […] · Phần đang cần góp ý […]
+</code></pre>
+<h3>Mời cả nhóm đọc bản để họp</h3>
+<pre><code class="language-text">Mình đã có bản để họp ở […] trên PR […].
+Nhờ mọi người đọc hết xem hướng này ổn chưa. Có phần nào thừa, thiếu hoặc cần sửa không?
+Nếu đủ để đem ra bàn, mọi người Approve bản này giúp mình nhé.
+</code></pre>
+<h3>Đã hiểu nội dung, còn khác ý về cách giải</h3>
+<pre><code class="language-text">Mình đã xem hai ví dụ ở mục Quyền chia sẻ. Đủ để họp rồi.
+Mình vẫn nghiêng về hỏi lại trước khi báo bận. Hôm họp mình muốn nghe thêm cách của Phát.
+</code></pre>
+<h3>Góp ý cụ thể</h3>
+<pre><code class="language-text">Mình đọc đến [đoạn / trang] thì hiểu là […]. Nếu […] thì sao?
+Mình đề nghị […] vì […]
+</code></pre>
+<h3>Sau buổi họp · Bình luận trên PR chính và đính kèm biên bản</h3>
+<pre><code class="language-text">Mình gửi biên bản buổi […] của Issue #[…]. Mọi người xem giúp có chỗ nào cần sửa nhé.
+Bản đã dùng […] · Biên bản [tệp đính kèm hoặc link]
+Đã thống nhất […] vì […]
+Còn mở […] · Người nhận […] · Hẹn […]
+Hướng tiếp theo […] · Issue buổi tới […]
+</code></pre>
+<p>Dán link bình luận có biên bản vào Issue. Sửa tiêu đề và mô tả theo <a href="#close-issue">mẫu đóng Issue</a>. Giữ lại phần giao ban đầu.</p>
+<div class="next"><a href="#mau">↑ Đầu trang</a><a href="#github">Dùng GitHub →</a></div></article><article id="github"><div class="micro">ISSUE  /  PULL REQUEST</div><h1>Cả nhóm trao đổi trên GitHub thế nào?</h1><p>Ví dụ Vỹ nhận buổi tới ở #10 và mở PR #14. Thay các số này bằng số thật khi dùng. Nhóm có thể mở thêm task và PR tùy công việc phát sinh.</p>
+<h2>Khi vừa nhận việc</h2>
+<ol>
+<li>Tạo Issue, chọn người chủ trì. Chỉ cần vài dòng về điều vừa chốt, chỗ còn bí và lịch nếu đã biết.</li>
+<li>Từ <code>main</code>, tạo nhánh như <code>issue-10</code>, thêm bản đầu rồi đẩy lên. <a href="https://docs.github.com/en/pull-requests/how-tos/create-pull-requests/creating-a-pull-request" rel="noreferrer" target="_blank">Mở PR</a> vào <code>main</code>. Bản đầu có thể chỉ là mục tiêu và vài câu hỏi.</li>
+<li>Ghi <code>Refs #10</code> trong mô tả PR và đặt link tới PR trên Issue. Giữ Issue mở để ghi kết quả sau họp. Khi có tài liệu, chỉ rõ tệp nào nên mở trước.</li>
+</ol>
+<h2>Khi mọi người cùng review</h2>
+<ul>
+<li>Muốn hỏi một câu, cứ bình luận trên Issue hoặc PR. Khi nói đến một chỗ cụ thể, dẫn link, tên mục hoặc số slide để bạn khác tìm được ngay.</li>
+<li>Muốn nhờ ai xem, có thể chọn <strong>Reviewers</strong> hoặc gọi tên trong bình luận. Nói rõ cần xem khung, một phần hay cả bản. Sửa xong, dẫn lại góp ý cũ và <a href="https://docs.github.com/en/pull-requests/how-tos/create-pull-requests/requesting-a-pull-request-review" rel="noreferrer" target="_blank">mời xem lại</a> khi cần.</li>
+<li>Có thêm task hay PR thì dẫn phần liên quan về bản chung. Ví dụ, nếu sơ đồ nằm ở PR khác, đưa link đúng bản vào mục đang nói về sơ đồ.</li>
+<li><strong>Comment</strong> để hỏi hoặc góp ý. <strong>Request changes</strong> khi cần sửa trước khi dùng. <strong>Approve</strong> trên PR đề cương khi đã đọc và thấy đủ nội dung để đem ra bàn. Nếu chưa rõ, cứ nói chỗ còn vướng để cùng gỡ.</li>
+</ul>
+<p>Các bạn có thể xem cách nhóm từng trao đổi qua nhiều vòng ở <a href="https://github.com/2609-AWAD-23-3/leetkob/issues/177" rel="noreferrer" target="_blank">Issue #177</a> và <a href="https://github.com/2609-AWAD-23-3/leetkob/pull/178" rel="noreferrer" target="_blank">PR #178 của LeeTKOB</a>.</p>
+<h2>Sau họp, gửi biên bản ở đâu?</h2>
+<p>Mở lại PR chính, vào <strong>Conversation</strong> và <a href="https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/attaching-files" rel="noreferrer" target="_blank">đính kèm biên bản trong bình luận</a>. Có thể kéo tệp PDF vào ô bình luận hoặc dán link tới bản đã lưu. Nếu PR đã merge mà phần trao đổi vẫn mở, cứ gửi bình luận tại đó. Nếu cuộc trao đổi bị khóa, đặt biên bản ở Issue để cả nhóm đọc được và dẫn lại trên PR khi có thể.</p>
+<p>Kiểm tra tệp mở được, sao chép link bình luận về Issue, bổ sung kết quả và hướng đi tiếp. <a href="#close-issue">Xem mẫu sau họp</a>.</p>
+<h2>Khi đưa bộ tài liệu lên GitHub</h2>
+<p>Đặt nội dung của bộ tài liệu ở gốc repo, gồm cả thư mục <code>.github/</code>. Nếu repo đã có mẫu, đối chiếu và giữ lại phần nhóm đang dùng. <a href="#pr">Mẫu PR</a> và các mẫu Issue chỉ giúp soạn nhanh. Mọi người có thể dùng ngay cách làm này với tính năng bình luận và review sẵn có.</p>
+<div class="next"><a href="#github">↑ Đầu trang</a><a href="#bat-dau">Tổng quan →</a></div></article></main>
+<div id="toast" role="status"></div><dialog id="manual"><strong>Chọn và sao chép nội dung bên dưới</strong><textarea readonly aria-label="Nội dung cần sao chép"></textarea><form method="dialog"><button class="button">Đóng</button></form></dialog>
+<script>const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
+const articles=$$('article');
+const chooser=$('#chapters');
+function go(){
+ let t=document.getElementById(location.hash.slice(1)),page=t?.closest('article')||articles[0];
+ articles.forEach(a=>a.hidden=a!==page);
+ $$('nav a').forEach(a=>{if(a.hash==='#'+page.id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ chooser.value=page.id;document.title=chooser.selectedOptions[0].textContent+' · Ultron';
+ if(t&&t!==page){if(t.tagName==='DETAILS')t.open=true;t.scrollIntoView()}else {window.scrollTo(0,0);if(page.id==='chieu')showSlide(0)};
+}
+chooser.onchange=()=>{location.hash=chooser.value;go()};
+window.addEventListener('hashchange',go);
+document.addEventListener('click',e=>{let a=e.target.closest('a');if(a&&a.hash&&a.hash===location.hash){e.preventDefault();go()}});
+let timer;
+async function copy(s){
+ try{await navigator.clipboard.writeText(s)}
+ catch{
+  const ta=document.createElement('textarea');ta.style='position:fixed;left:-9999px';ta.value=s;document.body.append(ta);ta.select();
+  let ok=false;try{ok=document.execCommand('copy')}catch{}ta.remove();
+  if(!ok){$('#manual textarea').value=s;$('#manual').showModal();$('#manual textarea').select();return}
+ }
+ $('#toast').textContent='Đã sao chép';clearTimeout(timer);timer=setTimeout(()=>$('#toast').textContent='',2000);
+}
+$$('pre').forEach(p=>{
+ const box=document.createElement('div');box.className='snippet';
+ p.before(box);box.innerHTML='<div class="bar"><span>Nội dung mẫu</span><button type="button" class="copy">Sao chép</button></div>';
+ box.append(p);box.querySelector('button').onclick=()=>copy(p.innerText.trim());
+});
+const date=$('#date'),end=$('#end'),timeline=$('#timeline'),hour=3600000;
+const dateVi=d=>['Chủ nhật','Thứ hai','Thứ ba','Thứ tư','Thứ năm','Thứ sáu','Thứ bảy'][d.getUTCDay()];
+const fmt=t=>{const d=new Date(t),s=d.toISOString();return dateVi(d)+' '+s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(0,4)+' · '+s.slice(11,16)};
+const iso=t=>new Date(t).toISOString().slice(0,16);
+let plan='',shortissue='',shortPR='';
+function update(){
+ timeline.replaceChildren();
+ const b=end.valueAsNumber,t=date.valueAsNumber,a=$('#asktime'),q=a.valueAsNumber,num=$('#issueNumber');
+ let error='';
+ if(!end.validity.valid||!date.validity.valid||(end.value&&date.value&&t<=b))error='Giờ bắt đầu buổi tới cần muộn hơn lúc kết thúc buổi này.';
+ else if(!num.validity.valid)error='Nhập số Issue nguyên dương, ví dụ 10, hoặc để trống.';
+ else if(!a.validity.valid||(a.value&&((end.value&&q<=b)||(date.value&&q>=t))))error='Chọn giờ góp ý sau buổi này và trước buổi tới, hoặc để trống.';
+ $('#copyIssueTitle').disabled=$('#copyPrTitle').disabled=$('#copyplan').disabled=$('#copyissue').disabled=$('#copypr').disabled=!!error;
+ if(error){$('#issueTitle').textContent=$('#prTitle').textContent='';$('#hint').textContent=error;$('#shortissue').textContent=$('#shortPR').textContent='Kiểm tra lại thông tin ở trên.';return}
+ const who=$('#host').value.trim(),what=$('#topic').value.trim(),n=num.value?String(num.valueAsNumber):'',branch=n?'issue-'+n:'';
+ const day=date.value?iso(t).slice(0,10):'';
+ $('#issueTitle').textContent=day?'[Meeting] Prepare the agenda for '+day:'[Meeting] Prepare the next team meeting';
+ $('#prTitle').textContent=day?'[Meeting] Draft the agenda for '+day:'[Meeting] Draft the next meeting agenda';
+ const lead=who?who+' nhận chuẩn bị tài liệu và dẫn buổi tới.':'Cùng tìm người chuẩn bị và dẫn buổi tới.';
+ shortissue=[day?'Buổi tới · '+fmt(t):'',what,lead,'Cả sáu cùng theo dõi, đọc và góp ý cho nhau.',n?'Nhánh dự kiến · '+branch:''].filter(Boolean).join('\n');
+ shortPR=[n?'Refs #'+n:'',n?branch+' → main':'',who?'Người chủ trì · '+who:'',day?'Buổi tới · '+fmt(t):'',what,'Mời mọi người xem giúp hướng này ổn chưa, còn thiếu gì để hôm họp mình cùng bàn?','Mở trước · '+(n?'docs/meetings/'+branch+'/agenda/':'')+'[tệp hoặc link]',a.value?'Nếu được, nhờ mọi người góp ý trước '+fmt(q)+'.':''].filter(Boolean).join('\n');
+ $('#shortissue').textContent=shortissue;$('#shortPR').textContent=shortPR;
+ $('#hint').textContent=(n?'Gợi ý nhánh '+branch+' → main. ':'Có thể thêm số Issue sau. ')+'Người chủ trì tự chọn khi nào mời ai xem. Các mốc giờ đều có thể để trống.';
+ let rows=[[b,'Khi nhận buổi tới','Ghi lại điều đã biết',lead+' Mở Issue và PR chính từ bản đầu để mọi người có chỗ trao đổi.']];
+ rows.push([q,a.value?'Giờ tự hẹn':'Trước họp','Đọc và góp ý cho nhau','Cùng xem bản đang soạn, trao đổi và kiểm tra chỗ đã sửa. Nếu có thêm task hoặc PR, dẫn lại phần cần xem.']);
+ rows.push([t,'Buổi tới','Cùng bàn và quyết định',(who||'Người chủ trì')+' mở tài liệu và dẫn vào những điểm còn khác ý. Cả nhóm quyết định phần đã đủ căn cứ và bàn hướng tiếp theo.'],[NaN,'Sau họp','Gửi biên bản','Đính kèm biên bản trong bình luận trên PR chính. Dán link bình luận vào Issue, cập nhật tiêu đề và kết quả rồi bàn giao.']);
+ plan=$('#issueTitle').textContent+'\n'+shortissue+'\n\nLịch nhóm · Giờ Việt Nam';
+ for(let [time,rel,title,body] of rows){
+ const row=document.createElement('div');if(rel==='Buổi tới')row.className='meet';
+ row.innerHTML='<div><strong></strong><span></span></div><p><b></b></p>';
+ row.querySelector('strong').textContent=Number.isFinite(time)?fmt(time):rel;row.querySelector('span').textContent=Number.isFinite(time)?rel:'';
+ row.querySelector('b').textContent=title;row.querySelector('p').append(document.createTextNode(body));timeline.append(row);
+ plan+='\n- '+(Number.isFinite(time)?fmt(time):rel)+' — '+title+'. '+body;
+ }
+}
+$$('#lich .plangrid input, #host').forEach(i=>i.oninput=update);
+$('#copyIssueTitle').onclick=()=>copy($('#issueTitle').textContent);$('#copyPrTitle').onclick=()=>copy($('#prTitle').textContent);
+$('#copyplan').onclick=()=>copy(plan);$('#copyissue').onclick=()=>copy(shortissue);$('#copypr').onclick=()=>copy(shortPR);update();
+let step=0;const slides=$$('.talk');
+function showSlide(n){
+ step=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,i)=>s.hidden=i!==step);
+ $('#backSlide').disabled=step===0;$('#nextSlide').textContent=step===slides.length-1?'Về đầu ↺':'Tiếp →';$('#indicator').textContent='Trang '+(step+1)+' / '+slides.length;
+}
+$('#backSlide').onclick=()=>showSlide(step-1);$('#nextSlide').onclick=()=>showSlide((step+1)%slides.length);
+document.addEventListener('keydown',e=>{if($('#chieu').hidden||e.altKey||e.ctrlKey||e.metaKey||$('#manual').open)return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();showSlide(step+(e.key==='ArrowRight'?1:-1))}});
+showSlide(0);
+const drafts={meeting:{},part:{}},fields=['owner','subject','record','outcome','remaining','links','initial','minutesLink'];
+let currentKind=$('#kind').value;
+function closing(){
+ if(currentKind!==$('#kind').value){
+   for(const id of fields)drafts[currentKind][id]=$('#'+id).value;
+   currentKind=$('#kind').value;
+   for(const id of fields)$('#'+id).value=drafts[currentKind][id]||'';
+ }
+ const part=$('#kind').value==='part';
+ $('#subject-label').textContent=part?'Tiêu đề Issue sau khi làm xong':'Tiêu đề Issue sau họp';
+ $('#subject').placeholder=part?'[Docs] Compare two ways to ask for permission':'[Meeting] Discuss when Ultron can share availability';
+ $('#record-label').textContent=part?'Mục tiêu của tài liệu':'Ngày họp, hướng đề xuất và nội dung đã bàn';
+ $('#record').placeholder=part?'Ví dụ, tổng hợp hai cách ghi nhận quyền chia sẻ.':'Ngày họp, các câu đã thảo luận…';
+ $('#outcome-label').textContent=part?'Đã làm được gì?':'Kết quả thực tế, lý do và hướng tiếp theo';
+ $('#outcome').placeholder=part?'Ví dụ, đã bổ sung hai tình huống…':'Nếu chưa chốt, ghi rõ còn thiếu gì.';
+ $('#links-label').textContent=part?'Kết quả và liên kết liên quan':'Bản đã dùng, PR và Issue tuần sau';
+ $('#checknote').textContent=part?'Đã kiểm tra tệp kết quả và báo lại cho cả nhóm chưa? Nếu chính việc này còn dở thì giữ mở. Nếu dừng, ghi rõ lý do.':'Đã đính kèm biên bản trên PR chính chưa? Kiểm tra link trong Issue mở đúng bình luận và tải được biên bản. Phần nào còn mở thì dẫn lại nơi nhóm sẽ trao đổi tiếp. Giữ lời giao ban đầu ở cuối mô tả.';
+ $('#attachmentField').hidden=part;
+ $('#newtitle').textContent=$('#subject').value.trim()||(part?'[Docs] [Task summary]':'[Meeting] [Topic discussed]');
+ const notes=id=>(part?(drafts.meeting[id]||''):$('#'+id).value).trim();
+ const add=(label,value)=>value?label+value:'';
+ $('#minutesText').textContent=['Mình gửi biên bản buổi họp vừa rồi. Mọi người xem giúp mình ghi đúng ý chưa nhé.',add('Nội dung · ',notes('record')),add('Kết quả và lý do · ',notes('outcome')),add('Còn mở · ',notes('remaining')),'Biên bản · [đính kèm tệp ở đây hoặc dán link tới bản đã lưu]'].filter(Boolean).join('\n\n');
+ const item=(prefix,id)=>add(prefix,$('#'+id).value.trim());
+ const details=[item(part?'Người nhận · ':'Người dẫn · ','owner'),item(part?'## Mục tiêu ban đầu\n':'## Ngày họp và nội dung\n','record'),item(part?'## Kết quả\n':'## Kết quả và lý do\n','outcome'),item('## Còn mở\n','remaining'),item(part?'## Tài liệu liên quan\n':'## Tài liệu và lần họp tiếp theo\n','links'),part?'':item('Biên bản trên PR chính · ','minutesLink'),item('## Giao việc ban đầu\n','initial')].filter(Boolean);
+ $('#newdesc').textContent=details.join('\n\n')||'Kết quả · […]';
+
+}
+$$('.closing input,.closing textarea,.closing select').forEach(f=>f.oninput=closing);
+$('#copyMinutes').onclick=()=>copy($('#minutesText').textContent);
+$('#copytitle').onclick=()=>copy($('#newtitle').textContent);$('#copydesc').onclick=()=>copy($('#newdesc').textContent);
+closing();
+const instructions={
+ understand:'Đọc tài liệu và trao đổi của cả nhóm. Buổi tới bàn gì, vì sao và còn ý nào khác nhau? Nếu mình có kể lại bên dưới, đối chiếu giúp mình. Giữ riêng phần trao đổi này.',
+ frame:'Kể lại khung hiện tại và điều người chủ trì muốn hỏi. Xem thứ tự, chỗ nào thừa, thiếu hoặc hơi sớm. Cùng mình cân nhắc trước khi viết bình luận nháp.',
+ review:'Đọc cả bản sẽ dùng, phần liên quan ở task hoặc PR khác và góp ý của mọi người. Kể lại mục tiêu và chỗ cần mình cân nhắc. Phân biệt thiếu dữ liệu để bàn với khác ý về cách giải. Cùng mình nghĩ rồi soạn phản hồi, chưa đăng hoặc duyệt.',
+ start:'Mình nhận buổi sau. Xem nhóm đã chốt gì và đang bí chỗ nào. Gợi ý nên bàn gì tiếp và vì sao. Soạn vài dòng cho Issue và bản đầu của PR chính nếu cần, dùng thông tin đã có. Để mình xem trước.',
+ prepare:'Giúp mình chuẩn bị slide hoặc tài liệu dễ xem. Tổng hợp góp ý của các bạn, dẫn bản liên quan và đặt các ý khác nhau cạnh nhau. Soạn lời nhờ xem chỗ mình đang vướng. Chưa đăng gì.',
+ revise:'Đọc lại góp ý cũ và bản vừa sửa, kể cả task hay PR liên quan nếu cần. Cho mình biết chỗ đã xử lý và điều còn vướng. Soạn lời nhắn tiếp theo, chưa đăng.',
+ lead:'Mở đúng bản cả nhóm sẽ dùng. Giúp mình dẫn từ vấn đề cần bàn đến ví dụ và những ý khác nhau. Gợi ý câu hỏi để các bạn cùng trao đổi. Để ngỏ kết luận.',
+ close:'Đối chiếu ghi chú họp thực tế với tài liệu đã dùng. Soạn biên bản, lời nhắn để đính kèm trên PR chính và phần cập nhật Issue. Chừa chỗ cho link bình luận, giữ lời giao ban đầu, nêu kết quả và điều còn mở. Chưa có ghi chú thì chỉ soạn khung. Chưa đăng hay đóng Issue.'};
+function agentText(){
+ const v=id=>$('#'+id).value.trim();
+ const body=['Mình là '+v('me')+'. Dùng hướng dẫn chung của nhóm và phần dành cho buổi họp trong docs/meetings/.'];
+ if(v('ticket'))body.push('Issue · '+v('ticket'));
+ if(v('source'))body.push('PR hoặc tài liệu · '+v('source'));
+ body.push(instructions[v('act')]);
+ if(v('focus'))body.push('Xem kỹ giúp mình · '+v('focus'));
+ body.push('Dẫn chỗ bạn đã đọc và nói rõ phần chưa kiểm được. Đừng dùng tệp minh họa làm dữ liệu thật.');
+ $('#taskpreview').textContent=body.join('\n\n');
+}
+$$('.ask input,.ask select').forEach(field=>field.oninput=agentText);
+$('#copytask').onclick=()=>copy($('#taskpreview').textContent);
+agentText();
+let closed=[];
+window.addEventListener('beforeprint',()=>{closed=$$('details:not([open])');closed.forEach(d=>d.open=true)});
+window.addEventListener('afterprint',()=>closed.forEach(d=>d.open=false));
+go();</script></body></html>
