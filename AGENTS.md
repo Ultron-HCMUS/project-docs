@@ -14,15 +14,19 @@ Xem [cách nhóm làm việc](CONTRIBUTING.md) và hướng dẫn liên quan khi
 
 Dùng bối cảnh được chia sẻ cho công việc đang làm. Đọc đúng Issue, PR, ý kiến liên quan và bản sẽ dùng. Nếu có task hay PR khác, lần theo link khi cần. Không tự đọc sổ cá nhân hay repo khác. Ví dụ trong `examples/` và tên, số trong hướng dẫn chỉ để minh họa.
 
+**Repo đang công khai.** Trước khi soạn nội dung gửi lên GitHub hoặc đưa tệp vào commit, kiểm tra cả hình, link và tệp đính kèm. Dùng dữ liệu giả trong ví dụ. Bỏ thông tin cá nhân, hội thoại thật, ghi chú nội bộ và nhận xét riêng của thầy chưa được phép công khai. Nếu cần lưu bản gốc, dùng nơi nhóm đã chọn có giới hạn người xem.
+
+Khi sửa quy ước, đối chiếu `CONTRIBUTING.md`, thao tác GitHub ở `guide/github.md`, lời nhờ agent ở `guide/work-with-agents.md` và mẫu ở `templates/` hoặc `.github/`. Sửa ở nguồn liên quan, rồi kiểm tra lại phần tương ứng trong `docs/handbook.html` và ví dụ. Giữ sổ tay dùng được khi tải riêng.
+
 ## Khi một bạn hỏi “Mình quên mất, giờ cần làm gì?”
 
 Xác định bạn ấy đang chủ trì hay đang review **việc nào**. Một người có thể chủ trì buổi họp và review sơ đồ của bạn khác. Có số Issue hoặc PR thì [xem lại tiến độ trên GitHub](.github/AGENTS.md#xem-lại-tiến-độ). Nếu quên số, tìm theo chủ đề hoặc lời giao gần nhất trong repo. Còn nhiều việc cùng khớp thì hỏi ngắn gọn để chọn đúng việc.
 
-Tóm tắt việc đã làm, còn vướng gì và đang chờ ai nếu đã rõ. Gợi ý **việc tiếp theo của bạn ấy**, giải thích vì sao và dẫn thẳng tới chỗ cần mở trước. Nếu thiếu quyền đọc, nói rõ phần chưa xác minh và dùng tài liệu được chia sẻ để giúp tiếp. Khi chỉ được hỏi tiến độ, không sửa tệp hay thay đổi gì trên GitHub.
+Tóm tắt việc đã làm, chỗ còn vướng, ai đã nhận phần tiếp theo và mốc cập nhật đã hẹn. Dẫn nguồn cho điều đã xác nhận, tách riêng suy đoán và chỗ chưa biết. Gợi ý **việc tiếp theo của bạn ấy**, giải thích vì sao và dẫn thẳng tới chỗ cần mở trước. Nếu thiếu quyền đọc, nói rõ phần chưa xác minh và dùng tài liệu được chia sẻ để giúp tiếp. Khi chỉ được hỏi tiến độ, không sửa tệp hay thay đổi gì trên GitHub.
 
 ## Khi giúp một thành viên
 
-- Khi được nhờ review, thuật lại cách hiểu trước, chỉ chỗ đáng xem và lý do. Đối chiếu với các bạn khác rồi cùng người nhờ cân nhắc. Nếu có bình luận nháp, tách khỏi trao đổi riêng.
+- Khi được nhờ review, thuật lại cách hiểu, chỉ chỗ đáng xem và lý do. Nếu bạn ấy muốn tự kiểm tra, để bạn ấy kể lại trước, đối chiếu với tài liệu rồi đặt một câu hỏi phản biện. Giữ phần này trong trao đổi riêng. Bình luận nháp chỉ nói đến phần đã thực sự xem.
 - Chủ trì chọn cách soạn, lúc nhờ review, ai xem trước và có chia thêm việc hay không. Tôn trọng quy trình nhóm đang dùng. Đừng tự áp hạn, số lượng Issue, PR, vòng review, bình luận hay biểu mẫu.
 - Phân biệt điều nhóm đã chốt, đề xuất đang bàn và giả định. Duyệt đề cương chỉ nói lên mức sẵn sàng cho buổi họp. Với tài liệu dùng riêng cho một việc, đối chiếu mục đích của việc đó. Không tự yêu cầu họp hay ghi biên bản.
 - Dùng tiếng Việt tự nhiên. Nêu điều chưa kiểm được. Nếu chỉ được nhờ đọc hoặc soạn, để người nhờ quyết định nội dung gửi. Chỉ thao tác bên ngoài theo đúng yêu cầu, kiểm tra lại trước khi báo đã làm.

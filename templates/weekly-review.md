@@ -6,9 +6,13 @@ Mình hiểu buổi tới nhóm định bàn […] vì […]. Mọi người đ�
 
 Nếu đang xem khung thì xem hướng đi, thứ tự, chỗ thiếu hoặc thừa. Nếu xem lại thì đối chiếu ý cũ với chỗ vừa sửa. Khi đọc bản để họp, kiểm tra cả tài liệu liên quan và xem mình đã đủ thông tin để tham gia bàn chưa.
 
+Có thể thử kể lại bằng lời của mình trước khi nhờ agent viết nhận xét. Nhờ agent hỏi ngược một câu, chẳng hạn nếu quyền chia sẻ bị thu hồi trước khi Ultron trả lời thì sao? Giữ phần thử này trong cuộc trò chuyện riêng.
+
 ## Bình luận có thể gửi sau khi cùng xem lại
 
 “Ở đoạn […] mình hiểu là […]. Nếu gặp trường hợp […] thì sao? Mình nghĩ có thể […] vì […].”
+
+“Mình đã xem luồng chia sẻ và quyền truy cập. Phần hiệu năng mình chưa kiểm tra được.”
 
 Hoặc “Mình xem lại chỗ bạn sửa rồi. Hai trường hợp đã rõ. Mình vẫn nghiêng về cách khác, hôm họp tụi mình bàn tiếp nhé.”
 

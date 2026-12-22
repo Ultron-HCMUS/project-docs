@@ -14,21 +14,24 @@ Gửi agent tên hoặc đường dẫn đến việc đang làm, kèm một đo
 
 Không nhớ số thì ghi chủ đề. Nếu không đọc được GitHub, nhờ agent chỉ rõ phần còn thiếu rồi gửi đúng đoạn được phép chia sẻ. Đừng dùng số Issue hay tên trong ví dụ làm dữ liệu thật. Đọc lại dẫn chứng trước khi gửi bình luận hoặc quyết định duyệt.
 
+**Repo đang công khai.** Trước khi đăng, xem lại cả tệp đính kèm. Dùng dữ liệu giả cho ví dụ. Tách ghi chú nội bộ, thông tin cá nhân và nhận xét riêng của thầy khỏi phần gửi lên GitHub.
+
 ### Lần trước mình làm đến đâu rồi?
 
 Chỉ nhớ một câu trong buổi họp cũng được. Từ đó, tìm lại đúng việc và xem mình cần làm gì tiếp.
 
 - **Mở trước** · Issue, PR, bình luận hoặc ghi chú gần nhất mà bạn còn nhớ.
-- **Nhờ agent** · Tìm đúng việc, nói rõ phần đã xong, phần còn vướng và ai đang chờ ai.
+- **Nhờ agent** · Tách điều đã được xác nhận khỏi suy đoán. Tìm bản mới nhất và mốc cập nhật đã hẹn.
 - **Mình tự xem** · Kiểm tra đúng việc của mình. Nếu có vài việc giống nhau, chọn đúng cái trước khi đi tiếp.
 - **Khi nào xong?** Mình biết nên mở gì trước và có thể bắt tay vào việc tiếp theo.
 
 ```text
-Lần trước mình làm đến đâu rồi? Dựa vào thông tin mình đưa, tìm đúng việc và xác
-định vai trò của mình trong việc đó. Nếu có nhiều khả năng, đưa các link để mình
-chọn. Đọc Issue, PR, các lượt review, bản sửa mới nhất và biên bản liên quan nếu
-có. Tóm tắt điều đã xong, điều còn vướng, ai đang chờ ai và việc tiếp theo mình
-nên làm. Chỉ rõ nên mở tệp hay bình luận nào trước. Đừng tự giao việc cho ai.
+Lần trước mình làm đến đâu rồi? Tìm đúng việc và vai trò của mình. Nếu còn vài
+khả năng, đưa link để mình chọn. Đọc Issue, PR, bình luận, bản sửa và biên bản
+liên quan. Tóm tắt việc đã làm, chỗ vướng, ai đã nhận bước tiếp theo và khi nào
+hẹn cập nhật. Phân biệt người mới được mời review, người đã góp ý một phần và
+người xác nhận đã đọc bản chung. Nêu riêng điều chưa chắc và chỉ chỗ mình nên
+mở trước.
 Dẫn chỗ đã đọc, nói rõ phần chưa kiểm được. Chỉ trao đổi với mình, chưa sửa tệp
 hay thực hiện thay đổi trên GitHub.
 ```
@@ -54,20 +57,22 @@ Một câu trả lời hữu ích sẽ chỉ đúng bình luận cũ, bản vừ
 
 Mình chuẩn bị bản chung, tổng hợp góp ý và dẫn buổi họp. Nếu chỉ phụ trách một tài liệu, dùng những mục liên quan đến việc đó. Có thể nhờ cả nhóm góp ý từ khi mới có khung hoặc khi đã có bản đầy đủ.
 
+Chưa có lịch họp vẫn hẹn được lần cập nhật đầu. Ví dụ “Tối thứ Tư mình gửi khung. Nếu vẫn chưa chọn được hướng, mình sẽ ghi chỗ đang bí để mọi người cùng gỡ.” Nếu quá hẹn mà chưa thấy tin, bạn nào cũng có thể hỏi và đề nghị làm cùng hoặc nhận thay.
+
 ### Vừa nhận việc
 
 Kể cả khi mới có vài dòng, cả nhóm vẫn biết mình nhận phần nào và xem bản đang làm ở đâu.
 
 - **Mở trước** · Lời giao việc, biên bản gần nhất và Issue hoặc PR đã có.
 - **Nhờ agent** · Tìm xem đã có ai mở việc này chưa. Soạn phần còn thiếu để mọi người theo dõi.
-- **Mình tự xem** · Đọc lại mục tiêu, người nhận và điều còn chưa rõ. Chỉ hẹn ngày khi nhóm đã thống nhất.
-- **Khi nào xong?** Mọi người biết mình đang chuẩn bị gì và xem bản đầu ở đâu.
+- **Mình tự xem** · Hẹn lần cập nhật đầu tiên, kể cả khi chưa có lịch họp. Nếu trễ, báo sớm chỗ vướng và phần cần người hỗ trợ.
+- **Khi nào xong?** Cả nhóm biết mình nhận gì, theo dõi ở đâu và khi nào mình sẽ báo lại.
 
 ```text
-Mình vừa nhận việc này. Tìm Issue, nhánh và PR hiện có trước. Tóm tắt lời giao
-và soạn vài dòng cho Issue. Khi có bản đầu, gợi ý tên nhánh và soạn mô tả PR kèm
-tệp cần mở trước. Nếu đã có Issue, dùng Refs với đúng số. Tách phần đã biết khỏi
-câu hỏi cần cả nhóm góp ý.
+Mình vừa nhận việc này. Tìm Issue, nhánh và PR đã có. Soạn vài dòng về việc
+mình nhận, điều chưa rõ và mốc mình sẽ báo lại. Chừa chỗ cho mình tự hẹn nếu
+chưa có mốc. Khi có bản đầu, gợi ý tên nhánh và soạn mô tả PR kèm tệp cần mở
+trước. Nếu đã có Issue, ghi Refs với đúng số.
 Dẫn chỗ đã đọc, nói rõ phần chưa kiểm được. Chỉ trao đổi với mình, chưa sửa tệp
 hay thực hiện thay đổi trên GitHub.
 ```
@@ -77,15 +82,16 @@ hay thực hiện thay đổi trên GitHub.
 Tìm một vấn đề đáng bàn dựa trên chỗ nhóm đang vướng.
 
 - **Mở trước** · Kết quả lần trước, câu hỏi còn mở và lý do nhóm chưa đi tiếp được.
-- **Nhờ agent** · Gợi ý vài hướng, mỗi hướng kèm ví dụ và điều nhóm có thể làm được sau buổi họp.
-- **Mình tự xem** · Chọn hướng giúp gỡ vướng trước mắt. Có cần hiểu thêm điều gì trước khi bàn kiến trúc không?
-- **Khi nào xong?** Mình kể được vì sao cần bàn việc này bây giờ và sẽ đem ví dụ nào ra thử.
+- **Nhờ agent** · Tìm điều nhóm cần biết để chọn giữa các hướng, rồi đề xuất cách thử ít tốn công nhất.
+- **Mình tự xem** · Kết quả thử có giúp mình chọn hướng không? Nếu đã thử mà vẫn bí, cùng nhóm cân nhắc hỏi thầy.
+- **Khi nào xong?** Mình biết cần thử gì, ghi lại kết quả nào và kết quả đó giúp nhóm quyết định gì.
 
 ```text
-Tụi mình chưa biết buổi sau nên bàn gì. Từ điều đã chốt và chỗ đang bí, gợi ý
-vài hướng. Với mỗi hướng, nêu lý do nên bàn lúc này, kiến thức cần có, ví dụ để
-thử và kết quả giúp nhóm đi tiếp. Nói rõ hướng nào có thể để sau. Để mình chọn
-trước khi soạn đề cương.
+Nhóm sắp cần quyết định gì? Điều gì chưa biết đang cản trở quyết định đó? Cách
+ít tốn công nhất để tìm hiểu là gì? Kết quả nào sẽ giúp chọn hướng tiếp theo?
+Áp dụng vào việc đang bàn, gợi ý một cách thử nhỏ và để mình chọn. Nếu đã thử
+mà vẫn bí, tóm tắt cách đã thử, kết quả và câu hỏi cụ thể có thể nhờ thầy góp
+ý.
 Dẫn chỗ đã đọc, nói rõ phần chưa kiểm được. Chỉ trao đổi với mình, chưa sửa tệp
 hay thực hiện thay đổi trên GitHub.
 ```
@@ -114,14 +120,14 @@ Giúp người nhận biết cần xem khung, một phần vừa sửa hay toàn
 
 - **Mở trước** · PR mới nhất, tệp mở đầu và các ý mình muốn hỏi.
 - **Nhờ agent** · Soạn lời bàn giao ngắn, nói rõ cách mở tài liệu, chỗ cần xem và cách phản hồi.
-- **Mình tự xem** · Tự chọn người cần hỏi, thời điểm gửi và phạm vi review. Có thể hỏi lại nhiều lần.
+- **Mình tự xem** · Chọn người cần hỏi và lúc muốn nhận phản hồi. Kiểm tra bản định gửi có thể chia sẻ công khai chưa.
 - **Khi nào xong?** Người nhận biết bắt đầu ở đâu và mình đang cần họ góp ý điều gì.
 
 ```text
-Đọc đúng bản hiện tại rồi soạn lời bàn giao để mình xem trước. Viết như đang
-nhắn cho nhóm, kèm link mở đầu, cách xem và câu hỏi cụ thể. Nếu chỉ cần xem
-khung hoặc xem lại một chỗ vừa sửa, nói rõ điều đó. Giữ nguyên Draft hay Ready
-và danh sách reviewer. Chưa gửi lời mời.
+Soạn lời bàn giao ngắn kèm link bản hiện tại và cách mở. Mình cần mọi người xem
+khung, phần vừa sửa hay cả bản? Nêu câu hỏi cụ thể và mốc phản hồi nếu mình đã
+hẹn. Với đề cương, nhờ các bạn cho biết đã sẵn sàng, còn vướng gì hoặc khi nào
+xem được. Giữ nguyên Draft hay Ready và danh sách reviewer. Chưa gửi lời mời.
 Dẫn chỗ đã đọc, nói rõ phần chưa kiểm được. Chỉ trao đổi với mình, chưa sửa tệp
 hay thực hiện thay đổi trên GitHub.
 ```
@@ -136,10 +142,10 @@ Biết điều gì cần sửa ngay và điều gì nên giữ lại để cả 
 - **Khi nào xong?** Mỗi ý quan trọng có chỗ đã sửa, lý do giữ lại hoặc câu hỏi cần trao đổi tiếp.
 
 ```text
-Đối chiếu từng góp ý với bản mới. Dẫn về bình luận gốc và chỗ đã sửa. Nếu hai
-bạn đang hiểu khác nhau, đưa ví dụ làm rõ cả hai cách hiểu. Đề xuất chỗ cần sửa,
-chỗ cần hỏi lại và soạn lời phản hồi để mình xem. Đừng tự đánh dấu đã giải
-quyết.
+Đối chiếu từng góp ý với bản mới, dẫn lại bình luận gốc và chỗ đã sửa. Nếu còn
+bất đồng, gợi ý một ví dụ giúp phân biệt các phương án. Soạn đoạn cập nhật ngắn
+cho PR, nêu bản mới nhất, phần đã đổi, điều còn mở và chỗ cần xem lại. Đừng tự
+đánh dấu đã giải quyết.
 Dẫn chỗ đã đọc, nói rõ phần chưa kiểm được. Chỉ trao đổi với mình, chưa sửa tệp
 hay thực hiện thay đổi trên GitHub.
 ```
@@ -149,15 +155,15 @@ hay thực hiện thay đổi trên GitHub.
 Biết cả nhóm sẽ xem bản nào và còn điểm gì chưa rõ.
 
 - **Mở trước** · PR chính, các tệp liên quan, phản hồi của năm bạn và thay đổi từ lần họ xem gần nhất.
-- **Nhờ agent** · Kiểm tra link, chỗ vừa đổi và các ý còn khác nhau. Tách phần chưa ai xác nhận.
-- **Mình tự xem** · Thử mở bản sẽ chiếu. Xem có thay đổi nào cần báo lại để các bạn đọc kịp không.
-- **Khi nào xong?** Mình mở được tài liệu, biết những gì cần hỏi lại và có thể dẫn vào buổi họp.
+- **Nhờ agent** · Đối chiếu từng phản hồi với đúng phiên bản. Nêu chỗ thay đổi có thể khiến các bạn hiểu khác đi.
+- **Mình tự xem** · Nếu chưa đủ 5/5, báo tình hình để nhóm chọn phần bàn tiếp và phần cần thêm thời gian. Giữ PR chính mở khi còn chuẩn bị.
+- **Khi nào xong?** Cả nhóm tìm được bản sẽ dùng và biết phần nào cần làm rõ trước khi quyết định.
 
 ```text
-Rà lại bản sẽ chiếu và các tài liệu đi kèm. Ai đã xem phần nào, bản nào, có gì
-thay đổi sau đó? Với đề cương, phân biệt góp ý một phần với xác nhận đã đọc cả
-bản. Đừng suy ra ai đã sẵn sàng từ việc họ im lặng. Giúp mình liệt kê chỗ còn
-thiếu và các câu nên đưa ra họp.
+Rà lại bản sẽ chiếu và các tài liệu đi kèm. Ai đã xem phần nào, bản nào? Tách
+chỉnh sửa trình bày khỏi thay đổi ảnh hưởng cách hiểu. Ai cần xem lại chỗ nào?
+Nếu chưa đủ 5/5, soạn lời báo nhóm, gợi ý phần có thể bàn và phần nên để sau.
+Đừng suy ra ai đã sẵn sàng từ việc họ im lặng.
 Dẫn chỗ đã đọc, nói rõ phần chưa kiểm được. Chỉ trao đổi với mình, chưa sửa tệp
 hay thực hiện thay đổi trên GitHub.
 ```
@@ -166,15 +172,16 @@ hay thực hiện thay đổi trên GitHub.
 
 Đưa mọi người vào đúng chỗ cần trao đổi và ghi lại được lý do của từng lựa chọn.
 
-- **Mở trước** · Bản cả nhóm đã xem, ví dụ sẽ thử và những điểm còn khác ý.
+- **Mở trước** · Bản đã chọn để chiếu, ví dụ sẽ thử và những điểm còn khác ý hoặc chưa được xem.
 - **Nhờ agent** · Gợi ý cách mở đầu, câu hỏi để so các phương án và chỗ cần ghi lại kết quả.
 - **Mình tự xem** · Hỏi lại xem mình đã ghi đúng ý các bạn chưa. Thiếu dữ kiện thì để câu hỏi mở.
 - **Khi nào xong?** Cả nhóm phân biệt được điều vừa chốt, điều còn vướng và ai đã nhận làm tiếp.
 
 ```text
-Mình đang dẫn buổi họp. Từ bản cả nhóm đã xem, gợi ý cách mở đầu bằng ví dụ, câu
-hỏi cho từng điểm còn khác ý và điều cần ghi lại. Chỉ dùng ghi chú mình cung cấp
-khi tóm tắt phát biểu. Để trống kết luận nếu nhóm chưa xác nhận.
+Mình đang dẫn buổi họp. Dựa vào bản đang dùng, gợi ý cách mở đầu bằng ví dụ và
+câu hỏi cho từng điểm còn khác ý. Nếu chưa đủ dữ kiện, gợi ý việc nhỏ để thử
+tiếp. Chỉ dùng ghi chú mình cung cấp khi tóm tắt phát biểu. Để trống kết luận
+nếu nhóm chưa xác nhận.
 Dẫn chỗ đã đọc, nói rõ phần chưa kiểm được. Chỉ trao đổi với mình, chưa sửa tệp
 hay thực hiện thay đổi trên GitHub.
 ```
@@ -185,14 +192,15 @@ hay thực hiện thay đổi trên GitHub.
 
 - **Mở trước** · Ghi chú thật, bản đã dùng khi họp, PR chính và Issue ban đầu.
 - **Nhờ agent** · Soạn biên bản, lời nhắn trên PR chính và bản cập nhật tiêu đề, mô tả Issue.
-- **Mình tự xem** · Xác nhận kết quả với nhóm. Đính kèm biên bản trên PR chính, dẫn link bình luận về Issue và giữ lời giao ban đầu.
-- **Khi nào xong?** Đọc được biên bản từ Issue, việc còn mở đã có chỗ theo dõi. Chỉ đóng sau khi bàn giao.
+- **Mình tự xem** · Kiểm tra bản được phép công khai. Đính kèm trên PR chính, dẫn link bình luận về Issue và giữ lời giao ban đầu.
+- **Khi nào xong?** Biết việc gì còn mở, ai đã nhận, khi nào cập nhật và theo dõi ở đâu. Giữ việc chưa phân công ở nơi nhóm còn theo dõi.
 
 ```text
-Dựa trên ghi chú thật, soạn biên bản gồm điều đã chốt, lý do, phần còn mở và
-người đã nhận tiếp. Nếu thiếu ghi chú, chỉ soạn khung. Soạn lời nhắn kèm biên
-bản cho PR chính, kể cả khi đã merge. Gợi ý tiêu đề tiếng Anh và mô tả Issue,
-giữ lời giao ban đầu và chừa chỗ dán link bình luận. Chưa đăng hay đóng Issue.
+Từ ghi chú thật, soạn biên bản nêu kết quả và lý do. Với từng việc còn mở, ghi
+việc tiếp theo, ai đã nhận, mốc cập nhật và nơi theo dõi. Thiếu người nhận thì
+ghi “chưa phân công”. Nếu chưa có ghi chú, chỉ soạn khung. Tách phần riêng.
+Soạn lời nhắn cho PR chính và cập nhật Issue với tiêu đề tiếng Anh, giữ lời
+giao cũ và chừa chỗ cho link bình luận. Chưa đăng hay đóng Issue.
 Dẫn chỗ đã đọc, nói rõ phần chưa kiểm được. Chỉ trao đổi với mình, chưa sửa tệp
 hay thực hiện thay đổi trên GitHub.
 ```
@@ -203,13 +211,17 @@ hay thực hiện thay đổi trên GitHub.
 
 Nếu được nhờ xem một phần, nói rõ mình đã xem đến đâu. Khi tự đánh giá đã đủ để họp chưa, đọc toàn bộ bản chung. Có thể góp ý từ sớm và xem lại nhiều lần.
 
+> Mình đã thử luồng gửi lời mời và kiểm tra ai thấy câu trả lời. Phần hiệu năng mình chưa đủ dữ liệu để đánh giá.
+
+Nếu muốn tự kiểm tra, thử gập đoạn chat lại và kể bằng lời của mình. Nhờ agent đổi một chi tiết, chẳng hạn “Nếu người dùng thu hồi quyền báo bận sau khi nhận lời mời nhưng trước lúc Ultron trả lời thì sao?”. Cứ thử trả lời riêng, không cần nộp lên GitHub.
+
 ### Vừa được nhờ review
 
 Hiểu người gửi đang cần mình xem phần nào và vì sao họ làm việc này.
 
 - **Mở trước** · Lời nhờ review, Issue gốc, mô tả PR, tệp mở đầu và trao đổi mới nhất.
 - **Nhờ agent** · Kể lại mục tiêu, thay đổi chính và những điểm mọi người còn tranh luận.
-- **Mình tự xem** · Tự mở bản thật. Nếu được nhờ xem khung, tập trung vào thứ tự, phần thiếu hoặc quá sớm.
+- **Mình tự xem** · Mở bản thật, nói rõ mình đã xem được phần nào. Nếu chưa xem kịp thì báo khi nào mình có thể phản hồi.
 - **Khi nào xong?** Mình nói lại được người gửi muốn giải quyết gì và cần mình góp ý ở đâu.
 
 ```text
@@ -232,10 +244,10 @@ Tìm đúng đoạn làm mình bị vướng thay vì đoán ý người viết.
 - **Khi nào xong?** Mình chỉ ra được đoạn đã hiểu và câu hỏi nào vẫn cần trả lời.
 
 ```text
-Mình chưa hiểu đoạn này. Giải thích bằng lời dễ hiểu, đi qua một ví dụ rồi đối
-chiếu với tài liệu. Tách điều tác giả đã viết khỏi phần bạn suy đoán. Nếu mình
-có kể lại cách hiểu, chỉ ra chỗ khớp và chỗ lệch. Giúp mình hỏi đúng điều còn
-thiếu.
+Giải thích đoạn này bằng một ví dụ. Tách điều tác giả viết khỏi điều bạn suy
+đoán. Trước khi viết nhận xét, để mình tự kể lại cách hiểu rồi đối chiếu với
+tài liệu. Chỉ ra chỗ mình hiểu sai hoặc thiếu và đặt một câu hỏi phản biện để
+mình thử trả lời. Đừng đưa phần này vào bình luận.
 Dẫn chỗ đã đọc, nói rõ phần chưa kiểm được. Chỉ trao đổi với mình, chưa sửa tệp
 hay thực hiện thay đổi trên GitHub.
 ```
@@ -250,9 +262,9 @@ Xem đề xuất có còn hợp lý khi một chi tiết trong ví dụ thay đ�
 - **Khi nào xong?** Mình có thể chỉ đúng chỗ cần hỏi, kèm ví dụ và ảnh hưởng nếu bỏ qua.
 
 ```text
-Chọn một giả định quan trọng trong tài liệu đang xem. Thử thay đúng một chi tiết
-trong ví dụ rồi xem kết quả còn đúng không. Giúp mình kiểm tra lại và diễn đạt
-ảnh hưởng nếu bỏ qua trường hợp đó. Nếu chưa thấy vấn đề, cứ nói rõ.
+Chọn một giả định quan trọng rồi thay một chi tiết trong ví dụ. Để mình thử
+đoán kết quả trước. Đối chiếu với bản đang xem, chỉ ra chỗ còn thiếu và ảnh
+hưởng nếu bỏ qua trường hợp đó. Nếu chưa thấy vấn đề, cứ nói rõ.
 Dẫn chỗ đã đọc, nói rõ phần chưa kiểm được. Chỉ trao đổi với mình, chưa sửa tệp
 hay thực hiện thay đổi trên GitHub.
 ```
@@ -317,8 +329,8 @@ hay thực hiện thay đổi trên GitHub.
 Tìm ý bị bỏ sót hoặc ghi khác với điều nhóm đã thống nhất, trước khi dựa vào đó làm tiếp.
 
 - **Mở trước** · Bình luận có biên bản trên PR chính, ghi chú thực tế và phần cập nhật Issue.
-- **Nhờ agent** · So các nguồn, chỉ ra chỗ ghi khác nhau và phần chưa đủ căn cứ.
-- **Mình tự xem** · Kiểm tra lại phát biểu của mình và việc mình thực sự nhận. Hỏi nhóm nếu chưa chắc.
+- **Nhờ agent** · So biên bản với ghi chú, kiểm tra điều đã chốt và nơi theo dõi từng việc còn mở.
+- **Mình tự xem** · Kiểm tra phát biểu, phần việc mình nhận và mốc đã hẹn. Gặp chỗ chưa chắc thì hỏi lại nhóm.
 - **Khi nào xong?** Mình biết có gì cần đính chính và lần tới tìm lại kết quả ở đâu.
 
 ```text
