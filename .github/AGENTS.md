@@ -2,6 +2,15 @@
 
 Đọc [hướng dẫn chung](../AGENTS.md) và [cách nhóm dùng GitHub](../guide/github.md). Xác nhận đúng repo `Ultron-HCMUS/project-docs`, số Issue, PR và người đang nhờ. Nếu chỉ được giao soạn hoặc review, trả bản nháp. Chỉ đăng, gửi lời mời, duyệt, gộp hoặc đóng khi được giao đúng việc đó.
 
+## Xem lại tiến độ
+
+Đọc lời giao trên Issue, PR liên quan, bình luận và các trao đổi ngay trên dòng đã sửa. Đối chiếu với bản mới nhất của PR. Nếu chỉ có Issue, xem phần đã làm ngay trên đó. Nếu chỉ có PR, dựa vào mục đích và thay đổi trên PR.
+
+- **Người chủ trì** cần biết phần nào đã có, góp ý nào còn chờ trả lời và bản nào cần gửi lại cho mọi người xem. Dẫn link đến đúng tệp hoặc trao đổi liên quan.
+- **Người review** cần biết tác giả đang nhờ xem gì. Khi xem lại, so bản đã góp ý với bản mới nhất. Chỉ ra chỗ đã sửa, chỗ còn vướng và điều chưa kiểm được. Đừng coi một bình luận bị đánh dấu cũ là bằng chứng vấn đề đã được sửa.
+
+Tách câu hỏi “Đã có thể mời review chưa?” khỏi điều kiện gộp vào `main`. Nếu chỉ được hỏi tình trạng, giữ nguyên Draft, danh sách reviewer và các luồng trao đổi.
+
 ## Chọn tiêu đề, mẫu và nhãn
 
 Dùng một tiền tố theo việc chính. Sau tiền tố, viết động từ và nội dung cụ thể bằng tiếng Anh. Mô tả và bình luận bằng tiếng Việt có dấu. Bảng này dùng cho cả Issue lẫn PR.
