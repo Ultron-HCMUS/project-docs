@@ -2,6 +2,8 @@ Refs #[số Issue nếu có]
 
 Mình đang chuẩn bị […] vì […]. Mở trước [tệp hoặc link].
 
-Mình muốn nhờ mọi người xem giúp […]. Có gì thừa, thiếu hoặc chưa rõ không?
+Mình muốn nhờ mọi người xem giúp […] trước [mốc mong muốn nếu có]. Có gì thừa, thiếu hoặc chưa rõ không?
 
-<!-- Bỏ các dòng chưa cần. Có thể bổ sung link tới tài liệu, PR khác hoặc chỗ vừa sửa khi nhờ xem lại. Với PR chính của buổi họp, gửi biên bản trong phần bình luận sau họp. -->
+Bản này đã sửa […]. Còn mở […]. Mình đã thử […] và chưa kiểm tra được […].
+
+<!-- Bỏ các dòng chưa cần. Có thể bổ sung link tới tài liệu, PR khác hoặc chỗ vừa sửa khi nhờ xem lại. Repo công khai. Kiểm tra quyền chia sẻ trước khi tải tệp lên. Với PR chính của buổi họp, gửi biên bản đã rà soát trong phần bình luận sau họp. -->

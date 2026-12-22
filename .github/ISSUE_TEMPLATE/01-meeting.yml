@@ -10,8 +10,8 @@ body:
     id: handoff
     attributes:
       label: "Nhóm đã đi tới đâu? Buổi tới ai chủ trì?"
-      description: "Ghi điều đã rõ, chỗ còn bí và lịch nếu đã biết."
-      placeholder: "Nhóm đã rõ yêu cầu đề bài. Vỹ nhận chuẩn bị và dẫn buổi tới."
+      description: "Ghi chỗ còn bí, ai nhận và khi nào sẽ cập nhật, kể cả khi chưa có lịch họp."
+      placeholder: "Nhóm đã rõ yêu cầu đề bài. Vỹ nhận dẫn buổi tới, tối thứ Tư gửi khung hoặc câu hỏi còn vướng."
     validations:
       required: false
   - type: textarea
