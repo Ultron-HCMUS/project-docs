@@ -8,6 +8,8 @@ Lúc bắt đầu, tụi mình muốn làm rõ […].
 | --- | --- | --- | --- |
 | … | … | … | … |
 
+Sau hai hoặc ba buổi, có thể dành năm phút nhìn lại. Có ai tới lúc họp mới biết nội dung? Có việc nào mất dấu hoặc một bạn làm hết? Nhóm có tìm lại được lý do đã chọn một hướng và biết ai làm gì tiếp không?
+
 ## Sau đợt này
 
 - Nhóm đã làm được gì? Có điều gì khiến cả nhóm đổi hướng?

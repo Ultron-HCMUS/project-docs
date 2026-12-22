@@ -33,3 +33,26 @@ Trong gói mẫu, giải nén cả thư mục rồi mở [trang chính](../examp
 ## Tìm lại sau họp
 
 Gửi biên bản trong bình luận trên PR chính. Nếu biên bản là một trang HTML phụ thuộc nhiều tệp, có thể dẫn tới bản đầy đủ trong repo. Đưa link bình luận vào Issue để lần sau tìm theo chủ đề là thấy cả tài liệu và kết quả. [Xem mẫu cập nhật Issue](../templates/close-issue.md).
+
+## Nghiên cứu độc lập
+
+Ví dụ Phúc nhận tìm cách kiểm tra Ultron có nhớ đúng thông tin của từng người không.
+
+1. Trên Issue `[Research] Compare memory evaluation methods`, Phúc ghi câu hỏi, phạm vi và hẹn thứ Tư gửi kết quả đầu tiên. Lần này chỉ thử hai người có lịch gần giống nhau.
+2. Phúc dùng hai lịch giả, ghi nguồn, cách thử và giới hạn theo [mẫu nghiên cứu](../templates/nghien-cuu.md). Nếu cần nhiều tệp, có thể bắt đầu từ `docs/research/memory-evaluation/README.md` và dẫn link từ Issue.
+3. Phúc gửi bản thử qua PR để các bạn làm lại. Giả sử cả hai cách đều tìm đúng giờ nhưng chưa phân biệt được ai được xem. Ghi rõ điều đã kiểm tra và vì sao chưa chọn được cách nào.
+4. Nếu đã trả lời đến hết phạm vi ban đầu, dẫn kết quả về Issue rồi đóng, kể cả khi chưa tìm ra giải pháp. Nếu còn thiếu phép thử đã hẹn thì giữ mở và hẹn lần cập nhật tiếp. Không cần họp riêng.
+
+Cùng câu hỏi thì bổ sung vào tài liệu cũ và ghi ngày. Có câu hỏi mới, chẳng hạn cách kiểm tra quyền xem, có thể mở Issue khác và dẫn lại kết quả trước.
+
+## Quyết định cần tra lại
+
+Chỉ ghi những điều có căn cứ và cần dùng lâu dài. Mỗi dòng dẫn tới nơi giải thích lý do. Khi thay đổi, giữ dòng cũ, đánh dấu **Đã thay thế** và dẫn tới bản mới. Đề xuất còn bàn tiếp nằm ở Issue. Nếu cần giải thích dài, dùng [mẫu quyết định](../templates/quyet-dinh.md) trong `docs/decisions/`.
+
+| Nội dung | Trạng thái | Nguồn |
+| --- | --- | --- |
+| Gộp vào `main` qua PR, cần một người khác duyệt và giải quyết các luồng review | Đang áp dụng | [Cấu hình ghi ở Issue #1](https://github.com/Ultron-HCMUS/project-docs/issues/1#issuecomment-7924350977) · [Quy tắc đang dùng](https://github.com/Ultron-HCMUS/project-docs/rules/30152278) |
+
+## Khi sửa sổ tay
+
+Sửa quy ước ở [CONTRIBUTING.md](../CONTRIBUTING.md), thao tác ở [hướng dẫn GitHub](../guide/github.md), lời nhờ ở [hướng dẫn agent](../guide/work-with-agents.md) và mẫu ở `templates/` hoặc `.github/`. Sau đó đối chiếu ví dụ và mục tương ứng trong [sổ tay dùng offline](handbook.html). Thử mở riêng HTML để chắc rằng người tải một tệp vẫn đọc được bản mới.

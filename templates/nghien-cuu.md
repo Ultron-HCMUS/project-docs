@@ -1,6 +1,9 @@
 # Tìm hiểu · [Câu hỏi nhóm đang vướng]
 
-Tụi mình tìm hiểu chuyện này vì […]. Nếu có câu trả lời, nhóm sẽ hiểu rõ hơn […].
+- Sắp tới nhóm cần quyết định gì? […]
+- Điều chưa biết nào đang cản trở? […]
+- Có thể đọc gì hoặc thử cách nào ít tốn công nhất? […]
+- Kết quả nào giúp phân biệt các hướng? […]
 
 ## Mình đã đọc hoặc thử gì?
 
@@ -16,4 +19,4 @@ Chọn phần phù hợp. Nếu đọc tài liệu, dẫn tới đoạn liên qu
 - Mình nghĩ […] vì […]. Phần chưa kiểm tra được là […].
 - Mình muốn cả nhóm góp ý hoặc thử thêm […].
 
-Nếu có đề xuất từ kết quả này, nêu rõ lý do để cả nhóm cùng cân nhắc khi họp.
+Chưa tìm được cách phù hợp vẫn là kết quả hữu ích nếu đã thử hết phạm vi đã hẹn. Nếu vẫn bí, ghi lại điều đã thử, bằng chứng và câu hỏi cụ thể cần nhờ thầy góp ý.
