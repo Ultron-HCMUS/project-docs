@@ -11,9 +11,10 @@ Cả nhóm mới làm rõ yêu cầu của đề tài. Ultron là một trợ l�
 Tụi mình họp lại lúc 20 giờ Chủ nhật.
 Hôm nay tụi mình mới chốt cách hiểu đề.
 Vỹ nhận chuẩn bị nội dung và dẫn buổi sau.
+Tối thứ Hai mình gửi khung đầu tiên. Nếu còn bí, mình ghi câu hỏi lên đây.
 ```
 
-Vỹ tạo nhánh `issue-10` từ `main`, thêm một trang đầu tiên có mục tiêu buổi họp, commit rồi đẩy lên GitHub. Vỹ mở PR #14 từ nhánh đó vào `main`, ghi `Refs #10` và gắn đường dẫn PR lên đầu #10.
+Vỹ tạo nhánh `docs/issue-10-scheduling-agenda` từ `main`, thêm một trang đầu tiên có mục tiêu buổi họp, commit rồi đẩy lên GitHub. Vỹ mở PR #14 từ nhánh đó vào `main`, ghi `Refs #10` và gắn đường dẫn PR lên đầu #10.
 
 Ví dụ phần Vỹ đưa lên PR #14 lúc mới nhận việc.
 
@@ -26,6 +27,8 @@ Mở trước · docs/meetings/issue-10/agenda/index.html
 ```
 
 Muốn biết tuần này nhóm định làm gì thì xem #10. Muốn đọc bản mới nhất và góp ý từng chỗ thì mở #14. Vỹ có thể làm hết trên đó. Nếu nhóm tách thêm task hoặc PR, Vỹ dẫn lại phần liên quan để cả sáu cùng xem.
+
+**Nếu Vỹ chưa kịp gửi khung thì sao?** Vỹ có thể báo ngay trên #10 “Mình mới nghĩ được chuyện hẹn lịch, chưa biết thử bằng cách nào. Có bạn nào xem cùng mình tối mai được không?”. Nếu quá hẹn mà chưa có tin, Quân có thể hỏi trước, đề nghị làm cùng hoặc nhận thay nếu nhóm thống nhất.
 
 ## Thứ Hai · Vỹ muốn nhờ Vượng xem khung trước
 
@@ -52,7 +55,7 @@ Vỹ thêm tài liệu rồi nhờ Vượng xem lại trên #14. Vượng có th
 
 Vẫn là PR #14 đã mở lúc nhận việc. Vỹ có thể tự làm cùng agent từ đầu đến cuối, không cần đợi người khác duyệt khung. Khi đã có bản đủ để mọi người xem, Vỹ gửi yêu cầu review tới Vượng, Phúc, Phát, Phú và Quân.
 
-> **Vỹ** — Mình làm xong bản để họp rồi. Mọi người xem giúp hướng này ổn chưa, thiếu gì, thừa gì, phần nào hỏi hơi sớm? Nếu thấy đủ để đem ra họp thì duyệt giúp mình nhé.
+> **Vỹ** — Mình làm xong bản để họp rồi. Mọi người xem giúp hướng này ổn chưa, thiếu gì, thừa gì, phần nào hỏi hơi sớm? Nhờ mọi người phản hồi trước tối thứ Bảy. Đủ để bàn thì duyệt giúp mình nhé. Còn vướng hoặc chưa kịp đọc thì báo mình biết với.
 
 Hai cách trên đều được. Vỹ cũng có thể hỏi Quân về một chỗ khó, sửa xong nhờ Phúc xem lại rồi mới mời đủ năm bạn. Không có thứ tự bắt buộc.
 
@@ -88,6 +91,8 @@ Phú góp ý thẳng với Phát. Vỹ đưa hai cách hiểu vào tài liệu �
 
 Phú có thể duyệt bản để họp dù vẫn còn khác ý với Phát. Cả sáu đều cần hiểu buổi tới ở mức đó. Đây là cách tự kiểm tra, không cần đăng bài tóm tắt riêng. Nếu Vỹ sửa phần khiến mọi người có thể hiểu khác đi, Vỹ nhắn lại để các bạn xem chỗ vừa đổi.
 
+**Nếu gần giờ họp mà chưa đủ 5/5**, Vỹ có thể nhắn “Phú chưa đọc xong phần quyền chia sẻ. Quân ơi, bạn xem được đến đâu rồi? Tối nay tụi mình thử phần xác nhận trước nhé. Chuyện báo bận để khi cả nhóm hiểu hai trường hợp rồi hãy chốt.” Cả nhóm cùng xem có cần đổi lịch không.
+
 ## Hôm họp · Vỹ mở bản cả nhóm đã xem
 
 Trong ví dụ này, cả năm bạn đã duyệt đề cương trên #14. Vỹ mở sơ đồ, bảng quyền và ba tình huống. Vỹ mời một bạn đi theo sơ đồ để thử.
@@ -96,7 +101,7 @@ Trong ví dụ này, cả năm bạn đã duyệt đề cương trên #14. Vỹ 
 | --- | --- |
 | Nói riêng “mình đi khám” | Ultron được báo bận không? Ai được biết lý do? |
 | Lịch trống nhưng chưa trả lời | Chỗ nào giữ trạng thái chờ? Khi nào được coi là đã đồng ý? |
-| Hai lời mời đang chờ, đổi phiên rồi trả lời “được” | Dựa vào đâu để tìm đúng lời mời? Khi nào cần hỏi lại? |
+| Hai lời mời đang chờ, đổi phiên rồi trả lời “được” | Chưa rõ thì hỏi lại thế nào? Sau khi xác nhận đi ăn, lời mời họp có còn ở trạng thái chờ không? |
 
 Nếu mọi người giải thích được cả ba tình huống, tuần sau có thể so sánh quy trình viết sẵn với cách để trợ lý chọn công cụ hoặc gọi agent. Dùng cùng ba trường hợp để kiểm tra quyền, cách giữ trạng thái, chi phí và độ trễ. Nếu vẫn chưa rõ quyền chia sẻ thì ưu tiên làm rõ bằng ví dụ trước. Chọn hướng nào là việc của buổi họp.
 
@@ -117,5 +122,7 @@ Mọi người xem giúp mình ghi đúng ý chưa, có gì thiếu cứ trả l
 ```
 
 Vỹ kiểm tra tệp mở được, sao chép link bình luận đó sang #10 rồi đổi tiêu đề Issue thành **[Meeting] Discuss when Ultron can share availability**. Bổ sung kết quả, lý do, việc còn mở, link bản đã dùng và #15. Giữ lời giao ban đầu. Bàn giao xong mới đóng #10.
+
+Nếu Vượng mới góp ý chứ chưa nhận, Vỹ ghi “So sánh hai trường hợp báo bận · chưa phân công · cả nhóm xem lại tối thứ Ba tại #10”. Lúc này #10 vẫn mở.
 
 **Muốn xem nhóm từng review thế nào?** Trong [Issue #177 của LeeTKOB](https://github.com/2609-AWAD-23-3/leetkob/issues/177) có link tới từng lượt review trên [PR #178](https://github.com/2609-AWAD-23-3/leetkob/pull/178). Người sửa dẫn lại góp ý cũ, chỉ rõ bản mình vừa sửa và mời bạn kia kiểm tra tiếp. Ví dụ của Phúc và Vỹ ở trên áp dụng cách trao đổi đó cho tài liệu họp.

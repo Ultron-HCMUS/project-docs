@@ -7,6 +7,7 @@
 Buổi tới · [ngày, giờ]
 Hôm nay mình mới chốt […] và còn chưa rõ […].
 […] nhận tổng hợp nội dung và dẫn buổi tới.
+Mình sẽ cập nhật […] vào […], kể cả khi mới có câu hỏi.
 Nhánh […] · PR […] · Mở bản ở […]
 ```
 
@@ -59,6 +60,7 @@ PR hiện tại […] · Tệp mở đầu […] · Phần đang cần góp ý [
 ```text
 Mình đã có bản để họp ở […] trên PR […].
 Nhờ mọi người đọc hết xem hướng này ổn chưa. Có phần nào thừa, thiếu hoặc cần sửa không?
+Mình mong nhận phản hồi trước […]. Nếu chưa kịp, báo mình khi nào xem được nhé.
 Nếu đủ để đem ra bàn, mọi người Approve bản này giúp mình nhé.
 ```
 
@@ -76,14 +78,16 @@ Mình đọc đến [đoạn / trang] thì hiểu là […]. Nếu […] thì sa
 Mình đề nghị […] vì […]
 ```
 
+Nếu mới xem một phần, nói rõ phạm vi. Ví dụ “Mình đã thử luồng sử dụng và kiểm tra quyền chia sẻ. Phần hiệu năng mình chưa đánh giá được. Tối mai mình sẽ đọc tiếp.”
+
 ## Sau buổi họp · Bình luận trên PR chính và đính kèm biên bản
 
 ```text
 Mình gửi biên bản buổi […] của Issue #[…]. Mọi người xem giúp có chỗ nào cần sửa nhé.
 Bản đã dùng […] · Biên bản [tệp đính kèm hoặc link]
 Đã thống nhất […] vì […]
-Còn mở […] · Người nhận […] · Hẹn […]
+Còn mở […] · Người đã nhận hoặc chưa phân công […] · Cập nhật lúc […] tại […]
 Hướng tiếp theo […] · Issue buổi tới […]
 ```
 
-Dán link bình luận có biên bản vào Issue. Sửa tiêu đề và mô tả theo [mẫu đóng Issue](../templates/close-issue.md). Giữ lại phần giao ban đầu.
+Kiểm tra bản đính kèm được phép công khai trước khi gửi. Dán link bình luận có biên bản vào Issue. Sửa tiêu đề và mô tả theo [mẫu đóng Issue](../templates/close-issue.md). Giữ lại lời giao và các link cũ. Việc chưa có người nhận vẫn cần một Issue mở để theo dõi.

@@ -6,7 +6,18 @@
 
 Ví dụ Vỹ nhận buổi tới. Vỹ soạn slide hoặc tài liệu để cả nhóm xem, chủ động hỏi những chỗ còn bí, tổng hợp phản hồi, sửa và dẫn buổi họp. Vượng, Phúc, Phát, Phú và Quân cùng theo dõi từ đầu. Mỗi bạn đọc toàn bộ nội dung sẽ bàn, góp ý cho Vỹ và trao đổi trực tiếp với các bạn khác.
 
-Nếu cả nhóm mới hiểu đề và chưa biết làm gì tiếp thì bắt đầu từ đó. Vỹ có thể viết “Tụi mình đã rõ Ultron phục vụ nhiều người. Bây giờ nên bàn kiến trúc luôn hay thử một tình huống trước? Mọi người nghĩ sao?”. Từ góp ý của cả nhóm, Vỹ phát triển thành nội dung cho buổi tới.
+**Hẹn lần cập nhật đầu tiên** ngay khi nhận việc, kể cả khi chưa có lịch họp. Ví dụ “Tối thứ Tư mình gửi khung lên Issue. Nếu còn bí, mình ghi chỗ vướng để tụi mình cùng gỡ.” Nếu chưa ai xung phong, nhóm có thể mời lần lượt, đổi lượt theo lịch học. Chỉ ghi tên khi bạn đó đồng ý.
+
+**Nếu lỡ hẹn**, người chủ trì báo sớm phần đã làm, chỗ cần giúp và hẹn lại hoặc nhờ bạn khác tiếp nhận. Quá hẹn chưa thấy tin thì bất kỳ ai cũng có thể hỏi trên Issue, đề nghị làm cùng hoặc bàn lại người chủ trì. Khi đổi người, dẫn tới bản đang làm và ghi lại mốc mới.
+
+### Cả nhóm chưa biết nên làm gì tiếp?
+
+1. Sắp tới cần quyết định gì?
+2. Đang thiếu thông tin nào để quyết định?
+3. Thử cách nào ít tốn công nhất để biết thêm?
+4. Kết quả nào sẽ giúp nhóm chọn bước tiếp theo?
+
+Ví dụ, muốn so sánh hai kiến trúc nhưng chưa rõ Ultron cần nhớ gì và kiểm quyền ở đâu, thử diễn lại ba tình huống hẹn lịch. Dùng sơ đồ và bảng ai được xem gì để kiểm tra từng phương án. Nếu vẫn chưa phân biệt được, chọn thêm một trường hợp mà hai cách có thể cho kết quả khác nhau. Khi đã thử mà vẫn bí hoặc chưa rõ phạm vi đề tài, mang câu hỏi cụ thể, cách đã thử và kết quả đến [xin góp ý của thầy](templates/phan-hoi.md).
 
 ## 2. Trong tuần trao đổi thế nào?
 
@@ -20,6 +31,8 @@ Cách nhóm đang dùng là mở Issue khi giao buổi tới, có bản đầu t
 
 [Xem ví dụ cả tuần](guide/tuan-dau.md) · [Mẫu trao đổi](guide/mau-trao-doi.md)
 
+**Repo đang công khai.** Trước khi đẩy tệp, đăng bình luận hoặc đính kèm biên bản, kiểm tra cả ảnh chụp, đường dẫn và nội dung trong tệp. Dùng dữ liệu giả cho ví dụ. Chỉ đăng phần được phép công khai. Giữ ghi chú riêng, dữ liệu cá nhân và nhận xét nội bộ ở nơi giới hạn người xem.
+
 ## 3. Khi nào mình thấy đủ để họp?
 
 Tự hỏi “Nếu một bạn hỏi Chủ nhật họp gì, mình kể lại được chưa? Cả nhóm sẽ xem ví dụ nào? Mọi người đang hiểu khác nhau ở đâu?”. Mỗi người tự kiểm tra khi đọc, không cần nộp câu trả lời.
@@ -27,14 +40,20 @@ Tự hỏi “Nếu một bạn hỏi Chủ nhật họp gì, mình kể lại �
 - **Chưa hiểu hoặc còn thiếu thông tin.** Hỏi lại, chỉ rõ chỗ nào cần bổ sung và vì sao. Ví dụ “Trong sơ đồ mình chưa thấy ai nhận được câu trả lời riêng. Bạn thêm người nhận giúp mình nhé.”
 - **Đã hiểu nhưng còn khác ý.** Cứ nêu cả hai cách nghĩ để bàn khi họp. Ví dụ “Mình nghiêng về hỏi lại, còn Phát nghĩ có thể dùng quyền đã cấp. Hai ví dụ này đủ để tụi mình thử rồi.”
 
-Khi dùng Approve trên PR chính, **5/5** cho biết năm bạn còn lại xác nhận đã đọc và thấy bản đó đủ để bàn. Góp ý cho một phần vẫn khác với việc xem hết bản chung. Nếu có thay đổi ảnh hưởng đến cách hiểu, báo lại để mọi người xem. Những PR phụ có thể nhờ người phù hợp xem theo nội dung. Đừng suy ra nhóm đã chọn phương án nào từ số lượt duyệt.
+Khi gửi bản để họp, người chủ trì nói rõ muốn nhận phản hồi lúc nào. Mỗi bạn chủ động **xác nhận đã đọc cả bản và sẵn sàng bàn**, nêu chỗ còn vướng hoặc báo khi nào xem được. Đã Approve rồi mà thấy mình còn hiểu sai thì cứ nói lại.
 
-[Quy tắc gộp vào `main`](guide/github.md#khi-nào-được-gộp-vào-main) yêu cầu PR có ít nhất một người khác duyệt và các luồng review được giải quyết. Khi phần thay đổi được sửa, cần duyệt lại. GitHub không tự kiểm tra mốc 5/5 của buổi họp.
+**5/5** nghĩa là năm bạn còn lại đều xác nhận đã sẵn sàng với nội dung sẽ bàn. Có thể dùng Approve trên PR chính. Góp ý một phần hay im lặng đều chưa tính. Cả nhóm vẫn có thể khác ý về phương án.
+
+**Gần giờ mà chưa đủ 5/5?** Người chủ trì báo phần nào còn thiếu, hỏi các bạn chưa phản hồi. Nhóm có thể họp phần đã rõ, dành đầu buổi gỡ vướng hoặc hẹn lại. Hoãn chốt vấn đề quan trọng nếu còn bạn chưa nắm được phần đó. Nếu tình trạng này lặp lại, cả nhóm trao đổi trực tiếp để hiểu nguyên nhân và chia lại việc.
+
+Người chủ trì giữ PR chính mở trong lúc còn soạn và góp ý. Khi đã chọn bản để họp, xem [điều kiện gộp vào `main`](guide/github.md#khi-nào-được-gộp-vào-main). GitHub cần ít nhất một người khác duyệt bản mới và giải quyết các luồng review. Nếu chỉ sửa chính tả, không cần cả năm xác nhận lại. Nếu sửa làm thay đổi cách hiểu, chỉ rõ chỗ đổi và mời các bạn liên quan xem lại.
 
 ## 4. Trong và sau buổi họp
 
-Người chủ trì mở bản cả nhóm đã xem và dẫn thẳng vào câu hỏi còn khác ý. Cả nhóm thử các ví dụ, trao đổi và quyết định phần đã đủ căn cứ. Câu nào còn vướng thì thống nhất cách tìm hiểu tiếp. Trước khi tan họp, nhắc lại kết quả và xem ai nhận buổi tới.
+Người chủ trì mở đúng bản đã gửi. Cả nhóm thử các ví dụ, bàn chỗ còn khác ý rồi nhắc lại điều vừa chốt và lý do.
 
-Sau họp, người chủ trì **đính kèm biên bản trong bình luận trên PR đã dùng để họp**, hoặc dẫn tới tệp đầy đủ nếu đã lưu trong repo. Mời cả nhóm kiểm tra xem có thiếu hoặc ghi sai ý nào không. Dán link bình luận vào Issue ban đầu, cập nhật tiêu đề và mô tả, giữ lời giao ban đầu. Bàn giao phần còn mở rồi đóng Issue.
+Với mỗi việc quan trọng còn mở, kể cả chuẩn bị buổi tới, ghi một dòng **làm gì · ai đã nhận · khi nào cập nhật · xem ở đâu**. Chưa có người nhận thì ghi “chưa phân công”, giữ Issue theo dõi mở và hẹn lúc cả nhóm xem lại. Có thể dùng ngay Issue hiện tại.
+
+Sau họp, người chủ trì **đính kèm biên bản được phép chia sẻ trong bình luận trên PR chính**, hoặc dẫn tới bản đã lưu công khai. Mời cả nhóm kiểm tra, dán link bình luận vào Issue ban đầu, cập nhật tiêu đề và mô tả, giữ lời giao và các link cũ. Chỉ đóng khi đã bàn giao và việc còn mở có nơi theo dõi tiếp.
 
 [Mẫu biên bản](templates/bien-ban.md) · [Mẫu cập nhật Issue](templates/close-issue.md)

@@ -7,7 +7,7 @@ Ví dụ lúc mới giao là **[Meeting] Prepare the agenda for Sunday**. Khi bi
 Hôm […] nhóm đã bàn […].
 
 - Kết quả và lý do […]
-- Điều còn mở […] · Hướng tiếp theo và người nhận nếu có […]
+- Việc tiếp theo […] · Người đã nhận hoặc “chưa phân công” […] · Cập nhật khi nào […] · Theo dõi ở đâu […]
 - Tài liệu đã dùng […] · PR chính […] · Bình luận có biên bản […]
 - Buổi sau hoặc việc liên quan […]
 
@@ -15,4 +15,4 @@ Hôm […] nhóm đã bàn […].
 
 [Giữ lại nội dung ban đầu để xem nhóm đã đi từ đâu.]
 
-Trước khi đóng, mở thử biên bản từ link trong Issue và xem việc còn vướng đã được bàn giao chưa. Nếu chính việc đang theo dõi vẫn còn dở, có thể tiếp tục ngay trên Issue này.
+Trước khi đóng, mở thử biên bản từ link trong Issue và xem việc còn vướng đã được bàn giao chưa. Nếu việc còn dở hoặc chưa ai nhận và chỉ đang theo dõi ở đây, giữ Issue mở. Khi cập nhật, giữ lại các link cũ còn cần dùng.
