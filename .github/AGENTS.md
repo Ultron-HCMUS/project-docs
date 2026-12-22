@@ -1,14 +1,62 @@
-# Khi hỗ trợ trên GitHub
+# Tạo và cập nhật Issue, PR cho Ultron
 
-Theo [hướng dẫn chung](../AGENTS.md) và [cách nhóm dùng GitHub](../guide/github.md). Xác định đúng repo, Issue, PR và bản hiện tại. Tên minh họa không cho biết tài khoản hay người nhận thật.
+Đọc [hướng dẫn chung](../AGENTS.md) và [cách nhóm dùng GitHub](../guide/github.md). Xác nhận đúng repo `Ultron-HCMUS/project-docs`, số Issue, PR và người đang nhờ. Nếu chỉ được giao soạn hoặc review, trả bản nháp. Chỉ đăng, gửi lời mời, duyệt, gộp hoặc đóng khi được giao đúng việc đó.
 
-- **Chọn mẫu và nhãn.** Issue có thể là việc độc lập, việc con hoặc nội dung họp. Dùng `meeting`, `task`, `research`, `proposal`, `documentation` theo [mục đích](../guide/github.md). Với Issue trống, không ép điền mẫu. Khi tạo qua CLI, kiểm tra nhãn thực tế thay vì giả định mẫu đã tự gắn. Chỉ dùng `decision` khi có căn cứ nhóm đã chốt, `minutes` khi ghi biên bản và `blocked` khi đã rõ lý do vướng.
-- **Issue con.** Nếu được giao tách hoặc liên kết việc, kiểm tra đúng số cha và con. Dùng quan hệ sub-issue của GitHub, giữ Issue đã có và kiểm tra lại liên kết. Có thể dẫn một PR đến nhiều Issue liên quan bằng `Refs`. Không cần tạo một PR cho từng việc con.
-- **Nhận buổi tới.** Tận dụng Issue, nhánh và PR đã có. Khi mở mới, có thể bắt đầu bằng vài dòng trên Issue và mở PR chính từ thay đổi đầu tiên. Dùng `Refs #<số>` để giữ Issue cho phần sau họp. Dẫn tới bản đang soạn. Tiêu đề mẫu như `[Meeting] Prepare the agenda for Sunday`. Viết mô tả, trao đổi bằng lời tự nhiên của nhóm.
-- **Phát sinh thêm việc.** Nếu có Issue con, PR khác hoặc tài liệu riêng, nối các phần liên quan về bản chung. Không tự tạo hoặc cấm thêm task, tự gán người hay tự đặt hạn.
-- **Review.** Đọc ý kiến các bên và phần đã sửa. Khi phản hồi, dẫn góp ý cũ và vị trí thay đổi nếu có. Có thể mời một bạn xem một phần hoặc mời lại cả nhóm. Phân biệt góp ý, yêu cầu sửa và duyệt bản để họp. 5/5 trên PR chính là cách nhóm theo dõi năm bạn còn lại đã sẵn sàng. Không áp con số ấy cho từng PR phụ. Khi được giao gộp vào `main`, đối chiếu ruleset đang áp dụng. Cần PR, một người khác duyệt bản hiện tại và xử lý các luồng review còn mở. Lượt duyệt cũ bị hủy khi thay đổi nội dung. Không tự chuyển Draft sang Ready hoặc mời ai để đạt điều kiện.
-- **Sau họp.** Đính kèm biên bản hoặc link bản đầy đủ trong bình luận trên PR đã dùng, kể cả khi đã merge nếu còn bình luận được. Dẫn link bình luận về Issue, giữ lời giao ban đầu và ghi kết quả cùng phần bàn giao. Nếu chưa đăng được, trả bản nháp và nói rõ chỗ còn thiếu.
+## Chọn tiêu đề, mẫu và nhãn
 
-Trước khi đẩy nhánh, đối chiếu [quy ước commit](../AGENTS.md#khi-được-giao-commit) và các Issue liên quan. Khi được giao mở PR nháp, kiểm tra đúng nhánh nguồn, nhánh đích, trạng thái Draft và danh sách người được mời. Nếu người dùng chỉ muốn lưu nháp thì để trống danh sách reviewer.
+Dùng một tiền tố theo việc chính. Sau tiền tố, viết động từ và nội dung cụ thể bằng tiếng Anh. Mô tả và bình luận bằng tiếng Việt có dấu. Bảng này dùng cho cả Issue lẫn PR.
 
-Chỉ gửi, duyệt, gộp hoặc đóng khi được yêu cầu đúng việc đó. Khi được giao thao tác, đọc lại kết quả và báo link thật.
+| Việc chính | Ví dụ tiêu đề | Nhãn chính | Mẫu Issue |
+| --- | --- | --- | --- |
+| Chuẩn bị buổi họp | `[Meeting] Prepare the scheduling discussion` | `meeting` | [Buổi họp](ISSUE_TEMPLATE/01-meeting.yml) |
+| Theo dõi việc cụ thể | `[Task] Check the meeting slides offline` | `task` | [Công việc](ISSUE_TEMPLATE/02-task.yml) |
+| Tìm hiểu một câu hỏi | `[Research] Compare ways to share availability` | `research` | [Tìm hiểu](ISSUE_TEMPLATE/03-research.yml) |
+| Đưa phương án ra bàn | `[Proposal] Try private replies for scheduling` | `proposal` | [Đề xuất](ISSUE_TEMPLATE/04-proposal.yml) |
+| Viết hoặc sửa tài liệu | `[Docs] Add a diagram for pending invitations` | `documentation` | [Tài liệu](ISSUE_TEMPLATE/05-documentation.yml) |
+
+Đọc mẫu trên nhánh đích. Nếu mẫu mới chỉ có trên nhánh đang làm, dùng nội dung đó để soạn và tự điền các thông tin cần thiết. Có thể mở Issue trống hoặc bỏ các mục chưa cần. Khi tạo qua CLI, chọn nhãn trực tiếp và kiểm tra lại trên GitHub.
+
+Thêm `minutes` khi ghi biên bản, `decision` khi có nguồn xác nhận điều đã chốt, `blocked` khi đã rõ đang chờ gì. Gỡ `blocked` khi hết vướng.
+
+## Tạo Issue
+
+1. Tìm theo chủ đề và các link đã có để tránh trùng. Viết ngắn gọn nhóm đang ở đâu, muốn làm rõ hoặc làm gì tiếp và có thể xem tài liệu ở đâu. Ghi người nhận và lịch nếu đã biết. Nếu chưa có phương án, bắt đầu từ câu hỏi đang bí.
+2. Với Issue con, dùng quan hệ **sub-issue** của GitHub khi được giao liên kết. Kiểm tra đúng cha và con, tận dụng Issue có sẵn. Mọi loại việc đều có thể đứng riêng hoặc làm việc con. Số Issue con và số PR tùy cách nhóm làm.
+3. Nếu được giao chuẩn bị cả buổi, có thể mở PR chính ngay khi có bản đầu. Trên Issue, đặt link đến PR và ghi rõ tệp nào nên mở trước. Nếu có nhiều PR, dẫn lại các phần liên quan để cả sáu tìm được bản chung.
+
+## Tạo hoặc cập nhật PR
+
+- Kiểm tra nhánh nguồn và nhánh đích. Xem [cách đặt tên nhánh](../AGENTS.md#khi-được-giao-việc-trên-github) và [quy ước commit](../AGENTS.md#khi-được-giao-commit). Mặc định mở vào `main`. Nếu có PR cho nhánh đó, đối chiếu phạm vi và tiếp tục trên PR đúng việc.
+- Xem [mẫu PR](pull_request_template.md). Tiêu đề nói đúng phần thay đổi trên PR. Ví dụ Issue chuẩn bị buổi họp dùng `[Meeting]`, PR riêng bổ sung sơ đồ có thể dùng `[Docs]`.
+- Dẫn Issue chính trước, mỗi Issue liên quan một dòng `Refs #<số>`. Nếu chưa có Issue, bỏ dòng này. Với Issue họp, giữ mở để ghi biên bản và bàn giao. Tránh từ khóa tự đóng như `Closes` và `Fixes` hoặc liên kết tự đóng trong Development.
+- Trong mô tả, nêu thay đổi và lý do, tệp nên mở trước, cách xem, phần muốn góp ý nếu có. Ghi đã kiểm tra gì, kết quả và phần chưa kiểm. Với bản đang soạn, nói rõ chỗ còn thiếu. Khi cập nhật, giữ phản hồi, link và thông tin hợp lệ đã có.
+- Khi được yêu cầu tạo nháp, dùng `--draft`. Khi cập nhật PR nháp, giữ Draft. Nếu được dặn không mời ai, bỏ tùy chọn reviewer và không gọi tên tài khoản hoặc đội để nhờ review trong mô tả hay bình luận.
+
+## Gán người và thông tin theo dõi
+
+| Trường | Cách chọn |
+| --- | --- |
+| Labels | Gắn nhãn chính theo bảng trên. PR cùng việc thường dùng nhãn của Issue chính. Với PR chỉ xử lý một phần, chọn theo thay đổi thực tế. Giữ nhãn phụ còn phù hợp. |
+| Assignees | Issue họp gán người chủ trì, việc khác gán người đã nhận. PR gán người phụ trách phần thay đổi nếu đã xác nhận. Dùng cùng assignee với Issue khi đúng cùng người. Nếu chưa biết tài khoản, để trống và báo lại. Không suy đoán từ tên trong ví dụ. |
+| Milestone, Project | Đối chiếu Issue chính và kế hoạch nhóm. Dùng lại khi PR thực sự thuộc cùng mốc hoặc dự án. Nếu chưa có thì để trống. Không tự tạo mới, chuyển mốc hay thay người đã được gán. |
+| Reviewers | Người nhận việc và người review là hai vai trò riêng. Chỉ mời đúng người hoặc đội được chỉ định. Không tự mời năm bạn còn lại, không mời lại sau mỗi lần push. |
+
+## Khi review và sau họp
+
+- Có thể góp ý ngay khi mới có khung và trao đổi nhiều vòng. Khi trả lời, dẫn lại ý cũ và chỗ vừa sửa. Dùng **Comment** để hỏi hoặc góp ý, **Request changes** khi cần sửa trước khi dùng. **Approve** trên PR đề cương nghĩa là đã đọc và thấy đủ để họp. Mốc 5/5 chỉ tính cho đề cương, khi cả năm bạn còn lại cùng xác nhận. Cả nhóm quyết định phương án khi họp.
+- Khi được nhờ gộp, kiểm tra quy tắc hiện hành của `main`. Cần ít nhất một người khác duyệt bản hiện tại và giải quyết các luồng review còn mở. Lượt duyệt cũ bị hủy khi nội dung thay đổi. Không tự chuyển Draft sang Ready hay mời người để đạt điều kiện.
+- Sau họp, đính kèm biên bản hoặc link bản đầy đủ trong bình luận trên PR chính, kể cả khi đã merge nếu còn bình luận được. Dẫn link bình luận về Issue. Nếu PR bị khóa, gửi biên bản trên Issue và bổ sung link trên PR khi có thể.
+- [Hoàn thiện Issue](../templates/close-issue.md) theo việc thực tế. Cập nhật tiêu đề và mô tả, giữ lời giao ban đầu và ghi kết quả, phần còn mở, người nhận tiếp. Chỉ đóng khi đã bàn giao và được giao đóng.
+
+## Kiểm tra trên GitHub
+
+Sau khi tạo, sửa hoặc push, đọc lại mục vừa làm trên GitHub. Thay `10` và `14` bằng số thật. Nếu có Issue con, kiểm tra cả hai chiều.
+
+```sh
+gh issue view 10 --repo Ultron-HCMUS/project-docs --json number,url,state,title,body,labels,assignees,milestone,projectItems,parent,subIssues
+gh pr view 14 --repo Ultron-HCMUS/project-docs --json number,url,state,title,body,baseRefName,headRefName,headRefOid,isDraft,labels,assignees,milestone,projectItems,reviewRequests,closingIssuesReferences
+```
+
+Đối chiếu với yêu cầu, mẫu, Issue chính và thông tin có trước khi sửa. Kiểm tra link, số Issue và nguy cơ tự đóng nhầm. Khi push, đối chiếu `headRefOid` với `git rev-parse HEAD`. PR chỉ lưu nháp, không mời ai thì cần thấy `isDraft: true` và `reviewRequests: []`.
+
+Sửa sai sót trong phạm vi được giao rồi đọc lại. Nếu thiếu quyền đọc Project hoặc chưa xác định đúng người, kiểm tra tiếp các trường còn lại và nói rõ phần chưa xác minh. Trả link Issue, PR, nhánh, trạng thái Draft hay Ready, nhãn, người được gán, mốc, reviewer và kết quả kiểm tra liên quan.

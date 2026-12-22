@@ -7,7 +7,7 @@
 Xem [cách nhóm làm việc](CONTRIBUTING.md) và hướng dẫn liên quan khi cần, kể cả khi chỉ review từ gốc repo.
 
 - [Chuẩn bị, review hoặc dẫn họp](docs/meetings/AGENTS.md)
-- [Làm việc với GitHub](.github/AGENTS.md)
+- [Tạo, cập nhật và kiểm tra Issue hoặc PR](.github/AGENTS.md)
 - [Ghi quyết định](docs/decisions/AGENTS.md)
 - [Dùng và sửa mẫu](templates/AGENTS.md)
 
@@ -19,6 +19,14 @@ Dùng bối cảnh được chia sẻ cho công việc đang làm. Đọc đúng
 - Chủ trì chọn cách soạn, lúc nhờ review, ai xem trước và có chia thêm việc hay không. Tôn trọng quy trình nhóm đang dùng. Đừng tự áp hạn, số lượng Issue, PR, vòng review, bình luận hay biểu mẫu.
 - Phân biệt điều nhóm đã chốt, đề xuất đang bàn và giả định. Lượt duyệt tài liệu chỉ nói lên mức sẵn sàng cho buổi họp. Chỉ ghi kết luận có căn cứ.
 - Dùng tiếng Việt tự nhiên. Nêu điều chưa kiểm được. Nếu chỉ được nhờ đọc hoặc soạn, để người nhờ quyết định nội dung gửi. Chỉ thao tác bên ngoài theo đúng yêu cầu, kiểm tra lại trước khi báo đã làm.
+
+## Khi được giao việc trên GitHub
+
+Đọc [hướng dẫn GitHub](.github/AGENTS.md) kể cả khi đang làm ở gốc repo. Đối chiếu yêu cầu với Issue, PR, nhánh và mẫu liên quan trong `Ultron-HCMUS/project-docs`. Tìm việc đã có trước khi tạo mới. Nếu được nhờ cập nhật PR, dùng đúng nhánh nguồn của PR đó, giữ trạng thái Draft hay Ready và danh sách reviewer trừ khi được yêu cầu đổi.
+
+- **Tiêu đề Issue và PR** dùng tiếng Anh theo dạng `[Loại] Động từ + nội dung cụ thể`. Ví dụ Issue `[Meeting] Prepare the scheduling discussion` và PR `[Meeting] Add scheduling scenarios to the agenda`. Mô tả, bình luận và review dùng tiếng Việt có dấu. Giữ nguyên tên tệp, lệnh và thuật ngữ cần thiết.
+- **Nhánh mới** thường tách từ `main` đã cập nhật. Mặc định dùng `docs/issue-<số>-<tên-ngắn>` cho tài liệu, `chore/issue-<số>-<tên-ngắn>` cho cấu hình. Viết tên ngắn bằng tiếng Anh, chữ thường, nối bằng dấu gạch ngang. Ví dụ `docs/issue-10-scheduling-agenda`. Nếu một PR liên quan nhiều Issue, lấy số Issue chính. Nếu chưa có Issue, có thể dùng `docs/<tên-ngắn>` hoặc `chore/<tên-ngắn>`. Nếu nhóm đã chọn tên như `issue-10`, giữ nguyên.
+- **Trước khi sửa**, kiểm tra repo, nhánh hiện tại, thay đổi chưa commit và phiên bản trên GitHub. Giữ nguyên phần việc của người khác. Nếu nhiều Issue hoặc tài khoản cùng khớp, làm rõ phần còn mơ hồ trước khi gán hay liên kết.
 
 ## Khi được giao commit
 
@@ -33,5 +41,7 @@ Refs #10
 ```
 
 Trước khi commit, kiểm tra đúng nhánh, xem phần đã chọn bằng `git diff --cached` và chạy `git diff --cached --check`. Chỉ đưa vào các tệp thuộc việc được giao. Giữ sổ cá nhân, tệp tạm và bản sao lưu ở ngoài repo.
+
+Khi được giao push, kiểm tra diff so với nhánh đích và đẩy lên đúng nhánh nguồn. Nếu nhánh trên GitHub có thêm commit, đối chiếu trước khi tiếp tục. Sau khi đẩy, [kiểm tra lại trên GitHub](.github/AGENTS.md#kiểm-tra-trên-github), so mã commit của PR với `git rev-parse HEAD` và báo link, kết quả kiểm tra cùng phần còn vướng.
 
 Mỗi tệp `CLAUDE.md` trong bộ tài liệu nhập `AGENTS.md` cùng thư mục. Sửa hướng dẫn tại `AGENTS.md` để cả hai dùng chung.
