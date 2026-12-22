@@ -45,7 +45,53 @@ nav{margin:15px 0}nav a{padding:8px 11px}.ask{margin-bottom:14px}.process{displa
 #bat-dau>.sub{max-width:980px;margin-bottom:18px}.roles>div{background:#fff}.roles b{font-size:18px}.sync{margin:16px 0}.chat p{font-size:17px;border:1px solid #d3dfde;margin:0 0 8px}#bat-dau h1{font-size:clamp(31px,2.95vw,44px);text-wrap:balance}#bat-dau .meaning span{flex-shrink:0}
 @media(max-width:700px){#bat-dau h1{font-size:29px}.chat p{margin-bottom:0}.chat{gap:10px;margin-bottom:13px}}
 
-.minutes-tip{display:flex;align-items:baseline;gap:16px;margin:18px 0;padding:15px 20px;border-left:4px solid #298578;background:#e6f3ee;border-radius:0 11px 11px 0;font-size:16px;line-height:1.55;color:#23494a}.minutes-tip>b{color:#12554f;white-space:nowrap}.minutes-tip span,.preview>div+div{min-width:0;overflow-wrap:anywhere}#issueTitle,#prTitle,#newtitle{font-weight:650;color:#143f4b}.plangrid label[hidden]{display:none}#minutesPreview{margin-top:14px}#lich .preview .bar,#minutesPreview .bar{flex-wrap:wrap;gap:6px}#lich .preview .bar button{white-space:nowrap}@media(max-width:700px){.minutes-tip{display:grid;gap:4px;padding:14px}.preview .bar button{font-size:13px}}</style></head>
+.minutes-tip{display:flex;align-items:baseline;gap:16px;margin:18px 0;padding:15px 20px;border-left:4px solid #298578;background:#e6f3ee;border-radius:0 11px 11px 0;font-size:16px;line-height:1.55;color:#23494a}.minutes-tip>b{color:#12554f;white-space:nowrap}.minutes-tip span,.preview>div+div{min-width:0;overflow-wrap:anywhere}#issueTitle,#prTitle,#newtitle{font-weight:650;color:#143f4b}.plangrid label[hidden]{display:none}#minutesPreview{margin-top:14px}#lich .preview .bar,#minutesPreview .bar{flex-wrap:wrap;gap:6px}#lich .preview .bar button{white-space:nowrap}@media(max-width:700px){.minutes-tip{display:grid;gap:4px;padding:14px}.preview .bar button{font-size:13px}}
+/* Mục 06 dùng được khi mở riêng tệp HTML. */
+.agent-modes{display:flex;gap:6px;padding:5px;border:1px solid #cfdfdb;background:#eaf1ee;border-radius:13px;margin:20px 0 16px}
+.agent-modes button{--tab-bg:transparent;display:flex;align-items:center;justify-content:center;gap:9px;flex:1;background:var(--tab-bg);border:0;border-radius:9px;color:#345557;font-size:16px;font-weight:650;line-height:1.35;padding:12px 8px}
+.agent-modes svg{flex-shrink:0}
+.agent-modes button:hover{--tab-bg:#fff}
+.agent-modes button[aria-pressed=true]{--tab-bg:#13494a;color:white}
+.agent-body{display:grid;grid-template-columns:minmax(280px,38%) minmax(0,1fr);border:1px solid #ccded9;border-radius:14px;overflow:hidden;background:white;margin-bottom:16px}
+#agent .ask{grid-template-columns:minmax(0,1fr);margin:0;border-radius:0;gap:10px;padding:19px 22px;align-content:start}
+#agent .ask label{line-height:1.4;gap:5px}
+#agent .ask :is(input,textarea,select){padding:8px 10px;line-height:1.45;font-size:16px}
+#agent .ask textarea{min-height:64px;height:76px;max-width:100%}
+#agent .ask .hint{line-height:1.42;margin:0}
+.agent-who{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:-5px}
+#clearAgent{border:0;padding:0;background:transparent;color:#00665d;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.agent-info{padding:22px clamp(18px,2.3vw,34px);line-height:1.5}
+#caseTitle{font-size:clamp(21px,2vw,26px);margin:0 0 8px}
+#caseGoal{color:#36565c;margin-bottom:14px}
+.agent-info dl{margin:0}
+.agent-info dt{font-size:15px;font-weight:700;color:#00675f;border-top:1px solid #dfeae7;padding-top:10px}
+.agent-info dd{margin:3px 0 11px}
+.agent-done{margin:16px 0 0;background:#fcf2de;border-radius:9px;padding:12px 16px;color:#563e1e}
+.agent-done b{display:block;font-size:15px}
+.agent-tool .bar{flex-wrap:wrap;gap:6px}
+#agent .preview #taskpreview{font-size:15.5px;line-height:1.55}
+.agent-print{display:none}
+@media(max-width:760px),(min-width:921px) and (max-width:1040px){
+ .agent-body{grid-template-columns:minmax(0,1fr)}
+ #agent .ask{grid-template-columns:repeat(2,minmax(0,1fr));padding:15px}
+ #agent .ask label:has(#ticket),#agent .ask label:has(#source){grid-column:auto}
+ .agent-info{padding:18px}
+ .agent-modes{flex-wrap:wrap;gap:4px}
+ .agent-modes button{font-size:15px;gap:6px;padding:10px 3px}
+ .agent-modes button:first-child{flex:1 0 100%}
+}
+@media(max-width:450px){
+ #agent .ask{grid-template-columns:minmax(0,1fr)}
+ .agent-modes button{font-size:14px}
+ .agent-modes svg{width:17px}
+}
+@media print{
+ .agent-tool{display:none}
+ .agent-print{display:block}
+ .agent-print section{break-inside:avoid}
+ .agent-print p{margin:4px 0}
+}
+</style></head>
 <body><aside><a class="brand" href="#bat-dau" aria-label="Ultron, trang đầu">
 <svg viewBox="0 0 40 42" fill="none" aria-hidden="true"><path d="M5 4V22Q5 36 20 38Q35 36 35 22V4" stroke="#90ead4" stroke-width="5"/><path d="M14 4v18q0 5 6 6q6-1 6-6V4" stroke="#f1f9f6" stroke-width="5"/></svg>
 <div>ULTRON<i>Đồ án tốt nghiệp</i></div></a><nav aria-label="Mục lục"><div class="group" >LÀM VIỆC CÙNG NHAU</div><a href="#bat-dau"><span>01</span>Tổng quan</a><a href="#thu"><span>02</span>Ví dụ một tuần</a><a href="#chieu"><span>03</span>Chiếu thử</a><a href="#lich"><span>04</span>Lịch tuần</a><a href="#dong-issue"><span>05</span>Sau họp</a><a href="#agent"><span>06</span>Làm cùng agent</a><a href="#quy-uoc"><span>07</span>Quy ước nhóm</a><div class="group" style="margin-top:19px">KHO TÀI LIỆU</div><a href="#tai-lieu"><span>08</span>Thư mục họp</a><a href="#mau"><span>09</span>Mẫu dùng ngay</a><a href="#github"><span>10</span>Dùng GitHub</a></nav>
@@ -274,18 +320,47 @@ Mọi người xem giúp mình ghi đúng ý chưa, có gì thiếu cứ trả l
 <div class="preview"><div class="bar"><b>Mô tả mới</b><button class="copy" id="copydesc">Sao chép mô tả</button></div><div id="newdesc"></div></div>
 <p class="hint">Điền những gì đã có. Mục bỏ trống sẽ được lược đi khi bạn nhập nội dung. Giữ các liên kết và nội dung cũ còn cần thiết. Trang này không sửa hay đóng Issue trên GitHub. Dữ liệu sẽ mất khi tải lại.</p>
 <div class="notice mint"><b>Đóng được chưa?</b><p id="checknote">Mở thử biên bản từ link bình luận trên PR chính. Phần nào còn mở thì dẫn lại nơi nhóm sẽ trao đổi tiếp. Giữ lời giao ban đầu ở cuối mô tả.</p></div><div class="next"><a href="#dong-issue">↑ Đầu trang</a><a href="#agent">Làm cùng agent →</a></div></article><article id="agent"><div class="micro">ULTRON   /   CODEX VÀ CLAUDE CODE</div>
-<h1>Cùng agent chuẩn bị cho buổi họp</h1>
-<p class="sub">Mỗi người có thể kể lại cách mình hiểu buổi tới ở ô cuối rồi nhờ agent đối chiếu với tài liệu, kể cả khi chưa ai mời review. Chọn việc đang làm và sao chép lời nhờ bên dưới.</p>
-<div class="plangrid ask">
-<label>Đang cần làm gì?<select id="act"><option value="understand">Mình hiểu đúng nội dung buổi họp chưa?</option><option value="frame">Góp ý cho khung</option><option value="review">Đọc cả bản trước khi duyệt</option><option value="start">Đề xuất hướng tuần mới</option><option value="prepare">Viết tiếp trên PR đã mở</option><option value="revise">Xem lại sau khi sửa</option><option value="lead">Dẫn buổi họp</option><option value="close">Gửi biên bản và cập nhật Issue</option></select></label>
-<label>Mình là<select id="me"><option>Vỹ</option><option selected="">Vượng</option><option>Phúc</option><option>Phát</option><option>Phú</option><option>Quân</option></select></label>
-<label>Issue tuần<input id="ticket" placeholder="Số, liên kết hoặc đường dẫn bản mẫu"/></label>
-<label>PR, task con hoặc tài liệu liên quan<input id="source" placeholder="Số PR hoặc đường dẫn, nếu có"/></label>
-<label class="wide">Muốn nhờ xem kỹ chỗ nào?<input id="focus" placeholder="Ví dụ, mình hiểu buổi tới sẽ bàn khi nào Ultron được báo bận."/></label>
+<h1>Mình cần làm gì tiếp?</h1>
+<p class="sub">Chọn theo việc đang làm. Nếu quên, ghi lại vài điều còn nhớ rồi nhờ agent tìm giúp.</p>
+<div class="agent-tool">
+<div class="agent-modes" role="group" aria-label="Chọn theo việc đang làm">
+<button type="button" data-mode="resume" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5v5h5M3.5 9a9 9 0 1 1 1.1 8M12 7v5l3 2"/></svg>Mình quên mất rồi</button>
+<button type="button" data-mode="host" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="16" rx="2"/><rect x="9" y="3" width="6" height="4" rx="1" fill="var(--tab-bg)"/><path d="M9 12h6M9 16h4"/></svg>Mình chủ trì</button>
+<button type="button" data-mode="reviewer" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5M7.5 11l2 2 4-5"/></svg>Mình review</button>
 </div>
-<div class="preview"><div class="bar"><b>Lời nhờ dành cho agent</b><button class="copy" id="copytask">Sao chép</button></div><div id="taskpreview"></div></div>
-<p class="hint">Dán vào cuộc trò chuyện với agent đang làm việc trong repo tài liệu. Dùng chung nội dung từ <code>AGENTS.md</code> và <code>CLAUDE.md</code>. Trang này không gửi dữ liệu đi.</p>
-<h2>Review lại sau khi Vỹ sửa</h2>
+<div class="agent-body">
+<div class="plangrid ask">
+<label class="wide" id="caseField" hidden><span id="caseLabel">Tình huống</span><select id="act" aria-label="Tình huống"></select></label>
+<div class="wide agent-who"><label for="me">Mình là ai?</label><button type="button" id="clearAgent">Xóa thông tin</button></div>
+<select id="me" class="wide"><option value="">Chọn tên nếu cần</option><option>Vỹ</option><option>Vượng</option><option>Phúc</option><option>Phát</option><option>Phú</option><option>Quân</option></select>
+<label class="wide">Issue<input id="ticket" placeholder="Số hoặc link Issue" autocomplete="off"></label>
+<label class="wide">PR hoặc tài liệu<input id="source" placeholder="Số PR, link hoặc đường dẫn tệp" autocomplete="off"></label>
+<label class="wide"><span id="focusTitle">Mình còn nhớ gì?</span><textarea id="focus" rows="2" placeholder="Lần trước mình có hỏi về hai lời mời khi đổi phiên."></textarea></label>
+<p class="hint wide">Các ô đều có thể bỏ trống. Chỉ điền thông tin được phép chia sẻ.</p>
+</div>
+<section class="agent-info" aria-labelledby="caseTitle" aria-live="polite" aria-atomic="true">
+<h2 id="caseTitle"></h2>
+<p id="caseGoal"></p>
+<dl>
+<dt>Mở trước</dt><dd id="caseRead"></dd>
+<dt>Nhờ agent</dt><dd id="caseAsk"></dd>
+<dt>Mình tự xem</dt><dd id="caseSelf"></dd>
+</dl>
+<div class="agent-done"><b>Khi nào xong?</b> <span id="caseDone"></span></div>
+</section>
+</div>
+<div class="preview"><div class="bar"><b>Lời nhờ dành cho agent</b><button type="button" class="copy" id="copytask">Sao chép</button></div><div id="taskpreview"></div></div>
+<p class="hint">Dán lời nhờ vào cuộc trò chuyện với agent trong repo tài liệu. Sổ tay chỉ soạn nội dung trên máy. Nếu agent không mở được GitHub, gửi thêm đúng phần cần đọc. Muốn agent làm tiếp, hãy xem bản nháp rồi chỉ rõ việc cần làm.</p>
+</div>
+<div class="agent-print"></div>
+<h2>Gửi góp ý thế nào?</h2>
+<ul>
+<li><strong>Comment</strong> để hỏi hoặc đề xuất. Dẫn đúng dòng, tên mục hoặc số slide nếu có.</li>
+<li><strong>Request changes</strong> khi cần sửa trước khi dùng. Nêu ảnh hưởng và cách kiểm tra lại.</li>
+<li><strong>Approve</strong> sau khi tự xem bản hiện tại và thấy đủ cho mục đích của PR. Với PR tài liệu, thử làm theo hướng dẫn. Với đề cương, 5/5 cho biết năm bạn còn lại đã đọc và thấy đủ để bàn. Cả nhóm quyết định phương án khi họp. <a href="#merge-rules">Xem riêng điều kiện gộp vào main</a>.</li>
+</ul>
+<div class="toc"><a href="#lich">Soạn Issue và PR</a><a href="#thu">Ví dụ một tuần</a><a href="#dong-issue">Sau họp</a><a href="#github">Cách dùng GitHub</a></div>
+<h2>Phúc xem lại sau khi Vỹ sửa</h2>
 <blockquote><p><b>Phúc</b>   Đọc lại góp ý của mình ở mục “Đổi phiên” và bản Vỹ vừa cập nhật nhé. Lần này mình đã kiểm tra được cả hai lời mời chưa? Nếu có PR riêng cho sơ đồ, mở bản đó luôn. Chỉ chỗ đã sửa, chỗ còn thiếu rồi cùng mình viết câu trả lời.</p></blockquote>
 <p>Phúc xem lại dẫn chứng, thử đi theo sơ đồ rồi tự quyết định có cần hỏi tiếp không. Nếu còn vướng, Phúc trả lời ngay dưới trao đổi cũ để Vỹ theo dõi.</p>
 <h2>Vượng nhận lời nhờ xem khung từ Vỹ</h2>
@@ -293,7 +368,7 @@ Mọi người xem giúp mình ghi đúng ý chưa, có gì thiếu cứ trả l
 <blockquote><p><b>Agent nói riêng với Vượng</b>   Vỹ muốn thử một tình huống hẹn lịch trước khi bàn kiến trúc. Mình thấy bốn câu đã đi từ đề bài đến cách xử lý. Nhưng nếu trả lời xong cả bốn, nhóm sẽ có gì để so hai cách làm? Trong khung chưa ghi chỗ này.</p></blockquote>
 <blockquote><p><b>Vượng</b>   Ừ, mình muốn Vỹ cho biết cuối buổi có gì cụ thể. Giúp mình viết ngắn gọn để góp ý trước nhé.</p></blockquote>
 <div class="notice"><b>Bình luận nháp gửi Vỹ</b><p>Vỹ ơi, thứ tự này mình thấy ổn. Bạn thêm giúp mình một dòng nói rõ cuối buổi mình sẽ có gì được không? Ví dụ, có sơ đồ và bảng ai được xem gì thì tụi mình dễ bàn kiến trúc tiếp hơn.</p></div>
-<p>Vượng gửi bình luận khi thấy ổn. Vỹ có thể mời Vượng xem lại ngay trên #14. Đến lúc Vỹ nhờ cả nhóm duyệt bản để họp, chọn “Đọc cả bản trước khi duyệt”.</p>
+<p>Vượng gửi bình luận khi thấy ổn. Vỹ có thể mời Vượng xem lại ngay trên #14. Đến lúc Vỹ nhờ cả nhóm duyệt bản để họp, chọn “Mình review” rồi “Có nên Approve chưa?”.</p>
 <p class="hint">Lời thoại và số Issue là ví dụ. Khi xem bản thật, agent cần chỉ rõ phần đã đọc, bằng chứng và điều chưa kiểm được.</p><h2>Đặt hướng dẫn ở đâu?</h2>
 <p>Nhóm dùng chung nội dung trong <code>AGENTS.md</code>. Bên cạnh mỗi tệp có một <code>CLAUDE.md</code> chỉ chứa <code>@AGENTS.md</code>. Khi sửa hướng dẫn, cập nhật <code>AGENTS.md</code> ở đúng thư mục. Claude Code nhập nội dung từ đó.</p>
 <div class="table"><table>
@@ -752,28 +827,242 @@ $$('.closing input,.closing textarea,.closing select').forEach(f=>f.oninput=clos
 $('#copyMinutes').onclick=()=>copy($('#minutesText').textContent);
 $('#copytitle').onclick=()=>copy($('#newtitle').textContent);$('#copydesc').onclick=()=>copy($('#newdesc').textContent);
 closing();
-const instructions={
- understand:'Đọc tài liệu và trao đổi của cả nhóm. Buổi tới bàn gì, vì sao và còn ý nào khác nhau? Nếu mình có kể lại bên dưới, đối chiếu giúp mình. Giữ riêng phần trao đổi này.',
- frame:'Kể lại khung hiện tại và điều người chủ trì muốn hỏi. Xem thứ tự, chỗ nào thừa, thiếu hoặc hơi sớm. Cùng mình cân nhắc trước khi viết bình luận nháp.',
- review:'Đọc cả bản sẽ dùng, phần liên quan ở task hoặc PR khác và góp ý của mọi người. Kể lại mục tiêu và chỗ cần mình cân nhắc. Phân biệt thiếu dữ liệu để bàn với khác ý về cách giải. Cùng mình nghĩ rồi soạn phản hồi, chưa đăng hoặc duyệt.',
- start:'Mình nhận buổi sau. Xem nhóm đã chốt gì và đang bí chỗ nào. Gợi ý nên bàn gì tiếp và vì sao. Soạn vài dòng cho Issue và bản đầu của PR chính nếu cần, dùng thông tin đã có. Để mình xem trước.',
- prepare:'Giúp mình chuẩn bị slide hoặc tài liệu dễ xem. Tổng hợp góp ý của các bạn, dẫn bản liên quan và đặt các ý khác nhau cạnh nhau. Soạn lời nhờ xem chỗ mình đang vướng. Chưa đăng gì.',
- revise:'Đọc lại góp ý cũ và bản vừa sửa, kể cả task hay PR liên quan nếu cần. Cho mình biết chỗ đã xử lý và điều còn vướng. Soạn lời nhắn tiếp theo, chưa đăng.',
- lead:'Mở đúng bản cả nhóm sẽ dùng. Giúp mình dẫn từ vấn đề cần bàn đến ví dụ và những ý khác nhau. Gợi ý câu hỏi để các bạn cùng trao đổi. Để ngỏ kết luận.',
- close:'Đối chiếu ghi chú họp thực tế với tài liệu đã dùng. Soạn biên bản, lời nhắn để đính kèm trên PR chính và phần cập nhật Issue. Chừa chỗ cho link bình luận, giữ lời giao ban đầu, nêu kết quả và điều còn mở. Chưa có ghi chú thì chỉ soạn khung. Chưa đăng hay đóng Issue.'};
+// Giữ các tình huống và lời nhờ đồng bộ với guide/work-with-agents.md.
+const agentCases = {
+ resume: [
+  {
+   id: "resume", title: "Lần trước mình làm đến đâu rồi?",
+   goal: "Chỉ nhớ một câu trong buổi họp cũng được. Từ đó, tìm lại đúng việc và xem mình cần làm gì tiếp.",
+   read: "Issue, PR, bình luận hoặc ghi chú gần nhất mà bạn còn nhớ.",
+   ask: "Tìm đúng việc, nói rõ phần đã xong, phần còn vướng và ai đang chờ ai.",
+   self: "Kiểm tra đúng việc của mình. Nếu có vài việc giống nhau, chọn đúng cái trước khi đi tiếp.",
+   done: "Mình biết nên mở gì trước và có thể bắt tay vào việc tiếp theo.",
+   prompt: "Lần trước mình làm đến đâu rồi? Dựa vào thông tin mình đưa, tìm đúng việc và xác định vai trò của mình trong việc đó. Nếu có nhiều khả năng, đưa các link để mình chọn. Đọc Issue, PR, các lượt review, bản sửa mới nhất và biên bản liên quan nếu có. Tóm tắt điều đã xong, điều còn vướng, ai đang chờ ai và việc tiếp theo mình nên làm. Chỉ rõ nên mở tệp hay bình luận nào trước. Đừng tự giao việc cho ai."
+  }
+ ],
+ host: [
+  {
+   id: "start", title: "Vừa nhận việc",
+   goal: "Kể cả khi mới có vài dòng, cả nhóm vẫn biết mình nhận phần nào và xem bản đang làm ở đâu.",
+   read: "Lời giao việc, biên bản gần nhất và Issue hoặc PR đã có.",
+   ask: "Tìm xem đã có ai mở việc này chưa. Soạn phần còn thiếu để mọi người theo dõi.",
+   self: "Đọc lại mục tiêu, người nhận và điều còn chưa rõ. Chỉ hẹn ngày khi nhóm đã thống nhất.",
+   done: "Mọi người biết mình đang chuẩn bị gì và xem bản đầu ở đâu.",
+   prompt: "Mình vừa nhận việc này. Tìm Issue, nhánh và PR hiện có trước. Tóm tắt lời giao và soạn vài dòng cho Issue. Khi có bản đầu, gợi ý tên nhánh và soạn mô tả PR kèm tệp cần mở trước. Nếu đã có Issue, dùng Refs với đúng số. Tách phần đã biết khỏi câu hỏi cần cả nhóm góp ý."
+  },
+  {
+   id: "direction", title: "Chưa biết tuần sau bàn gì",
+   goal: "Tìm một vấn đề đáng bàn dựa trên chỗ nhóm đang vướng.",
+   read: "Kết quả lần trước, câu hỏi còn mở và lý do nhóm chưa đi tiếp được.",
+   ask: "Gợi ý vài hướng, mỗi hướng kèm ví dụ và điều nhóm có thể làm được sau buổi họp.",
+   self: "Chọn hướng giúp gỡ vướng trước mắt. Có cần hiểu thêm điều gì trước khi bàn kiến trúc không?",
+   done: "Mình kể được vì sao cần bàn việc này bây giờ và sẽ đem ví dụ nào ra thử.",
+   prompt: "Tụi mình chưa biết buổi sau nên bàn gì. Từ điều đã chốt và chỗ đang bí, gợi ý vài hướng. Với mỗi hướng, nêu lý do nên bàn lúc này, kiến thức cần có, ví dụ để thử và kết quả giúp nhóm đi tiếp. Nói rõ hướng nào có thể để sau. Để mình chọn trước khi soạn đề cương."
+  },
+  {
+   id: "prepare", title: "Soạn tài liệu hoặc slide",
+   goal: "Giúp một bạn chưa theo dõi từ đầu vẫn hiểu vấn đề và tham gia được.",
+   read: "Đề cương hiện có, tài liệu tham khảo và các phần liên quan ở PR khác.",
+   ask: "Xếp lại câu chuyện từ bối cảnh đến ví dụ, các cách xử lý và câu hỏi cần bàn.",
+   self: "Thử tự trình bày theo thứ tự đó. Đánh dấu rõ ví dụ minh họa và điều nhóm đã chốt.",
+   done: "Có một tệp mở đầu và người đọc tìm được các phần liên quan từ đó.",
+   prompt: "Giúp mình soạn khung tài liệu trên bản đang có. Bắt đầu từ vấn đề của nhóm, đưa một ví dụ cụ thể rồi đặt các cách xử lý cạnh nhau. Mỗi cách được gì, mất gì? Chỉ ra chỗ thiếu dẫn chứng, phần nào để bàn và tệp nên mở trước. Dẫn link tới phần liên quan ở các PR khác nếu có."
+  },
+  {
+   id: "invite", title: "Muốn nhờ mọi người góp ý",
+   goal: "Giúp người nhận biết cần xem khung, một phần vừa sửa hay toàn bộ bản đang có.",
+   read: "PR mới nhất, tệp mở đầu và các ý mình muốn hỏi.",
+   ask: "Soạn lời bàn giao ngắn, nói rõ cách mở tài liệu, chỗ cần xem và cách phản hồi.",
+   self: "Tự chọn người cần hỏi, thời điểm gửi và phạm vi review. Có thể hỏi lại nhiều lần.",
+   done: "Người nhận biết bắt đầu ở đâu và mình đang cần họ góp ý điều gì.",
+   prompt: "Đọc đúng bản hiện tại rồi soạn lời bàn giao để mình xem trước. Viết như đang nhắn cho nhóm, kèm link mở đầu, cách xem và câu hỏi cụ thể. Nếu chỉ cần xem khung hoặc xem lại một chỗ vừa sửa, nói rõ điều đó. Giữ nguyên Draft hay Ready và danh sách reviewer. Chưa gửi lời mời."
+  },
+  {
+   id: "feedback", title: "Tổng hợp các lượt góp ý",
+   goal: "Biết điều gì cần sửa ngay và điều gì nên giữ lại để cả nhóm bàn.",
+   read: "Bình luận trên Issue, các luồng review và bản sửa ứng với từng ý.",
+   ask: "Gom các ý trùng nhau, đặt ý khác nhau cạnh nhau và dẫn về trao đổi gốc.",
+   self: "Tự cân nhắc sửa gì, giữ gì và vì sao. Góp ý của một bạn chưa có nghĩa bạn ấy nhận làm.",
+   done: "Mỗi ý quan trọng có chỗ đã sửa, lý do giữ lại hoặc câu hỏi cần trao đổi tiếp.",
+   prompt: "Đối chiếu từng góp ý với bản mới. Dẫn về bình luận gốc và chỗ đã sửa. Nếu hai bạn đang hiểu khác nhau, đưa ví dụ làm rõ cả hai cách hiểu. Đề xuất chỗ cần sửa, chỗ cần hỏi lại và soạn lời phản hồi để mình xem. Đừng tự đánh dấu đã giải quyết."
+  },
+  {
+   id: "before", title: "Sắp đến giờ họp",
+   goal: "Biết cả nhóm sẽ xem bản nào và còn điểm gì chưa rõ.",
+   read: "PR chính, các tệp liên quan, phản hồi của năm bạn và thay đổi từ lần họ xem gần nhất.",
+   ask: "Kiểm tra link, chỗ vừa đổi và các ý còn khác nhau. Tách phần chưa ai xác nhận.",
+   self: "Thử mở bản sẽ chiếu. Xem có thay đổi nào cần báo lại để các bạn đọc kịp không.",
+   done: "Mình mở được tài liệu, biết những gì cần hỏi lại và có thể dẫn vào buổi họp.",
+   prompt: "Rà lại bản sẽ chiếu và các tài liệu đi kèm. Ai đã xem phần nào, bản nào, có gì thay đổi sau đó? Với đề cương, phân biệt góp ý một phần với xác nhận đã đọc cả bản. Đừng suy ra ai đã sẵn sàng từ việc họ im lặng. Giúp mình liệt kê chỗ còn thiếu và các câu nên đưa ra họp."
+  },
+  {
+   id: "lead", title: "Đang dẫn buổi họp",
+   goal: "Đưa mọi người vào đúng chỗ cần trao đổi và ghi lại được lý do của từng lựa chọn.",
+   read: "Bản cả nhóm đã xem, ví dụ sẽ thử và những điểm còn khác ý.",
+   ask: "Gợi ý cách mở đầu, câu hỏi để so các phương án và chỗ cần ghi lại kết quả.",
+   self: "Hỏi lại xem mình đã ghi đúng ý các bạn chưa. Thiếu dữ kiện thì để câu hỏi mở.",
+   done: "Cả nhóm phân biệt được điều vừa chốt, điều còn vướng và ai đã nhận làm tiếp.",
+   prompt: "Mình đang dẫn buổi họp. Từ bản cả nhóm đã xem, gợi ý cách mở đầu bằng ví dụ, câu hỏi cho từng điểm còn khác ý và điều cần ghi lại. Chỉ dùng ghi chú mình cung cấp khi tóm tắt phát biểu. Để trống kết luận nếu nhóm chưa xác nhận."
+  },
+  {
+   id: "close", title: "Sau họp và bàn giao",
+   goal: "Để lần sau mở Issue là tìm lại được nhóm đã chọn gì, vì sao và còn việc nào.",
+   read: "Ghi chú thật, bản đã dùng khi họp, PR chính và Issue ban đầu.",
+   ask: "Soạn biên bản, lời nhắn trên PR chính và bản cập nhật tiêu đề, mô tả Issue.",
+   self: "Xác nhận kết quả với nhóm. Đính kèm biên bản trên PR chính, dẫn link bình luận về Issue và giữ lời giao ban đầu.",
+   done: "Đọc được biên bản từ Issue, việc còn mở đã có chỗ theo dõi. Chỉ đóng sau khi bàn giao.",
+   prompt: "Dựa trên ghi chú thật, soạn biên bản gồm điều đã chốt, lý do, phần còn mở và người đã nhận tiếp. Nếu thiếu ghi chú, chỉ soạn khung. Soạn lời nhắn kèm biên bản cho PR chính, kể cả khi đã merge. Gợi ý tiêu đề tiếng Anh và mô tả Issue, giữ lời giao ban đầu và chừa chỗ dán link bình luận. Chưa đăng hay đóng Issue."
+  }
+ ],
+ reviewer: [
+  {
+   id: "first", title: "Vừa được nhờ review",
+   goal: "Hiểu người gửi đang cần mình xem phần nào và vì sao họ làm việc này.",
+   read: "Lời nhờ review, Issue gốc, mô tả PR, tệp mở đầu và trao đổi mới nhất.",
+   ask: "Kể lại mục tiêu, thay đổi chính và những điểm mọi người còn tranh luận.",
+   self: "Tự mở bản thật. Nếu được nhờ xem khung, tập trung vào thứ tự, phần thiếu hoặc quá sớm.",
+   done: "Mình nói lại được người gửi muốn giải quyết gì và cần mình góp ý ở đâu.",
+   prompt: "Mình vừa được nhờ review. Đọc lời nhờ, Issue liên quan, thay đổi trên PR và ý kiến của các bạn. Kể lại vấn đề, lý do làm, cách giải quyết và chỗ còn khác ý. Nếu đây là khung, xem thứ tự, phần thừa hoặc thiếu. Với PR tài liệu, chỉ mình tệp nên mở và cách thử như một người mới. Trao đổi với mình trước khi viết nhận xét."
+  },
+  {
+   id: "understand", title: "Đọc rồi vẫn chưa hiểu",
+   goal: "Tìm đúng đoạn làm mình bị vướng thay vì đoán ý người viết.",
+   read: "Đoạn khó hiểu, ví dụ gần đó và tài liệu mà tác giả trích dẫn.",
+   ask: "Giải thích bằng một tình huống đơn giản rồi đối chiếu với cách mình hiểu.",
+   self: "Tự kể lại bằng lời của mình. Nếu tài liệu cho phép hiểu theo hai cách, hỏi lại người viết.",
+   done: "Mình chỉ ra được đoạn đã hiểu và câu hỏi nào vẫn cần trả lời.",
+   prompt: "Mình chưa hiểu đoạn này. Giải thích bằng lời dễ hiểu, đi qua một ví dụ rồi đối chiếu với tài liệu. Tách điều tác giả đã viết khỏi phần bạn suy đoán. Nếu mình có kể lại cách hiểu, chỉ ra chỗ khớp và chỗ lệch. Giúp mình hỏi đúng điều còn thiếu."
+  },
+  {
+   id: "challenge", title: "Muốn thử phản biện",
+   goal: "Xem đề xuất có còn hợp lý khi một chi tiết trong ví dụ thay đổi.",
+   read: "Điều tác giả giả định, ví dụ đang dùng và kết quả họ mong đợi.",
+   ask: "Thử một trường hợp gần nhất có thể làm kết quả đổi khác.",
+   self: "Thử lại trước khi góp ý. Phân biệt lỗi thực tế với một lựa chọn khác cũng hợp lý.",
+   done: "Mình có thể chỉ đúng chỗ cần hỏi, kèm ví dụ và ảnh hưởng nếu bỏ qua.",
+   prompt: "Chọn một giả định quan trọng trong tài liệu đang xem. Thử thay đúng một chi tiết trong ví dụ rồi xem kết quả còn đúng không. Giúp mình kiểm tra lại và diễn đạt ảnh hưởng nếu bỏ qua trường hợp đó. Nếu chưa thấy vấn đề, cứ nói rõ."
+  },
+  {
+   id: "discuss", title: "Đã có bạn góp ý",
+   goal: "Tiếp nối cuộc trao đổi mà không bắt người khác đọc lại cùng một ý.",
+   read: "Bình luận gốc, các câu trả lời bên dưới và phiên bản mọi người đang nói tới.",
+   ask: "Tìm điểm chung, chỗ còn bất đồng và dẫn chứng mới nếu có.",
+   self: "Xem mình có bổ sung được gì không. Nếu có, trả lời ngay dưới trao đổi cũ.",
+   done: "Mình biết nên hỏi thêm, bổ sung ví dụ hay chỉ cần theo dõi tiếp.",
+   prompt: "Đọc cả luồng trao đổi và kiểm tra các bạn có đang nói về cùng một bản không. Đặt hai cách hiểu cạnh nhau, chỉ ra ý đã được giải đáp và phần còn bỏ ngỏ. Nếu mình có thêm thông tin, giúp mình soạn câu trả lời ngắn dưới đúng bình luận. Không cần lặp lại ý đã có."
+  },
+  {
+   id: "revise", title: "Xem lại sau khi sửa",
+   goal: "Kiểm tra điều mình từng hỏi đã được xử lý đến đâu.",
+   read: "Góp ý cũ, phiên bản lúc góp ý, phần vừa thay đổi và tài liệu liên quan.",
+   ask: "So sánh trước và sau, chỉ rõ chỗ đã sửa và tình huống nên thử lại.",
+   self: "Tự thử lại ví dụ. Nếu bản mới ảnh hưởng phần khác, xem cả phần đó trước khi xác nhận.",
+   done: "Mình biết ý nào đã được giải quyết, ý nào cần hỏi tiếp và vì sao.",
+   prompt: "Đối chiếu từng góp ý trước đây của mình với bản mới nhất và PR liên quan. Cho mình link đến chỗ vừa sửa, cách thử lại và phần còn thiếu. Nếu không tìm thấy bản cũ, nói rõ giới hạn đó. Soạn câu trả lời dưới luồng cũ, đừng tự duyệt hay đánh dấu đã xử lý."
+  },
+  {
+   id: "review", title: "Có nên Approve chưa?",
+   goal: "Tự quyết định cần hỏi thêm, cần sửa hay đã đủ để duyệt bản hiện tại.",
+   read: "Toàn bộ bản đang xét, các phần liên quan và những thay đổi sau lần xem trước.",
+   ask: "Phân biệt thiếu thông tin để bàn, lỗi cần sửa và khác ý về phương án.",
+   self: "Với đề cương, tự kể lại buổi tới bàn gì và vì sao. Với tài liệu, thử làm theo hướng dẫn.",
+   done: "Mình giải thích được vì sao chọn Comment, Request changes hoặc Approve.",
+   prompt: "Đọc cả bản mới nhất và các phần liên quan. Kiểm tra xem mình còn thiếu thông tin gì. Nêu riêng lỗi cần sửa, điều cần hỏi và ý kiến khác có thể để bàn. Với đề cương, đối chiếu cách mình hiểu buổi tới. Với PR tài liệu, gợi ý cách thử để biết người đọc có làm theo được không. Để mình tự quyết định có Approve hay chưa."
+  },
+  {
+   id: "minutes", title: "Đọc lại biên bản",
+   goal: "Tìm ý bị bỏ sót hoặc ghi khác với điều nhóm đã thống nhất, trước khi dựa vào đó làm tiếp.",
+   read: "Bình luận có biên bản trên PR chính, ghi chú thực tế và phần cập nhật Issue.",
+   ask: "So các nguồn, chỉ ra chỗ ghi khác nhau và phần chưa đủ căn cứ.",
+   self: "Kiểm tra lại phát biểu của mình và việc mình thực sự nhận. Hỏi nhóm nếu chưa chắc.",
+   done: "Mình biết có gì cần đính chính và lần tới tìm lại kết quả ở đâu.",
+   prompt: "Đối chiếu biên bản trên PR chính với ghi chú đã chia sẻ và nội dung Issue. Tìm chỗ biến đề xuất thành quyết định hoặc gán việc khi chưa ai nhận. Nếu thiếu bằng chứng, đánh dấu cần hỏi lại. Soạn lời đính chính ngắn kèm nguồn nếu cần."
+  }
+ ]
+};
+const agentEnd = 'Dẫn chỗ đã đọc, nói rõ phần chưa kiểm được. Chỉ trao đổi với mình, chưa sửa tệp hay thực hiện thay đổi trên GitHub.';
+const agentSelection = {resume:'resume',host:'start',reviewer:'first'};
+let agentMode = 'resume';
+function currentCase(){
+ return agentCases[agentMode].find(item=>item.id===agentSelection[agentMode]);
+}
 function agentText(){
  const v=id=>$('#'+id).value.trim();
- const body=['Mình là '+v('me')+'. Dùng hướng dẫn chung của nhóm và phần dành cho buổi họp trong docs/meetings/.'];
- if(v('ticket'))body.push('Issue · '+v('ticket'));
- if(v('source'))body.push('PR hoặc tài liệu · '+v('source'));
- body.push(instructions[v('act')]);
- if(v('focus'))body.push('Xem kỹ giúp mình · '+v('focus'));
- body.push('Dẫn chỗ bạn đã đọc và nói rõ phần chưa kiểm được. Đừng dùng tệp minh họa làm dữ liệu thật.');
- $('#taskpreview').textContent=body.join('\n\n');
+ const name=v('me'), ticket=v('ticket'), source=v('source'), note=v('focus');
+ const role={host:'Mình chủ trì việc này.',reviewer:'Mình đang review.',resume:''}[agentMode];
+ const body=[name?'Mình là '+name+'.':'',role,'Đọc AGENTS.md ở gốc repo Ultron-HCMUS/project-docs và hướng dẫn liên quan đến việc này.'].filter(Boolean);
+ if(ticket) body.push('Issue · '+(/^#?\d+$/.test(ticket)?'#'+ticket.replace('#',''):ticket));
+ if(source) body.push(/^#?\d+$/.test(source)?'PR · #'+source.replace('#',''):'PR hoặc tài liệu · '+source);
+ if(note) body.push((agentMode==='resume'?'Mình còn nhớ · ':'Xem kỹ giúp mình · ')+note);
+ if(!ticket && !source && !note) body.push('Nếu chưa rõ mình đang nói tới việc nào, hỏi mình tên việc hoặc link trước.');
+ body.push('',currentCase().prompt,'',agentEnd+' Không lấy dữ liệu minh họa làm việc thật.');
+ $('#taskpreview').textContent=body.join('\n');
 }
-$$('.ask input,.ask select').forEach(field=>field.oninput=agentText);
+function showAgentCase(){
+ const task=currentCase();
+ for(const key of ['title','goal','read','ask','self','done']){
+  $('#case'+key[0].toUpperCase()+key.slice(1)).textContent=task[key];
+ }
+ agentText();
+}
+function chooseAgentMode(mode){
+ agentMode=mode;
+ for(const button of $$('.agent-modes button')){
+  button.setAttribute('aria-pressed',String(button.dataset.mode===mode));
+ }
+ $('#caseField').hidden=mode==='resume';
+ $('#caseLabel').textContent='Tình huống · '+agentCases[mode].length+' lựa chọn';
+ $('#act').replaceChildren(...agentCases[mode].map(item=>new Option(item.title,item.id)));
+ $('#act').value=agentSelection[mode];
+ $('#focusTitle').textContent=mode==='resume'?'Mình còn nhớ gì?':'Muốn xem kỹ chỗ nào?';
+ $('#focus').placeholder={
+  resume:'Lần trước mình có hỏi về hai lời mời khi đổi phiên.',
+  host:'Cả nhóm mới hiểu đề. Nên bàn gì trước?',
+  reviewer:'Làm theo hướng dẫn này thì mình bắt đầu từ đâu?'
+ }[mode];
+ showAgentCase();
+}
+for(const button of $$('.agent-modes button')){
+ button.onclick=()=>chooseAgentMode(button.dataset.mode);
+}
+$('#act').onchange=()=>{
+ agentSelection[agentMode]=$('#act').value;
+ showAgentCase();
+};
+for(const field of $$('.ask input,.ask textarea,#me')) field.oninput=agentText;
+$('#clearAgent').onclick=()=>{
+ for(const field of $$('.ask input,.ask textarea,#me')) field.value='';
+ agentText();
+ $('#me').focus();
+};
 $('#copytask').onclick=()=>copy($('#taskpreview').textContent);
-agentText();
+chooseAgentMode(agentMode);
+
+// Bản in có đủ tình huống, không in thông tin cá nhân vừa điền.
+function addPrintText(parent,tag,text){
+ const node=document.createElement(tag);
+ node.textContent=text;
+ parent.append(node);
+}
+function printAgentCases(){
+ const paper=$('.agent-print');
+ if(paper.childElementCount) return;
+ addPrintText(paper,'p','Gửi tên việc hoặc link tài liệu kèm lời nhờ. Đọc AGENTS.md của repo và phần liên quan. '+agentEnd+' Không lấy dữ liệu minh họa làm việc thật.');
+ for(const button of $$('.agent-modes button')){
+  const mode=button.dataset.mode;
+  if(mode!=='resume') addPrintText(paper,'h2',button.textContent);
+  for(const item of agentCases[mode]){
+   const entry=document.createElement('section');
+   addPrintText(entry,'h3',item.title);
+   addPrintText(entry,'p',item.goal);
+   for(const [key,label] of [['read','Mở trước'],['ask','Nhờ agent'],['self','Mình tự xem'],['done','Khi nào xong?'],['prompt','Lời nhờ']]){
+    addPrintText(entry,'p',label+' · '+item[key]);
+   }
+   paper.append(entry);
+  }
+ }
+}
+window.addEventListener('beforeprint',printAgentCases);
 let closed=[];
 window.addEventListener('beforeprint',()=>{closed=$$('details:not([open])');closed.forEach(d=>d.open=true)});
 window.addEventListener('afterprint',()=>closed.forEach(d=>d.open=false));
