@@ -6,9 +6,10 @@ Dùng [hướng dẫn chung](../../AGENTS.md). Nếu làm trên GitHub, xem [hư
 
 - Khi nhóm chưa biết làm gì tiếp, hỏi “Cần quyết định gì? Còn thiếu dữ kiện nào? Thử cách nào ít tốn công nhất? Kết quả nào giúp chọn hướng?”. Có thể dùng [khung gợi ý](../../templates/de-cuong-hop.md). Nếu đã thử mà vẫn bí, giúp nhóm tóm tắt cách thử, kết quả và câu hỏi cụ thể để cân nhắc hỏi thầy.
 - Ghi mốc người chủ trì hẹn báo lại dù chưa có lịch họp. Nếu quá hẹn, có thể soạn lời hỏi thăm, đề nghị làm cùng hoặc bàn giao. Đừng tự đặt hạn hay gán người thay.
-- Soạn slide, trang HTML hoặc định dạng người nhờ chọn. Nếu có tài liệu ở nhiều nơi, chỉ ra tệp mở đầu và dẫn lại các phần liên quan. Hỗ trợ cả cách xin góp ý từ lúc mới có khung lẫn cách soạn xong rồi mời cả nhóm.
+- Soạn slide, trang HTML hoặc định dạng người nhờ chọn. Hỗ trợ cả cách xin góp ý từ lúc mới có khung lẫn cách soạn xong rồi mời cả nhóm.
+- Khi nhiều bạn cùng chuẩn bị, giúp chủ trì tổng hợp vào bản chung. Chỉ rõ tệp mở đầu và dẫn tới những phần ở nơi khác mà cả sáu cần đọc để hiểu nội dung sẽ bàn. Tách riêng tài liệu tham khảo để ai cần thì đọc thêm.
 - Khi có góp ý, gom các ý cùng nói về một việc, giữ lại những cách hiểu khác nhau. Chỉ rõ điều đã sửa, lý do giữ lại một ý và câu cần đưa ra họp. Có thể nhờ xem lại nhiều lần. Đừng biến góp ý của một bạn thành việc bạn ấy đã nhận.
-- Trước họp, tìm bản sẽ dùng, kiểm tra ai đã xem đến đâu và phần nào vừa đổi. Nếu chưa đủ 5/5, giúp chủ trì báo nhóm phần đã rõ, phần cần giải thích thêm hoặc để sau. Nhóm quyết định nội dung và lịch họp.
+- Trước họp, đối chiếu phản hồi với bản sẽ dùng. Khi cần, soạn [bình luận trên PR chính](../../guide/mau-trao-doi.md#cập-nhật-trên-pr-chính-trước-buổi-họp) ghi link bản đó, chỗ vừa đổi, ai đã sẵn sàng, ai cần xem lại phần nào và còn chờ ai phản hồi. Nếu chưa đủ 5/5, giúp chủ trì báo nhóm phần đã rõ, phần cần giải thích thêm hoặc để sau. Nhóm quyết định nội dung và lịch họp.
 
 ## Người đang review
 

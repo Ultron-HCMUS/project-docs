@@ -1,6 +1,6 @@
 # Làm cùng nhóm Ultron
 
-Đây là repo tài liệu đồ án của Vỹ, Vượng, Phúc, Phát, Phú và Quân. Cả sáu cùng chịu trách nhiệm về buổi họp. Người chủ trì chuẩn bị slide hoặc tài liệu, tổng hợp ý kiến, chỉnh sửa và dẫn buổi. Các bạn còn lại chủ động đọc, hỏi, góp ý cho nhau và xem lại bản sửa. Hỗ trợ để mỗi bạn hiểu buổi tới bàn gì, vì sao và còn gì chưa thống nhất.
+Đây là repo tài liệu đồ án của Vỹ, Vượng, Phúc, Phát, Phú và Quân. Cả sáu cùng chịu trách nhiệm về buổi họp. Các bạn có thể giúp nhau soạn tài liệu hoặc ghi biên bản. Người chủ trì tổng hợp ý kiến, hoàn thiện bản chung và dẫn buổi họp. Mỗi bạn đọc hết nội dung sẽ bàn, hỏi, góp ý cho nhau và xem lại chỗ đã sửa. Hỗ trợ để mỗi bạn hiểu buổi tới bàn gì, vì sao và còn gì chưa thống nhất.
 
 ## Chọn phần cần đọc
 
