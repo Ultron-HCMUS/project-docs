@@ -21,7 +21,7 @@ Ví dụ, muốn so sánh hai kiến trúc nhưng chưa rõ Ultron cần nhớ g
 
 ## 2. Trong tuần trao đổi thế nào?
 
-Cách nhóm đang dùng là mở Issue khi giao buổi tới, có bản đầu thì mở luôn PR chính. Trên Issue, mọi người xem mục tiêu, trao đổi hướng đi và tìm link tài liệu. Trên PR, mọi người góp ý vào đúng phần đang đọc. Viết ở chỗ thuận tiện, dẫn link sang chỗ khác khi cần.
+Khi giao buổi tới, ghi vấn đề và mục tiêu trên Issue. Có bản đầu thì mở PR chính. Mở đầu mô tả PR bằng link tài liệu, phần vừa đổi và ai cần xem phần nào. Cả nhóm trao đổi qua bình luận, gửi nhận xét hoặc duyệt bằng Review. Muốn xem lại từng lần sửa thì mở mục Commits.
 
 - Vỹ có thể gửi khung cho Vượng xem sớm, tự soạn xong rồi mời cả nhóm hoặc kết hợp cả hai. Ai cũng có thể góp ý trước khi được mời.
 - Nếu Phúc muốn làm riêng sơ đồ, Phúc có thể mở task hoặc PR khác và gửi lại link. Vỹ đưa sơ đồ vào bản chung để mọi người xem cùng các phần còn lại.
@@ -46,15 +46,15 @@ Khi gửi bản để họp, người chủ trì nói rõ muốn nhận phản h
 
 **Gần giờ mà chưa đủ 5/5?** Người chủ trì báo phần nào còn thiếu, hỏi các bạn chưa phản hồi. Nhóm có thể họp phần đã rõ, dành đầu buổi gỡ vướng hoặc hẹn lại. Hoãn chốt vấn đề quan trọng nếu còn bạn chưa nắm được phần đó. Nếu tình trạng này lặp lại, cả nhóm trao đổi trực tiếp để hiểu nguyên nhân và chia lại việc.
 
-Người chủ trì giữ PR chính mở trong lúc còn soạn và góp ý. Khi đã chọn bản để họp, xem [điều kiện gộp vào `main`](guide/github.md#khi-nào-được-gộp-vào-main). GitHub cần ít nhất một người khác duyệt bản mới và giải quyết các luồng review. Nếu chỉ sửa chính tả, không cần cả năm xác nhận lại. Nếu sửa làm thay đổi cách hiểu, chỉ rõ chỗ đổi và mời các bạn liên quan xem lại.
+Người chủ trì giữ PR chính mở trong lúc còn soạn và góp ý. Khi đã chọn bản để họp, xem [điều kiện gộp vào `main`](guide/github.md#khi-nào-được-gộp-vào-main). GitHub cần ít nhất một người khác Approve và phải giải quyết các luồng review còn mở. GitHub giữ lượt Approve khi push. Nếu sửa làm thay đổi cách hiểu, người sửa cập nhật đầu mô tả PR rồi chủ động mời các bạn liên quan review lại.
 
 ### Sau khi sửa, ai cần đọc lại?
 
-Khi dễ nhầm giữa lượt duyệt trên GitHub và số bạn đã sẵn sàng họp, người chủ trì có thể cập nhật một bình luận trên PR chính. Ví dụ Vỹ nhắn trên #14 khi ba bạn đã xác nhận.
+Ví dụ, ba bạn đã xác nhận rồi Vỹ sửa cách trình bày. Nếu cần báo tiến độ, Vỹ có thể nhắn trên PR #14.
 
 > Bản họp Chủ nhật ở [link bản mới]. Mình chỉ căn lại slide và sửa chính tả. Vẫn là 3/5, gồm Vượng, Phúc và Phát. Ba bạn không cần đọc lại. Phú và Quân ơi, khi nào hai bạn xem xong thì báo mình nhé.
 
-Nếu Vỹ đổi ví dụ từ “đã nhờ báo bận” thành “chỉ nói riêng với Ultron”, cả ba bạn đã đọc bản cũ cần xem lại mục Quyền chia sẻ trước khi tính là sẵn sàng. Phú và Quân đọc luôn bản mới. Vỹ chỉ cần cập nhật khi có điều cần báo, không phải sau mỗi commit.
+Nếu Vỹ đổi ví dụ từ “đã nhờ báo bận” thành “chỉ nói riêng với Ultron”, Vỹ ghi rõ ở đầu mô tả PR #14 rồi mời Vượng, Phúc và Phát xem lại mục Quyền chia sẻ. Dù GitHub vẫn hiện Approve, Vỹ chờ ba bạn xác nhận lại trước khi tính vào 5/5. Phú và Quân đọc luôn bản mới.
 
 [Sao chép mẫu cập nhật trên PR](guide/mau-trao-doi.md#cập-nhật-trên-pr-chính-trước-buổi-họp)
 

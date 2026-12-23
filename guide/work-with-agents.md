@@ -145,9 +145,9 @@ Biết điều gì cần sửa ngay và điều gì nên giữ lại để cả 
 
 ```text
 Đối chiếu từng góp ý với bản mới, dẫn lại bình luận gốc và chỗ đã sửa. Nếu còn
-bất đồng, gợi ý một ví dụ giúp phân biệt các phương án. Soạn đoạn cập nhật ngắn
-cho PR, nêu bản mới nhất, phần đã đổi, điều còn mở và chỗ cần xem lại. Đừng tự
-đánh dấu đã giải quyết.
+bất đồng, gợi ý một ví dụ giúp phân biệt các phương án. Soạn phần đầu mô tả PR,
+nêu link bản mới nhất, chỗ đã đổi, điều còn mở và ai cần xem lại mục nào.
+Đừng tự đánh dấu đã giải quyết.
 Dẫn chỗ đã đọc, nói rõ phần chưa kiểm được. Chỉ trao đổi với mình, chưa sửa tệp
 hay thực hiện thay đổi trên GitHub.
 ```
@@ -170,7 +170,7 @@ Dẫn chỗ đã đọc, nói rõ phần chưa kiểm được. Chỉ trao đổ
 hay thực hiện thay đổi trên GitHub.
 ```
 
-Khi GitHub bỏ lượt duyệt cũ, đối chiếu phần vừa sửa với từng phản hồi rồi dùng [mẫu cập nhật trên PR](mau-trao-doi.md#cập-nhật-trên-pr-chính-trước-buổi-họp) nếu cần.
+GitHub giữ Approve khi push. Nếu thay đổi ảnh hưởng đến nội dung đã duyệt, người sửa [cập nhật đầu mô tả PR](mau-trao-doi.md#cập-nhật-trên-pr-chính-trước-buổi-họp) và chủ động mời những bạn liên quan review lại.
 
 ### Đang dẫn buổi họp
 

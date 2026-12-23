@@ -56,7 +56,9 @@ Refs #10
 - Có thêm task hay PR thì dẫn phần liên quan về bản chung. Ví dụ, nếu sơ đồ nằm ở PR khác, đưa link đúng bản vào mục đang nói về sơ đồ.
 - **Comment** để hỏi hoặc góp ý. **Request changes** khi cần sửa trước khi dùng. **Approve** trên PR đề cương khi đã đọc và thấy đủ nội dung để đem ra bàn. Nếu chưa rõ, cứ nói chỗ còn vướng để cùng gỡ.
 
-Khi PR có nhiều vòng sửa, tóm tắt ở đầu mô tả hoặc trong một bình luận. Ví dụ “Bản mới ở [link commit] đã thêm bước kiểm tra cả hai lời mời sau khi xác nhận. Còn mở điều kiện báo bận. Nhờ mọi người xem lại mục 2 và 3.”
+Mỗi đợt sửa quan trọng, người sửa cập nhật đầu mô tả PR rồi chủ động mời những bạn liên quan review lại. Ví dụ “Mình thêm bước kiểm tra cả hai lời mời sau khi xác nhận. Phúc xem lại mục 2 và 3 giúp mình nhé.” Chỉ sửa trình bày thì không cần mời lại.
+
+Dùng link theo nhánh của PR cho tài liệu đang sửa trên Issue, mô tả PR và lời bàn giao. Sau khi gộp, dùng link theo nhánh chính cho tài liệu chung. Khi cần xem lại đúng phiên bản đã góp ý, dùng link commit.
 
 Các bạn có thể xem cách nhóm từng trao đổi qua nhiều vòng ở [Issue #177](https://github.com/2609-AWAD-23-3/leetkob/issues/177) và [PR #178 của LeeTKOB](https://github.com/2609-AWAD-23-3/leetkob/pull/178).
 
@@ -64,7 +66,7 @@ Các bạn có thể xem cách nhóm từng trao đổi qua nhiều vòng ở [I
 
 **Người phụ trách PR** chọn thời điểm gộp và tự gộp hoặc nhờ một bạn có quyền thực hiện. Với PR chính của buổi họp, người chủ trì giữ PR mở trong lúc cả nhóm còn soạn và review. Khi đã chọn bản sẽ dùng và đủ điều kiện GitHub thì có thể gộp. Nếu đã gộp khi chưa đủ 5/5, ghi link bản dùng để họp, ai còn cần xem và phần nào còn chờ trên Issue.
 
-[Quy tắc Protect main](https://github.com/Ultron-HCMUS/project-docs/rules/30152278) áp dụng cho cả admin. Thay đổi đi qua PR, cần ít nhất **một người khác Approve** và phải giải quyết các luồng review còn mở. Khi phần thay đổi trên PR được sửa, GitHub bỏ lượt duyệt cũ để mọi người xem lại bản mới. Nhánh `main` được bảo vệ khỏi force-push và xóa.
+[Quy tắc Protect main](https://github.com/Ultron-HCMUS/project-docs/rules/30152278) áp dụng cho cả admin. Thay đổi đi qua PR, cần ít nhất **một người khác Approve** và phải giải quyết các luồng review còn mở. GitHub giữ lượt Approve khi push thêm commit. Lượt duyệt cũ không cho biết người duyệt đã xem phần vừa đổi hay chưa. Nhánh `main` được bảo vệ khỏi force-push và xóa.
 
 Nếu [Request changes vẫn chặn gộp](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets#require-a-pull-request-before-merging), nhờ chính người yêu cầu sửa xem lại và duyệt. Bấm **Resolve conversation** chỉ khép lại luồng trao đổi.
 

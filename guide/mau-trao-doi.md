@@ -74,7 +74,7 @@ Nhờ […] xem lại phần […] vì […].
 Mình còn chờ phản hồi của […].
 ```
 
-Bỏ dòng không cần. Nếu chỉ sửa cách trình bày, các bạn đã xác nhận vẫn được tính. Nếu nội dung đổi, chờ những bạn bị ảnh hưởng xem lại rồi mới tính vào số đã sẵn sàng.
+Dùng phần cần thiết ở đầu mô tả PR. Có thể gửi thêm bình luận để báo cả nhóm. Nếu chỉ sửa trình bày thì giữ các xác nhận cũ. Nếu thay đổi cách hiểu, người sửa chủ động mời các bạn liên quan xem lại và chờ họ xác nhận.
 
 ## Đã hiểu nội dung, còn khác ý về cách giải
 
