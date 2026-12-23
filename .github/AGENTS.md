@@ -31,7 +31,7 @@ Thêm `minutes` khi ghi biên bản, `decision` khi có nguồn xác nhận đi�
 
 ## Tạo Issue
 
-1. Tìm theo chủ đề và các link đã có để tránh trùng. Ghi tiến độ, chỗ còn vướng, việc tiếp theo và link tài liệu. Thêm người đã nhận và mốc cập nhật họ hẹn, kể cả khi chưa có lịch họp. Nếu chưa có phương án, bắt đầu từ câu hỏi đang bí.
+1. Tìm theo chủ đề và các link đã có để tránh trùng. Mô tả Issue nêu vấn đề, mục tiêu và link tài liệu. Ghi tiến độ, chỗ còn vướng, người đã nhận và mốc cập nhật họ hẹn, kể cả khi chưa có lịch họp. Nếu chưa có phương án, bắt đầu từ câu hỏi đang bí.
 2. Với Issue con, dùng quan hệ **sub-issue** của GitHub khi được giao liên kết. Kiểm tra đúng cha và con, tận dụng Issue có sẵn. Mọi loại việc đều có thể đứng riêng hoặc làm việc con. Số Issue con và số PR tùy cách nhóm làm.
 3. Nếu được giao chuẩn bị cả buổi, có thể mở PR chính ngay khi có bản đầu. Trên Issue, đặt link đến PR và ghi rõ tệp nào nên mở trước. Nếu có nhiều PR, dẫn lại các phần liên quan để cả sáu tìm được bản chung.
 
@@ -40,7 +40,8 @@ Thêm `minutes` khi ghi biên bản, `decision` khi có nguồn xác nhận đi�
 - Kiểm tra nhánh nguồn và nhánh đích. Xem [cách đặt tên nhánh](../AGENTS.md#khi-được-giao-việc-trên-github) và [quy ước commit](../AGENTS.md#khi-được-giao-commit). Mặc định mở vào `main`. Nếu có PR cho nhánh đó, đối chiếu phạm vi và tiếp tục trên PR đúng việc.
 - Xem [mẫu PR](pull_request_template.md). Tiêu đề nói đúng phần thay đổi trên PR. Ví dụ Issue chuẩn bị buổi họp dùng `[Meeting]`, PR riêng bổ sung sơ đồ có thể dùng `[Docs]`.
 - Dẫn Issue chính trước, mỗi Issue liên quan một dòng `Refs #<số>`. Nếu chưa có Issue, bỏ dòng này. Với Issue họp, giữ mở để ghi biên bản và bàn giao. Tránh từ khóa tự đóng như `Closes` và `Fixes` hoặc liên kết tự đóng trong Development.
-- Trong mô tả, nêu thay đổi, lý do, cách xem và phần muốn góp ý. Dùng đúng tên nhánh đã có và đường dẫn thật đến tệp nên mở trước. Nếu chưa có, bỏ dòng tương ứng khi sao chép. Ghi đã kiểm tra gì, kết quả và phần chưa kiểm. Với bản đang soạn, nói rõ chỗ còn thiếu. Khi cập nhật, giữ phản hồi, link và thông tin hợp lệ đã có.
+- Đầu mô tả PR ghi tệp cần mở trước, phần vừa đổi, lý do và ai cần xem lại mục nào. Khi có thay đổi quan trọng, cập nhật ngay tại đó. Ghi cách xem, kết quả kiểm tra và phần còn thiếu. Giữ các link và thông tin cũ còn đúng.
+- Trong Issue, PR và lời bàn giao, dẫn tới tài liệu đang sửa bằng tên nhánh nguồn. Chưa có nhánh hay tệp thì bỏ dòng tương ứng. Sau khi gộp, dùng `main` cho tài liệu chung. Khi cần đối chiếu lịch sử, dẫn tới đúng commit.
 - Khi được yêu cầu tạo nháp, dùng `--draft`. Khi cập nhật PR nháp, giữ Draft. Nếu được dặn không mời ai, bỏ tùy chọn reviewer và không gọi tên tài khoản hoặc đội để nhờ review trong mô tả hay bình luận.
 
 ## Gán người và thông tin theo dõi
@@ -54,10 +55,10 @@ Thêm `minutes` khi ghi biên bản, `decision` khi có nguồn xác nhận đi�
 
 ## Khi review và sau họp
 
-- Có thể góp ý ngay khi mới có khung và trao đổi nhiều vòng. Khi trả lời, dẫn lại ý cũ và chỗ vừa sửa. Dùng **Comment** để hỏi hoặc góp ý, **Request changes** khi cần sửa trước khi dùng. **Approve** trên PR đề cương nghĩa là đã đọc và thấy đủ để họp. Mốc 5/5 chỉ tính cho đề cương, khi cả năm bạn còn lại cùng xác nhận. Cả nhóm quyết định phương án khi họp.
+- Dùng bình luận để trao đổi, dẫn lại góp ý cũ và chỗ vừa sửa. Khi gửi review, chọn **Comment** để góp ý, **Request changes** khi cần sửa trước khi dùng hoặc **Approve** khi đã xem và thấy đủ. Với đề cương, 5/5 nghĩa là cả năm bạn còn lại xác nhận đã sẵn sàng họp. Cả nhóm quyết định phương án khi họp.
 - Người phụ trách PR chọn lúc gộp. Giữ PR chính mở khi còn chuẩn bị và review, đến khi chủ trì xác định bản sẽ dùng. Nếu đã gộp trước khi đủ 5/5, dẫn đúng bản đó và ghi ai còn cần xem.
-- Nếu chỉ sửa trình bày, những bạn đã xác nhận vẫn được tính là sẵn sàng họp dù GitHub bỏ lượt Approve cũ. Nếu sửa làm thay đổi cách hiểu, chờ các bạn bị ảnh hưởng xem lại phần đó và xác nhận trước khi tính họ vào 5/5. Khi được nhờ cập nhật, có thể dùng [mẫu bình luận](../guide/mau-trao-doi.md#cập-nhật-trên-pr-chính-trước-buổi-họp) trên PR chính.
-- Khi được nhờ gộp, kiểm tra quy tắc hiện hành của `main`, kể cả với sửa đổi nhỏ. Cần ít nhất một người khác duyệt bản hiện tại và xử lý các luồng review còn mở. Kiểm tra cả yêu cầu sửa đang chặn gộp, dù luồng trao đổi đã được giải quyết. Khi thay đổi nội dung, GitHub hủy lượt duyệt cũ. Không tự đổi Draft, mời người hay bỏ yêu cầu sửa để đạt điều kiện.
+- GitHub giữ lượt Approve khi push. Nếu chỉ sửa trình bày, không cần mời lại. Khi sửa nội dung quan trọng, người sửa chủ động mời những bạn liên quan review lại. Agent chỉ gửi lời mời khi được giao. Với đề cương, chờ các bạn đó xác nhận lại trước khi tính vào 5/5.
+- Khi được nhờ gộp, kiểm tra quy tắc hiện hành của `main`. Cần ít nhất một người khác Approve và giải quyết các luồng review còn mở. Kiểm tra cả yêu cầu sửa đang chặn gộp, dù luồng trao đổi đã được giải quyết. Không tự đổi Draft, mời người hay bỏ yêu cầu sửa để đạt điều kiện.
 - Sau họp, đính kèm biên bản hoặc link bản đầy đủ trong bình luận trên PR chính, kể cả khi đã merge nếu còn bình luận được. Dẫn link bình luận về Issue. Nếu PR bị khóa, gửi biên bản trên Issue và bổ sung link trên PR khi có thể.
 - Khi [hoàn thiện Issue](../templates/close-issue.md), giữ tiền tố gốc, lời giao và link cũ. Với việc riêng như sửa tài liệu, kiểm tra và gửi link kết quả, không cần biên bản. Ghi kết quả, việc tiếp theo, ai đã nhận, mốc cập nhật và nơi theo dõi. Nếu chưa ai nhận, ghi “chưa phân công” và giữ việc đó ở một Issue đang mở. Chỉ đóng khi đã bàn giao và được giao đóng.
 

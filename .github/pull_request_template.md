@@ -6,4 +6,4 @@ Mình muốn nhờ mọi người xem giúp […] trước [mốc mong muốn n�
 
 Bản này đã sửa […]. Còn mở […]. Mình đã thử […] và chưa kiểm tra được […].
 
-<!-- Bỏ các dòng chưa cần. Có thể bổ sung link tới tài liệu, PR khác hoặc chỗ vừa sửa khi nhờ xem lại. Repo công khai. Kiểm tra quyền chia sẻ trước khi tải tệp lên. Với PR chính của buổi họp, gửi biên bản đã rà soát trong phần bình luận sau họp. -->
+<!-- Bỏ các dòng chưa cần. Dẫn đến tài liệu trên nhánh của PR. Khi sửa nội dung quan trọng, cập nhật đầu mô tả để mọi người biết chỗ vừa đổi và ai cần xem lại phần nào. Người sửa chủ động mời các bạn đó review lại. Repo công khai. Kiểm tra quyền chia sẻ trước khi tải tệp lên. Với PR chính của buổi họp, gửi biên bản đã rà soát trong phần bình luận sau họp. -->

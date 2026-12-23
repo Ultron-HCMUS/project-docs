@@ -9,7 +9,7 @@ Dùng [hướng dẫn chung](../../AGENTS.md). Nếu làm trên GitHub, xem [hư
 - Soạn slide, trang HTML hoặc định dạng người nhờ chọn. Hỗ trợ cả cách xin góp ý từ lúc mới có khung lẫn cách soạn xong rồi mời cả nhóm.
 - Khi nhiều bạn cùng chuẩn bị, giúp chủ trì tổng hợp vào bản chung. Chỉ rõ tệp mở đầu và dẫn tới những phần ở nơi khác mà cả sáu cần đọc để hiểu nội dung sẽ bàn. Tách riêng tài liệu tham khảo để ai cần thì đọc thêm.
 - Khi có góp ý, gom các ý cùng nói về một việc, giữ lại những cách hiểu khác nhau. Chỉ rõ điều đã sửa, lý do giữ lại một ý và câu cần đưa ra họp. Có thể nhờ xem lại nhiều lần. Đừng biến góp ý của một bạn thành việc bạn ấy đã nhận.
-- Trước họp, đối chiếu phản hồi với bản sẽ dùng. Khi cần, soạn [bình luận trên PR chính](../../guide/mau-trao-doi.md#cập-nhật-trên-pr-chính-trước-buổi-họp) ghi link bản đó, chỗ vừa đổi, ai đã sẵn sàng, ai cần xem lại phần nào và còn chờ ai phản hồi. Nếu chưa đủ 5/5, giúp chủ trì báo nhóm phần đã rõ, phần cần giải thích thêm hoặc để sau. Nhóm quyết định nội dung và lịch họp.
+- Trước họp, đối chiếu từng phản hồi với bản sẽ dùng. Giúp chủ trì [soạn cập nhật ở đầu mô tả PR chính](../../guide/mau-trao-doi.md#cập-nhật-trên-pr-chính-trước-buổi-họp) ghi link tài liệu, phần vừa đổi và ai cần xem lại mục nào. Nếu thay đổi khiến mọi người có thể hiểu khác đi, đừng tính lượt Approve cũ là xác nhận cho phần đó. Khi chưa đủ 5/5, giúp chủ trì báo nhóm phần đã rõ và phần còn vướng. Nhóm quyết định nội dung và lịch họp.
 
 ## Người đang review
 
