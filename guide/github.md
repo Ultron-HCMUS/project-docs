@@ -39,6 +39,8 @@ Có thể tách tiếp nếu cần. Không cần thêm nhãn để đánh dấu 
 
 Nhánh mới dùng `docs/issue-<số>-<tên-ngắn>` cho tài liệu, `chore/issue-<số>-<tên-ngắn>` cho cấu hình. Tên ngắn bằng tiếng Anh, chữ thường, nối bằng dấu gạch ngang. Nếu đã dùng nhánh `issue-10` thì giữ nguyên. Thư mục tài liệu vẫn là `docs/meetings/issue-10/`.
 
+Ở mục **04 · Lịch tuần** trong sổ tay, điền nguyên tên nhánh đã có hoặc nhập tên ngắn nếu định tạo nhánh mới. Điền đường dẫn thật tới tệp cần mở trước. Chưa biết tên nhánh hay chưa có tệp thì cứ để trống, bản sao chép sẽ bỏ qua dòng đó.
+
 Mỗi commit gói gọn một việc, tiêu đề tiếng Anh theo dạng `type(scope): verb + description`. Dùng `docs` cho tài liệu, `chore` cho cấu hình và mẫu GitHub. Khi có Issue, cách tiêu đề một dòng trống rồi ghi `Refs` cùng số Issue như dưới đây.
 
 ```text
@@ -71,10 +73,14 @@ Nếu [Request changes vẫn chặn gộp](https://docs.github.com/en/repositori
 - **Chỉ sửa chính tả, trình bày hoặc link tới cùng nội dung** · Kiểm tra lại điều kiện gộp của GitHub. Không cần cả năm xác nhận lại việc đã hiểu.
 - **Đổi giả định, ví dụ, phương án hoặc kết luận** · Nêu rõ chỗ đổi và mời những bạn bị ảnh hưởng đọc lại trước khi tính họ đã sẵn sàng. Nếu gần giờ họp vẫn chưa đủ, báo nhóm để chọn phần có thể bàn và phần cần chờ.
 
+Khi khó theo dõi, dùng [mẫu cập nhật trên PR chính](mau-trao-doi.md#cập-nhật-trên-pr-chính-trước-buổi-họp) để ghi bản sẽ họp, chỗ đã đổi, ai đã sẵn sàng và ai còn cần xem phần nào.
+
 ## Sau họp, gửi biên bản ở đâu?
 
 Mở lại PR chính, vào **Conversation** và [đính kèm biên bản trong bình luận](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/attaching-files). Có thể kéo tệp PDF vào ô bình luận hoặc dán link tới bản đã lưu. Nếu PR đã merge mà phần trao đổi vẫn mở, cứ gửi bình luận tại đó. Nếu cuộc trao đổi bị khóa, đặt biên bản ở Issue để cả nhóm đọc được và dẫn lại trên PR khi có thể.
 
 Kiểm tra tệp mở được, sao chép link bình luận về Issue, bổ sung kết quả và hướng đi tiếp. Giữ lời giao và các link cũ. Mỗi việc còn mở cần có nơi theo dõi, người đã nhận và lần cập nhật tới. Nếu chưa ai nhận, ghi “chưa phân công”, giữ Issue theo dõi mở và hẹn lúc nhóm xem lại. [Xem mẫu sau họp](../templates/close-issue.md).
+
+Với việc riêng, chọn **Tài liệu, task độc lập hoặc task con** ở mục **05 · Sau họp**. Kiểm tra và gửi link kết quả trên Issue. Khi đổi tiêu đề, giữ tiền tố gốc. Để trống tiêu đề mới nếu chỉ cần sao chép phần cập nhật.
 
 [Mở danh sách nhãn](https://github.com/Ultron-HCMUS/project-docs/labels) · [Mẫu PR](../.github/pull_request_template.md) · [Mẫu trao đổi](mau-trao-doi.md)

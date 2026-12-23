@@ -16,3 +16,7 @@ Hôm […] nhóm đã bàn […].
 [Giữ lại nội dung ban đầu để xem nhóm đã đi từ đâu.]
 
 Trước khi đóng, mở thử biên bản từ link trong Issue và xem việc còn vướng đã được bàn giao chưa. Nếu việc còn dở hoặc chưa ai nhận và chỉ đang theo dõi ở đây, giữ Issue mở. Khi cập nhật, giữ lại các link cũ còn cần dùng.
+
+## Nếu là việc tài liệu hoặc task
+
+Giữ tiền tố của Issue gốc, chẳng hạn `[Task]` hoặc `[Docs]`. Tiêu đề đã rõ thì giữ nguyên. Ghi mục tiêu, kết quả đã kiểm tra, link tới tệp hoặc PR và phần còn vướng. Gửi link trên Issue của việc đó. Nếu cả nhóm cần kết quả để họp, dẫn lại ở PR chính. Việc riêng không cần biên bản.

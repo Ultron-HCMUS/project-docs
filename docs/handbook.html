@@ -99,8 +99,11 @@ nav{margin:15px 0}nav a{padding:8px 11px}.ask{margin-bottom:14px}.process{displa
 #slides :is(td,th){padding-block:8px}
 #updateTip{color:#704219;margin-block:10px}
 #dong-issue .bar{flex-wrap:wrap;gap:5px}
+#lich input:disabled{background:#e2ebe7;color:#4e615a}
+#hint{overflow-wrap:anywhere}
 @media print{
  .print-help{display:block}
+ #meetingSteps,#taskSteps{display:block!important}
  .plangrid,.preview,.draft-ui,#hint,#timeline,#manual,#toast,.agent-tool{display:none!important}
 }
 </style></head>
@@ -311,12 +314,14 @@ Mọi người xem giúp mình ghi đúng ý chưa, có gì thiếu cứ trả l
 <label>Ai sẽ chuẩn bị và dẫn buổi tới?<select id="host"><option value="">Chọn người nhận</option><option>Vỹ</option><option>Vượng</option><option>Phúc</option><option>Phát</option><option>Phú</option><option>Quân</option></select></label>
 <label>Đã chốt được gì hoặc đang bí ở đâu?<input id="topic" maxlength="420" placeholder="Ví dụ, mới làm rõ yêu cầu của đề"/></label>
 <label>Lần cập nhật tiếp theo<input id="checkpoint" maxlength="180" placeholder="Tối thứ Hai gửi khung hoặc câu hỏi còn vướng"/></label>
-<label>Tên ngắn cho nhánh mới (nếu muốn)<input id="branchTopic" maxlength="65" placeholder="Ví dụ, scheduling-agenda" pattern="[a-z0-9]+(-[a-z0-9]+)*"/></label>
+<label>Số Issue sau khi mở (nếu có)<input id="issueNumber" max="999999999" min="1" placeholder="Ví dụ, 10" step="1" type="number"/></label>
 <label>Buổi này kết thúc lúc (nếu biết)<input id="end" max="2099-12-30T23:59" min="2001-01-01T00:00" type="datetime-local"/></label>
 <label>Buổi tới bắt đầu lúc (nếu biết)<input id="date" max="2100-12-31T23:59" min="2001-01-01T00:00" type="datetime-local"/></label>
-<label>Số Issue sau khi mở (nếu có)<input id="issueNumber" max="999999999" min="1" placeholder="Ví dụ, 10" step="1" type="number"/></label>
+<label>Tên nhánh hiện có (nếu có)<input id="existingBranch" placeholder="Ví dụ, issue-10" spellcheck="false"/></label>
+<label>Hoặc đặt tên ngắn cho nhánh mới<input id="branchTopic" maxlength="65" placeholder="Ví dụ, scheduling-agenda" pattern="[a-z0-9]+(-[a-z0-9]+)*"/></label>
+<label>Tệp hoặc link cần mở trước<input id="firstFile" placeholder="Ví dụ, docs/meetings/issue-10/agenda/index.html" spellcheck="false"/></label>
 <label>Muốn được góp ý trước lúc nào? (tùy chọn)<input id="asktime" type="datetime-local"/></label></div>
-<p class="hint" id="hint"></p>
+<p class="hint" id="hint" role="status"></p>
 <p class="hint">Chỉ đưa thông tin được phép công khai vào Issue và PR. <a href="#vai-tro">Nếu trễ hẹn hoặc chưa rõ bước tiếp theo</a>, báo ngay để cả nhóm cùng gỡ.</p>
 <div class="preview"><div class="bar"><b>Tiêu đề Issue</b><button class="copy" id="copyIssueTitle">Sao chép tiêu đề</button></div><div id="issueTitle"></div></div>
 <div class="preview"><div class="bar"><b>Mô tả Issue</b><button class="copy" id="copyissue">Sao chép mô tả</button></div><div id="shortissue"></div></div>
@@ -324,10 +329,16 @@ Mọi người xem giúp mình ghi đúng ý chưa, có gì thiếu cứ trả l
 <div class="preview"><div class="bar"><b>Mô tả PR</b><button class="copy" id="copypr">Sao chép mô tả</button></div><div id="shortPR"></div></div>
 <p class="hint">Gắn đường dẫn PR vào Issue sau khi mở. Nếu có thêm task hoặc PR, dẫn lại phần cần xem ở PR chính. <a href="#pr">Xem mẫu PR đầy đủ</a></p>
 <div class="intro draft-ui"><h2>Cả nhóm chuẩn bị thế nào?</h2><button class="button" id="copyplan">Sao chép lịch</button></div>
-<div aria-live="polite" id="timeline"></div><p class="hint draft-ui">Tất cả theo giờ Việt Nam. Trang này chạy trên máy của bạn, không gửi lên GitHub và không lưu nội dung khi tải lại.</p><div class="next"><a href="#lich">↑ Đầu trang</a><a href="#dong-issue">Sau họp →</a></div></article><article id="dong-issue"><div class="micro">SAU HỌP   /   PR #14   →   ISSUE #10</div><h1>Gửi biên bản rồi cập nhật Issue</h1>
-<p class="sub">Vỹ mở lại <b>PR #14 → Conversation</b> để cả nhóm tìm được bản đã dùng, những lần góp ý và biên bản ở cùng một chỗ. Nếu PR đã merge, Vỹ vẫn có thể bình luận ở đó khi cuộc trao đổi còn mở.</p>
+<div aria-live="polite" id="timeline"></div><p class="hint draft-ui">Tất cả theo giờ Việt Nam. Trang này chạy trên máy của bạn, không gửi lên GitHub và không lưu nội dung khi tải lại.</p><div class="next"><a href="#lich">↑ Đầu trang</a><a href="#dong-issue">Sau họp →</a></div></article><article id="dong-issue"><div class="micro">BÀN GIAO KẾT QUẢ</div><h1>Cập nhật Issue trước khi đóng</h1>
+<div class="plangrid closing">
+<label>Đang hoàn thiện Issue nào?<select id="kind"><option value="meeting">Issue tuần</option><option value="part">Tài liệu, task độc lập hoặc task con</option></select></label>
+<label>Ai nhận việc?<select id="owner"><option value="">Chọn người nhận</option><option>Quân</option><option>Vượng</option><option>Phúc</option><option>Phát</option><option>Phú</option><option>Vỹ</option></select></label>
+</div>
 <div class="notice"><b>Repo này công khai</b><p>Trước khi tải lên, kiểm tra tệp, ảnh và cả đường dẫn. Chỉ chia sẻ phần được phép công khai. Giữ ghi chú riêng, lịch cá nhân và nhận xét nội bộ ở nơi giới hạn người xem.</p></div>
+<section id="meetingSteps">
+<p class="print-help"><strong>Issue tuần</strong></p>
 <h2>1. Đính kèm biên bản trên PR chính</h2>
+<p>Vỹ mở lại <b>PR #14 → Conversation</b> để cả nhóm tìm được bản đã dùng, những lần góp ý và biên bản ở cùng một chỗ. Nếu PR đã merge, Vỹ vẫn có thể bình luận ở đó khi cuộc trao đổi còn mở.</p>
 <div class="minutes-tip"><b>Trên GitHub</b><span>Soạn lời nhắn công khai rồi <a href="https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/attaching-files" rel="noreferrer" target="_blank">kéo tệp biên bản vào ô bình luận</a>. Chờ tệp tải xong rồi gửi. Nếu đã lưu trong repo, dán link tới đúng bản mà cả nhóm mở được. <a href="#bien-ban">Mở mẫu biên bản</a></span></div>
 <div class="preview" id="minutesPreview"><div class="bar"><b>Bình luận trên PR</b><button class="copy" id="copyMinutes">Sao chép</button></div><div id="minutesText"></div></div>
 <p class="hint draft-ui" id="minutesHelp">Mẫu này lấy nội dung từ phần bạn điền bên dưới. Bạn tự đính kèm tệp trên GitHub. Trang này chỉ soạn lời nhắn.</p>
@@ -335,10 +346,17 @@ Mọi người xem giúp mình ghi đúng ý chưa, có gì thiếu cứ trả l
 <p>Mở thử biên bản rồi sao chép link tới bình luận vừa gửi. Dán link vào mô tả của #10, giữ lời giao ban đầu ở cuối. Vỹ ghi kết quả và việc còn mở, bàn giao xong mới đóng #10.</p>
 <div class="pair changes"><div class="notice"><small>LÚC VỪA GIAO   ·   #10</small><b>[Meeting] Prepare the agenda for Sunday</b><p>Vỹ nhận chuẩn bị và dẫn buổi sau. Chưa biết nhóm sẽ bàn gì.</p></div><div class="notice mint"><small>KHI ĐÃ HỌP XONG   ·   VẪN LÀ #10</small><b>[Meeting] Discuss when Ultron can share availability</b><p>Vỹ ghi kết quả, phần còn vướng và link bình luận có biên bản trên #14. Vượng nhận gửi hai ví dụ ở #15 vào thứ Ba.</p></div></div>
 <p class="print-help">Với mỗi việc còn mở, ghi việc tiếp theo, ai đã nhận, lúc cập nhật và nơi theo dõi. Chưa có người nhận thì ghi “chưa phân công”, hẹn xem lại và giữ Issue theo dõi mở.</p>
+</section>
+<section id="taskSteps" hidden>
+<p class="print-help"><strong>Tài liệu, task độc lập hoặc task con</strong></p>
+<h2>1. Kiểm tra kết quả công việc</h2>
+<p>Đối chiếu với lời giao ban đầu. Ví dụ, Phát mở thử sơ đồ hai lời mời và kiểm tra xem khi mình xác nhận đi ăn, lời mời họp có còn ở trạng thái chờ không.</p>
+<h2>2. Gửi link kết quả trên Issue</h2>
+<p>Ghi phần đã làm, cách kiểm tra và chỗ còn vướng. Dẫn tới đúng tệp hoặc PR để mọi người mở được. Nếu sơ đồ dùng cho buổi tới, Phát gửi thêm link cho Vỹ đưa vào bản chung.</p>
+<p>Ví dụ, khi sửa tiêu đề của <b>[Task] Check the invitation diagram</b>, Phát giữ nguyên <b>[Task]</b>. Nếu tiêu đề đã rõ thì chỉ cập nhật mô tả.</p>
+</section>
 <div class="intro draft-ui"><h2>Soạn lại tiêu đề và mô tả</h2><span class="hint">Hai loại Issue có hai bản nháp riêng</span></div>
 <div class="plangrid closing">
-<label>Đang hoàn thiện Issue nào?<select id="kind"><option value="meeting">Issue tuần</option><option value="part">Việc tài liệu hoặc task con</option></select></label>
-<label>Ai nhận việc?<select id="owner"><option value="">Chọn người nhận</option><option>Quân</option><option>Vượng</option><option>Phúc</option><option>Phát</option><option>Phú</option><option>Vỹ</option></select></label>
 <label class="wide"><span id="subject-label">Tiêu đề Issue sau họp</span><input id="subject" maxlength="190" placeholder="[Meeting] Discuss when Ultron can share availability"/></label>
 <label><span id="record-label">Ngày họp, hướng đề xuất và nội dung đã bàn</span><textarea id="record" placeholder="Ngày họp, những câu đã đưa ra thảo luận…"></textarea></label>
 <label><span id="outcome-label">Kết quả thực tế, lý do và hướng tiếp theo</span><textarea id="outcome" placeholder="Nếu chưa chốt, ghi rõ còn thiếu gì."></textarea></label>
@@ -347,7 +365,7 @@ Mọi người xem giúp mình ghi đúng ý chưa, có gì thiếu cứ trả l
 <label><span id="links-label">Bản đã dùng, PR và Issue tuần sau</span><textarea id="links" placeholder="Dán đường dẫn thật, mỗi dòng một liên kết."></textarea></label>
 <label class="wide">Phần giao việc ban đầu cần giữ lại<textarea id="initial" placeholder="Chép lại nội dung gốc và các ghi chú cần giữ trước khi sửa mô tả trên GitHub."></textarea></label>
 </div>
-<div class="preview"><div class="bar"><b>Tiêu đề mới</b><button class="copy" id="copytitle">Sao chép tiêu đề</button></div><div id="newtitle"></div></div>
+<div class="preview"><div class="bar"><b>Tiêu đề mới</b><button class="copy" id="copytitle" disabled>Sao chép tiêu đề</button></div><div id="newtitle"></div></div>
 <div class="preview"><div class="bar"><b>Phần cập nhật Issue</b><button class="copy" id="copydesc" aria-describedby="updateTip">Sao chép phần cập nhật</button></div><div id="newdesc"></div></div>
 <p class="hint draft-ui" id="updateTip" role="status"></p>
 <p class="hint draft-ui">Điền những gì đã có. Mục bỏ trống sẽ được lược đi khi bạn nhập nội dung. Giữ các liên kết và nội dung cũ còn cần thiết. Trang này không sửa hay đóng Issue trên GitHub. Dữ liệu sẽ mất khi tải lại.</p>
@@ -592,7 +610,11 @@ Hôm […] nhóm đã bàn […].
 
 [Giữ lại nội dung ban đầu để xem nhóm đã đi từ đâu.]
 
-Trước khi đóng, mở thử biên bản từ link trong Issue và xem việc còn vướng đã được bàn giao chưa. Nếu việc còn dở hoặc chưa ai nhận và chỉ đang theo dõi ở đây, giữ Issue mở. Khi cập nhật, giữ lại các link cũ còn cần dùng.</code></pre></details><details id="de-cuong-hop"><summary>Đề cương để cả nhóm duyệt trước buổi họp</summary><pre><code># Buổi tới tụi mình bàn gì?
+Trước khi đóng, mở thử biên bản từ link trong Issue và xem việc còn vướng đã được bàn giao chưa. Nếu việc còn dở hoặc chưa ai nhận và chỉ đang theo dõi ở đây, giữ Issue mở. Khi cập nhật, giữ lại các link cũ còn cần dùng.</code></pre>
+<h3>Nếu là việc tài liệu hoặc task</h3>
+<p>Giữ tiền tố của Issue gốc, chẳng hạn <code>[Task]</code> hoặc <code>[Docs]</code>. Tiêu đề đã rõ thì giữ nguyên. Ghi mục tiêu, kết quả đã kiểm tra, link tới tệp hoặc PR và phần còn vướng. Gửi link trên Issue của việc đó. Nếu cả nhóm cần kết quả để họp, dẫn lại ở PR chính. Việc riêng không cần biên bản.</p>
+<p>Ở <a href="#dong-issue">mục 05</a>, chọn <strong>Tài liệu, task độc lập hoặc task con</strong> để soạn phần cập nhật.</p>
+</details><details id="de-cuong-hop"><summary>Đề cương để cả nhóm duyệt trước buổi họp</summary><pre><code># Buổi tới tụi mình bàn gì?
 
 Dùng vài câu, một trang HTML, slide hoặc cách nào cả nhóm dễ xem. Có thể bắt đầu từ chỗ chưa rõ rồi bổ sung trong lúc trao đổi.
 
@@ -870,24 +892,29 @@ let plan='',shortissue='',shortPR='';
 function update(){
  timeline.replaceChildren();
  const b=end.valueAsNumber,t=date.valueAsNumber,a=$('#asktime'),q=a.valueAsNumber,num=$('#issueNumber');
+ const existing=$('#existingBranch').value.trim(),topic=$('#branchTopic'),firstFile=$('#firstFile').value.trim();
+ topic.disabled=!!existing;
  let error='';
  if(!end.validity.valid||!date.validity.valid||(end.value&&date.value&&t<=b))error='Giờ bắt đầu buổi tới cần muộn hơn lúc kết thúc buổi này.';
- else if(!$('#branchTopic').validity.valid)error='Tên ngắn chỉ gồm chữ thường tiếng Anh, số và dấu gạch ngang, ví dụ scheduling-agenda.';
+ else if(/\s/.test(existing))error='Tên nhánh không có khoảng trắng. Kiểm tra lại tên nhánh trên GitHub nhé.';
+ else if(!existing&&!topic.validity.valid)error='Tên ngắn chỉ gồm chữ thường tiếng Anh, số và dấu gạch ngang, ví dụ scheduling-agenda.';
  else if(!num.validity.valid)error='Nhập số Issue nguyên dương, ví dụ 10, hoặc để trống.';
  else if(!a.validity.valid||(a.value&&((end.value&&q<=b)||(date.value&&q>=t))))error='Chọn giờ góp ý sau buổi này và trước buổi tới, hoặc để trống.';
  $('#copyIssueTitle').disabled=$('#copyPrTitle').disabled=$('#copyplan').disabled=$('#copyissue').disabled=$('#copypr').disabled=!!error;
  if(error){$('#issueTitle').textContent=$('#prTitle').textContent='';$('#hint').textContent=error;$('#shortissue').textContent=$('#shortPR').textContent='Kiểm tra lại thông tin ở trên.';return}
  const who=$('#host').value.trim(),what=$('#topic').value.trim(),n=num.value?String(num.valueAsNumber):'',folder=n?'issue-'+n:'';
- const branch=n?'docs/'+folder+'-'+($('#branchTopic').value||'meeting-agenda'):'';
+ const prefix=n?'docs/'+folder+'-':'docs/';
+ const branch=existing||(topic.value?prefix+topic.value:'');
+ const openFirst=firstFile?'Mở trước · '+firstFile:'';
  const nextUpdate=$('#checkpoint').value.trim();
  const day=date.value?iso(t).slice(0,10):'';
  $('#issueTitle').textContent=day?'[Meeting] Prepare the agenda for '+day:'[Meeting] Prepare the next team meeting';
  $('#prTitle').textContent=day?'[Meeting] Draft the agenda for '+day:'[Meeting] Draft the next meeting agenda';
  const lead=who?who+' nhận chuẩn bị tài liệu và dẫn buổi tới.':'Cùng tìm người chuẩn bị và dẫn buổi tới.';
- shortissue=[day?'Buổi tới · '+fmt(t):'',what,lead,nextUpdate?'Lần cập nhật tới · '+nextUpdate:'','Cả sáu cùng theo dõi, đọc và góp ý cho nhau.',n?'Nhánh dự kiến · '+branch:''].filter(Boolean).join('\n');
- shortPR=[n?'Refs #'+n:'',n?branch+' → main':'',who?'Người chủ trì · '+who:'',day?'Buổi tới · '+fmt(t):'',what,'Mời mọi người xem giúp hướng này ổn chưa, còn thiếu gì để hôm họp mình cùng bàn?','Mở trước · '+(n?'docs/meetings/'+folder+'/agenda/':'')+'[tệp hoặc link]',a.value?'Nếu được, nhờ mọi người góp ý trước '+fmt(q)+'.':''].filter(Boolean).join('\n');
+ shortissue=[day?'Buổi tới · '+fmt(t):'',what,lead,nextUpdate?'Lần cập nhật tới · '+nextUpdate:'','Cả sáu cùng theo dõi, đọc và góp ý cho nhau.',branch?(existing?'Nhánh · ':'Nhánh dự kiến · ')+branch:'',openFirst].filter(Boolean).join('\n');
+ shortPR=[n?'Refs #'+n:'',branch?branch+' → main':'',who?'Người chủ trì · '+who:'',day?'Buổi tới · '+fmt(t):'',what,openFirst,'Mời mọi người xem giúp hướng này ổn chưa, còn thiếu gì để hôm họp mình cùng bàn?',a.value?'Nếu được, nhờ mọi người góp ý trước '+fmt(q)+'.':''].filter(Boolean).join('\n');
  $('#shortissue').textContent=shortissue;$('#shortPR').textContent=shortPR;
- $('#hint').textContent=(n?'Gợi ý nhánh '+branch+' → main. ':'Có thể thêm số Issue sau. ')+'Nếu đã có nhánh, giữ tên cũ. Chưa có lịch họp vẫn có thể hẹn lần cập nhật đầu tiên.';
+ $('#hint').textContent=(existing?'Giữ nhánh '+existing+'. Xóa tên nhánh hiện có nếu muốn tạo nhánh mới. ':branch?'Nhánh mới dự kiến · '+branch+'. ':'Chỉ điền tên nhánh khi đã có hoặc muốn tạo nhánh mới. ')+'Để trống ô nào, bản sao chép sẽ bỏ qua thông tin đó.';
  let rows=[[b,'Khi nhận buổi tới','Ghi lại điều đã biết',lead+' Mở Issue và PR chính từ bản đầu để mọi người có chỗ trao đổi.']];
  rows.push([NaN,'Cập nhật lần tới','Báo tiến độ trên Issue',nextUpdate||'Hẹn khi nào gửi khung hoặc câu hỏi còn vướng. Nếu lỡ hẹn thì báo sớm và nhờ hỗ trợ.']);
  rows.push([q,a.value?'Giờ tự hẹn':'Trước họp','Đọc và góp ý cho nhau','Xác nhận đã sẵn sàng, nêu chỗ vướng hoặc báo lúc có thể xem. Nếu thiếu phản hồi, hỏi lại và thống nhất phần nào có thể bàn.']);
@@ -927,19 +954,22 @@ function closing(){
  }
  const part=$('#kind').value==='part';
  $('#subject-label').textContent=part?'Tiêu đề Issue sau khi làm xong':'Tiêu đề Issue sau họp';
- $('#subject').placeholder=part?'[Docs] Compare two ways to ask for permission':'[Meeting] Discuss when Ultron can share availability';
- $('#record-label').textContent=part?'Mục tiêu của tài liệu':'Ngày họp, hướng đề xuất và nội dung đã bàn';
- $('#record').placeholder=part?'Ví dụ, tổng hợp hai cách ghi nhận quyền chia sẻ.':'Ngày họp, các câu đã thảo luận…';
- $('#outcome-label').textContent=part?'Đã làm được gì?':'Kết quả thực tế, lý do và hướng tiếp theo';
- $('#outcome').placeholder=part?'Ví dụ, đã bổ sung hai tình huống…':'Nếu chưa chốt, ghi rõ còn thiếu gì.';
+ $('#subject').placeholder=part?'Giữ tiền tố của Issue gốc, ví dụ [Task] hoặc [Docs]':'[Meeting] Discuss when Ultron can share availability';
+ $('#record-label').textContent=part?'Mục tiêu ban đầu':'Ngày họp, hướng đề xuất và nội dung đã bàn';
+ $('#record').placeholder=part?'Ví dụ, vẽ sơ đồ khi có hai lời mời cùng chờ.':'Ngày họp, các câu đã thảo luận…';
+ $('#outcome-label').textContent=part?'Đã làm và kiểm tra được gì?':'Kết quả thực tế, lý do và hướng tiếp theo';
+ $('#outcome').placeholder=part?'Ví dụ, đã mở sơ đồ và kiểm tra cả hai lời mời.':'Nếu chưa chốt, ghi rõ còn thiếu gì.';
  $('#links-label').textContent=part?'Kết quả và liên kết liên quan':'Bản đã dùng, PR và Issue tuần sau';
  $('#checknote').textContent=part?'Đã kiểm tra tệp kết quả và báo lại cho cả nhóm chưa? Nếu chính việc này còn dở thì giữ mở. Nếu dừng, ghi rõ lý do.':'Đã đính kèm biên bản trên PR chính chưa? Kiểm tra link trong Issue mở đúng bình luận và tải được biên bản. Kiểm tra việc tiếp theo, người nhận, lần cập nhật và nơi theo dõi. Chưa phân công thì giữ Issue theo dõi mở.';
  $('#attachmentField').hidden=part;
- $('#minutesPreview').hidden=$('#minutesHelp').hidden=part;
+ $('#meetingSteps').hidden=part;
+ $('#taskSteps').hidden=!part;
  $('#updateTip').textContent=$('#initial').value.trim()
   ? 'Đối chiếu với Issue hiện tại để giữ các link và ghi chú cũ trước khi lưu.'
   : 'Chưa có lời giao ban đầu. Chỉ dán phần cập nhật vào mô tả hiện có, đừng ghi đè nội dung và các link cũ.';
- $('#newtitle').textContent=$('#subject').value.trim()||(part?'[Docs] [Task summary]':'[Meeting] [Topic discussed]');
+ const title=$('#subject').value.trim();
+ $('#copytitle').disabled=!title;
+ $('#newtitle').textContent=title||'Chưa nhập tiêu đề mới. Bạn có thể giữ nguyên tiêu đề trên GitHub.';
  const notes=id=>$('#'+id).value.trim();
  const add=(label,value)=>value?label+value:'';
  $('#minutesText').textContent=part?'':['Mình gửi biên bản buổi họp vừa rồi. Mọi người xem giúp mình ghi đúng ý chưa nhé.',add('Nội dung · ',notes('record')),add('Kết quả và lý do · ',notes('outcome')),add('Còn mở · ',notes('remaining')),'Biên bản · [đính kèm tệp ở đây hoặc dán link tới bản đã lưu]'].filter(Boolean).join('\n\n');
