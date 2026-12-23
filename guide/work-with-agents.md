@@ -57,6 +57,8 @@ Một câu trả lời hữu ích sẽ chỉ đúng bình luận cũ, bản vừ
 
 Mình chuẩn bị bản chung, tổng hợp góp ý và dẫn buổi họp. Nếu chỉ phụ trách một tài liệu, dùng những mục liên quan đến việc đó. Có thể nhờ cả nhóm góp ý từ khi mới có khung hoặc khi đã có bản đầy đủ.
 
+Khi [chia nhau chuẩn bị](tuan-dau.md#tuần-này-vỹ-bận-cả-nhóm-chia-nhau-chuẩn-bị-thế-nào), nhờ agent chỉ ra phần cả sáu cần đọc và phần chỉ để tham khảo. Mình kiểm tra lại bản chung và các link trước khi gửi.
+
 Chưa có lịch họp vẫn hẹn được lần cập nhật đầu. Ví dụ “Tối thứ Tư mình gửi khung. Nếu vẫn chưa chọn được hướng, mình sẽ ghi chỗ đang bí để mọi người cùng gỡ.” Nếu quá hẹn mà chưa thấy tin, bạn nào cũng có thể hỏi và đề nghị làm cùng hoặc nhận thay.
 
 ### Vừa nhận việc
@@ -167,6 +169,8 @@ Nếu chưa đủ 5/5, soạn lời báo nhóm, gợi ý phần có thể bàn v
 Dẫn chỗ đã đọc, nói rõ phần chưa kiểm được. Chỉ trao đổi với mình, chưa sửa tệp
 hay thực hiện thay đổi trên GitHub.
 ```
+
+Khi GitHub bỏ lượt duyệt cũ, đối chiếu phần vừa sửa với từng phản hồi rồi dùng [mẫu cập nhật trên PR](mau-trao-doi.md#cập-nhật-trên-pr-chính-trước-buổi-họp) nếu cần.
 
 ### Đang dẫn buổi họp
 

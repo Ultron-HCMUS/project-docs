@@ -48,6 +48,16 @@ Khi gửi bản để họp, người chủ trì nói rõ muốn nhận phản h
 
 Người chủ trì giữ PR chính mở trong lúc còn soạn và góp ý. Khi đã chọn bản để họp, xem [điều kiện gộp vào `main`](guide/github.md#khi-nào-được-gộp-vào-main). GitHub cần ít nhất một người khác duyệt bản mới và giải quyết các luồng review. Nếu chỉ sửa chính tả, không cần cả năm xác nhận lại. Nếu sửa làm thay đổi cách hiểu, chỉ rõ chỗ đổi và mời các bạn liên quan xem lại.
 
+### Sau khi sửa, ai cần đọc lại?
+
+Khi dễ nhầm giữa lượt duyệt trên GitHub và số bạn đã sẵn sàng họp, người chủ trì có thể cập nhật một bình luận trên PR chính. Ví dụ Vỹ nhắn trên #14 khi ba bạn đã xác nhận.
+
+> Bản họp Chủ nhật ở [link bản mới]. Mình chỉ căn lại slide và sửa chính tả. Vẫn là 3/5, gồm Vượng, Phúc và Phát. Ba bạn không cần đọc lại. Phú và Quân ơi, khi nào hai bạn xem xong thì báo mình nhé.
+
+Nếu Vỹ đổi ví dụ từ “đã nhờ báo bận” thành “chỉ nói riêng với Ultron”, cả ba bạn đã đọc bản cũ cần xem lại mục Quyền chia sẻ trước khi tính là sẵn sàng. Phú và Quân đọc luôn bản mới. Vỹ chỉ cần cập nhật khi có điều cần báo, không phải sau mỗi commit.
+
+[Sao chép mẫu cập nhật trên PR](guide/mau-trao-doi.md#cập-nhật-trên-pr-chính-trước-buổi-họp)
+
 ## 4. Trong và sau buổi họp
 
 Người chủ trì mở đúng bản đã gửi. Cả nhóm thử các ví dụ, bàn chỗ còn khác ý rồi nhắc lại điều vừa chốt và lý do.

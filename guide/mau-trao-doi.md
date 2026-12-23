@@ -64,6 +64,18 @@ Mình mong nhận phản hồi trước […]. Nếu chưa kịp, báo mình khi
 Nếu đủ để đem ra bàn, mọi người Approve bản này giúp mình nhé.
 ```
 
+## Cập nhật trên PR chính trước buổi họp
+
+```text
+Mọi người ơi, bản dùng để họp ở [link bản mới].
+Mình vừa sửa […].
+Đã sẵn sàng […]/5 · […]
+Nhờ […] xem lại phần […] vì […].
+Mình còn chờ phản hồi của […].
+```
+
+Bỏ dòng không cần. Nếu chỉ sửa cách trình bày, các bạn đã xác nhận vẫn được tính. Nếu nội dung đổi, chờ những bạn bị ảnh hưởng xem lại rồi mới tính vào số đã sẵn sàng.
+
 ## Đã hiểu nội dung, còn khác ý về cách giải
 
 ```text

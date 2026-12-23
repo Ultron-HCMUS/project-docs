@@ -59,6 +59,12 @@ Vẫn là PR #14 đã mở lúc nhận việc. Vỹ có thể tự làm cùng ag
 
 Hai cách trên đều được. Vỹ cũng có thể hỏi Quân về một chỗ khó, sửa xong nhờ Phúc xem lại rồi mới mời đủ năm bạn. Không có thứ tự bắt buộc.
 
+## Tuần này Vỹ bận, cả nhóm chia nhau chuẩn bị thế nào?
+
+Vỹ soạn khung. Vượng tìm hiểu Ultron cần nhớ gì về từng người, Phúc xem thông tin nào được báo cho cả nhà. Phát vẽ sơ đồ, Phú thử tìm chỗ dễ hiểu nhầm. Quân nhận ghi biên bản để Vỹ tập trung dẫn buổi họp.
+
+**Mọi người cần đọc gì?** Vỹ gom kết quả vào bản chung trên PR #14. Cả sáu đọc hết bản này, kể cả khi chỉ phụ trách một phần. Nếu cần xem thêm sơ đồ để hiểu hai lời mời đang chờ, Vỹ dẫn thẳng tới sơ đồ và ghi rõ chỗ cần xem. Các ghi chú nghiên cứu còn lại để ai muốn tìm hiểu sâu hơn đọc thêm.
+
 ## Cả nhóm tiếp tục góp ý trên #10 và #14
 
 > **Quân, dưới Issue** — Sao mình chưa bàn số agent luôn? Mình muốn biết làm xong phần hẹn lịch thì sẽ dùng nó thế nào.
