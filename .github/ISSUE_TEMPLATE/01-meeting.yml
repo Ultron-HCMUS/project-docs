@@ -1,0 +1,24 @@
+name: "Chuẩn bị buổi họp tiếp theo"
+description: "Cùng chuẩn bị nội dung cho buổi họp và tổng hợp góp ý."
+title: "[Meeting] "
+labels: ["meeting"]
+body:
+  - type: markdown
+    attributes:
+      value: "Vài dòng là đủ để bắt đầu. Sau họp, gửi biên bản trên PR chính rồi dẫn link bình luận về đây."
+  - type: textarea
+    id: handoff
+    attributes:
+      label: "Nhóm đã đi tới đâu? Buổi tới ai chủ trì?"
+      description: "Ghi chỗ còn bí, ai nhận và khi nào sẽ cập nhật, kể cả khi chưa có lịch họp."
+      placeholder: "Nhóm đã rõ yêu cầu đề bài. Vỹ nhận dẫn buổi tới, tối thứ Tư gửi khung hoặc câu hỏi còn vướng."
+    validations:
+      required: false
+  - type: textarea
+    id: agenda
+    attributes:
+      label: "Mọi người cùng xem gì?"
+      description: "Thêm câu hỏi, hướng đề xuất hoặc link PR khi có bản đầu."
+      placeholder: "Nên bàn kiến trúc ngay hay thử một lần hẹn lịch trước?"
+    validations:
+      required: false

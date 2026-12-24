@@ -1,0 +1,24 @@
+name: "Tìm hiểu một câu hỏi"
+description: "Tìm nguồn, so sánh các lựa chọn hoặc thử một giả định."
+title: "[Research] "
+labels: ["research"]
+body:
+  - type: markdown
+    attributes:
+      value: "Mở riêng khi muốn theo dõi câu hỏi này. Nếu muốn gắn vào Issue cha, chọn Add existing issue ở menu cạnh Create sub-issue."
+  - type: textarea
+    id: question
+    attributes:
+      label: "Bạn đang muốn làm rõ điều gì?"
+      description: "Nêu bối cảnh hoặc một tình huống cụ thể."
+      placeholder: "Khi một người nói riêng là bận, Ultron được báo gì cho cả nhóm?"
+    validations:
+      required: false
+  - type: textarea
+    id: evidence
+    attributes:
+      label: "Tìm hiểu bằng cách nào?"
+      description: "Nguồn, cách thử hoặc kết quả muốn so sánh nếu đã có."
+      placeholder: "So sánh hai trường hợp có và chưa được phép báo bận."
+    validations:
+      required: false
