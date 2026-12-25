@@ -6,8 +6,18 @@ Vỹ phụ trách · [Issue #3](https://github.com/Ultron-HCMUS/project-docs/iss
 
 ## Câu hỏi nhóm đang vướng
 
-- Câu cần trả lời: Việc nào Ultron tự làm, việc nào soạn nháp, việc nào phải hỏi? Khi nào nên chủ động lên tiếng?
-- Điều nhóm cần quyết định từ đây: Trong từng tình huống, Ultron tự làm gì, soạn nháp gì và phải hỏi ai.
+**Cần tìm hiểu:** Xác định Ultron chỉ nhắc và theo dõi công việc, hay làm luôn một phần việc.
+
+**Ví dụ:** Báo cáo sắp tới hạn. Ultron chỉ nhắc, viết sẵn bản nháp, hay tự nộp luôn?
+
+**Trả lời các câu:**
+
+- Việc nào Ultron tự làm được mà không cần hỏi?
+- Việc nào Ultron chỉ soạn nháp để người dùng duyệt?
+- Việc nào bắt buộc phải hỏi trước, và hỏi ai?
+- Khi nào Ultron nên tự nhắn trước, khi nào nên im lặng?
+
+**Kết quả cần có:** Danh sách các việc chia thành ba nhóm: tự làm, soạn nháp, phải hỏi.
 
 ## Mình đã đọc hoặc thử gì?
 

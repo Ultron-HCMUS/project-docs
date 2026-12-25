@@ -6,8 +6,17 @@ Quân phụ trách · [Issue #3](https://github.com/Ultron-HCMUS/project-docs/is
 
 ## Câu hỏi nhóm đang vướng
 
-- Câu cần trả lời: Làm sao dùng thông tin riêng để giúp việc chung mà không làm lộ? Đo rò rỉ ra sao?
-- Điều nhóm cần quyết định từ đây: Khi nào Ultron được dùng thông tin riêng cho việc chung và cách kiểm tra có lộ hay không.
+**Cần tìm hiểu:** Tìm cách để Ultron dùng chuyện riêng của một người giúp cả nhóm mà không nói chuyện đó ra.
+
+**Ví dụ:** An kể riêng là thứ Năm đi khám. Khi nhóm tìm giờ họp, Ultron nên tránh thứ Năm nhưng không được nói lý do.
+
+**Trả lời các câu:**
+
+- Khi nào Ultron được dùng thông tin riêng, khi nào phải hỏi người đó trước?
+- Người khác có thể đoán ra chuyện riêng từ câu trả lời của Ultron không?
+- Làm sao kiểm tra Ultron có làm lộ thông tin hay không?
+
+**Kết quả cần có:** Vài quy tắc dạng “Nếu… thì Ultron…” và cách kiểm tra có bị lộ không.
 
 ## Mình đã đọc hoặc thử gì?
 

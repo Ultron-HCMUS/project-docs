@@ -6,8 +6,17 @@ Vượng phụ trách · [Issue #3](https://github.com/Ultron-HCMUS/project-docs
 
 ## Câu hỏi nhóm đang vướng
 
-- Câu cần trả lời: Đã có gì, còn thiếu gì? Có thể bị phá bằng cách nào? Nên dựa trên mã nguồn có sẵn hay tự viết?
-- Điều nhóm cần quyết định từ đây: Phần nào có thể tham khảo hoặc dùng lại, phần nào cần tự làm và rủi ro nào phải tránh.
+**Cần tìm hiểu:** Xem các sản phẩm tương tự đã làm được gì cho nhiều người dùng, còn yếu ở đâu.
+
+**Ví dụ:** An và Chi cùng nhắn với một bot Hermes. Chi có hỏi ra được chuyện An kể riêng không?
+
+**Trả lời các câu:**
+
+- Hermes, OpenClaw và ClickUp hỗ trợ nhiều người dùng tới đâu, còn thiếu gì?
+- Người dùng có thể lừa trợ lý để lấy thông tin hoặc làm việc không được phép bằng cách nào?
+- Nhóm nên sửa từ mã nguồn có sẵn hay tự viết? Vì sao?
+
+**Kết quả cần có:** Bảng so sánh các sản phẩm, 3 rủi ro lớn nhất và ý kiến nên dùng lại hay tự viết.
 
 ## Mình đã đọc hoặc thử gì?
 

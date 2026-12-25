@@ -6,8 +6,17 @@ Phú phụ trách · [Issue #3](https://github.com/Ultron-HCMUS/project-docs/iss
 
 ## Câu hỏi nhóm đang vướng
 
-- Câu cần trả lời: Ai cần, trong tình huống nào? Dùng chung hơn mỗi người dùng riêng ở đâu?
-- Điều nhóm cần quyết định từ đây: Ultron phục vụ ai trước và tình huống nào cần nhiều người dùng chung một trợ lý.
+**Cần tìm hiểu:** Tìm những việc mà cả nhóm dùng chung một trợ lý thì tốt hơn mỗi người dùng một trợ lý riêng.
+
+**Ví dụ:** Nhóm 5 người tìm giờ họp. Trợ lý riêng chỉ biết lịch của một người, còn trợ lý chung biết lịch của cả nhóm.
+
+**Trả lời các câu:**
+
+- Nhóm người nào đang gặp khó vì mỗi người giữ một phần thông tin: gia đình, nhóm sinh viên hay nhóm làm việc?
+- Họ gặp khó ở việc gì cụ thể?
+- Việc nào chỉ làm được khi trợ lý biết thông tin của từ hai người trở lên?
+
+**Kết quả cần có:** 3–5 tình huống cụ thể và nhóm người dùng bạn thấy hợp nhất.
 
 ## Mình đã đọc hoặc thử gì?
 

@@ -6,8 +6,17 @@ Phát phụ trách · [Issue #3](https://github.com/Ultron-HCMUS/project-docs/is
 
 ## Câu hỏi nhóm đang vướng
 
-- Câu cần trả lời: Nhớ gì, quên gì? Xử lý tin cũ và tin mâu thuẫn ra sao?
-- Điều nhóm cần quyết định từ đây: Ultron cần lưu gì cho từng người và cho cả nhóm, khi nào sửa hoặc xóa.
+**Cần tìm hiểu:** Tìm hiểu trợ lý ghi nhớ thông tin thế nào, khi nào phải sửa hoặc xóa.
+
+**Ví dụ:** Thứ Hai An nói họp vào thứ Năm. Thứ Tư An đổi sang thứ Sáu. Ultron phải nhớ ngày nào?
+
+**Trả lời các câu:**
+
+- Thông tin nào nên nhớ, thông tin nào không nên?
+- Thông tin nào nhớ riêng cho từng người, thông tin nào nhớ chung cho cả nhóm?
+- Khi tin mới khác tin cũ, hoặc hai người nói khác nhau, Ultron xử lý thế nào?
+
+**Kết quả cần có:** Danh sách những gì nhớ riêng, những gì nhớ chung và cách xử lý khi thông tin thay đổi.
 
 ## Mình đã đọc hoặc thử gì?
 

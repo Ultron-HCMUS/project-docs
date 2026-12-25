@@ -6,8 +6,17 @@ Phúc phụ trách · [Issue #3](https://github.com/Ultron-HCMUS/project-docs/is
 
 ## Câu hỏi nhóm đang vướng
 
-- Câu cần trả lời: Hai khái niệm khác nhau thế nào? Đồ án có cần cả hai không? Kiểm tra quyền ở bước nào?
-- Điều nhóm cần quyết định từ đây: Đồ án cần tách dữ liệu tới mức nào và kiểm tra quyền ở bước nào.
+**Cần tìm hiểu:** Xác định ai được xem gì, được nhờ Ultron làm gì. *Multi-user* là nhiều người trong cùng một nhóm. *Multi-tenant* là nhiều nhóm dùng chung hệ thống nhưng dữ liệu tách biệt hoàn toàn.
+
+**Ví dụ:** Trưởng nhóm hỏi tiến độ của cả nhóm thì được xem. Thành viên hỏi ghi chú riêng của bạn khác thì không.
+
+**Trả lời các câu:**
+
+- Đồ án chỉ cần phục vụ một nhóm, hay nhiều nhóm tách biệt?
+- Mỗi vai trò được xem gì và được nhờ Ultron làm gì?
+- Ultron nên kiểm tra quyền lúc nào: trước khi lấy dữ liệu, trước khi trả lời, hay cả hai?
+
+**Kết quả cần có:** Bảng gồm vai trò, thông tin được xem, việc được làm.
 
 ## Mình đã đọc hoặc thử gì?
 
