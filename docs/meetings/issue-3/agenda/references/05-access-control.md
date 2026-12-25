@@ -6,20 +6,18 @@ Phúc phụ trách · [Issue #3](https://github.com/Ultron-HCMUS/project-docs/is
 
 ## Câu hỏi nhóm đang vướng
 
-**Mục tiêu:** Xác định phạm vi multi-user và multi-tenant của đồ án, đồng thời lựa chọn mô hình kiểm soát truy cập phù hợp. *Multi-user* là nhiều thành viên trong cùng một tổ chức. *Multi-tenant* là nhiều tổ chức dùng chung hệ thống với dữ liệu được cách ly.
+**Mục tiêu:** Làm rõ khái niệm và xác định phạm vi đa người dùng của đồ án. *Multi-user* là nhiều thành viên trong cùng một tổ chức. *Multi-tenant* là nhiều tổ chức dùng chung hệ thống với dữ liệu được cách ly.
 
 **Câu hỏi nghiên cứu**
 
-1. Đồ án cần hỗ trợ multi-user, multi-tenant hay cả hai? Mức cách ly dữ liệu cần đạt là gì?
-2. Mô hình nào phù hợp với yêu cầu của hệ thống: RBAC, ABAC hay ReBAC?
-3. Quyền cần được kiểm tra ở những điểm nào: truy xuất bộ nhớ, sinh phản hồi, gọi công cụ?
-4. Ultron thực hiện hành động theo quyền của người yêu cầu hay theo danh tính riêng? Trong cuộc trò chuyện nhóm, phạm vi quyền được xác định như thế nào?
+1. Đồ án cần hỗ trợ multi-user, multi-tenant hay cả hai?
+2. Lựa chọn đó ảnh hưởng thế nào tới độ phức tạp và phạm vi của MVP?
 
-**Kết quả cần đạt:** Ma trận phân quyền theo vai trò, tài nguyên và hành động, kèm đề xuất mô hình và các điểm kiểm tra quyền.
+**Kết quả cần đạt:** Đề xuất phạm vi cho đồ án kèm lý do và mức đánh đổi.
 
 ## Mình đã đọc hoặc thử gì?
 
-Chọn 2–4 nguồn, dẫn tới đoạn liên quan và ghi rõ điều nguồn đó xác nhận.
+Ưu tiên hai tài liệu có dấu ⭐ ở cuối trang. Dẫn tới đoạn liên quan và ghi rõ điều nguồn đó xác nhận.
 
 - […]
 

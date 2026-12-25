@@ -34,3 +34,14 @@ Chưa có. Bổ sung khi mọi người góp ý trên PR.
 - 3 tình huống cốt lõi, trong đó có một tình huống để demo.
 - Trong từng tình huống, Ultron tự làm gì, phải hỏi ai và không được chia sẻ gì.
 - Câu hỏi còn mở, ai tìm hiểu tiếp, khi nào cập nhật và xem ở đâu.
+
+## Để sau khi chốt use case
+
+Các nội dung dưới đây thuộc giai đoạn thiết kế, chưa cần tìm hiểu cho buổi này.
+
+- **Ứng dụng:** vai trò cụ thể của Ultron trong từng use case.
+- **Mức hỗ trợ:** ma trận tác vụ và mức độ tự chủ, thẩm quyền phê duyệt, phạm vi hỗ trợ cho cá nhân so với cho nhóm, cơ chế chủ động (proactivity).
+- **Hệ thống có sẵn và bảo mật:** phân tích các mối đe dọa (prompt injection, memory poisoning, lạm dụng quyền của công cụ), chiến lược phát triển (fork, tích hợp hay tự xây dựng phần lõi).
+- **Bộ nhớ:** mô hình dữ liệu, vòng đời, xử lý thông tin mâu thuẫn, điều kiện chuyển từ bộ nhớ cá nhân sang bộ nhớ chung và truy vết nguồn gốc (provenance).
+- **Phân quyền:** mức cách ly dữ liệu, mô hình RBAC, ABAC hay ReBAC, các điểm kiểm tra quyền, danh tính của Ultron khi thực hiện hành động.
+- **Riêng tư:** tách các quyền sử dụng, tiết lộ, lưu trữ và hành động, rò rỉ qua suy luận, cơ chế bảo vệ, chỉ số và bộ kiểm thử.

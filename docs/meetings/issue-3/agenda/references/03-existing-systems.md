@@ -6,20 +6,18 @@ Vượng phụ trách · [Issue #3](https://github.com/Ultron-HCMUS/project-docs
 
 ## Câu hỏi nhóm đang vướng
 
-**Mục tiêu:** Khảo sát các hệ thống liên quan để xác định khoảng trống mà Ultron có thể giải quyết, đồng thời nhận diện các rủi ro bảo mật.
+**Mục tiêu:** Khảo sát các hệ thống hiện có để xác định khoảng trống mà Ultron có thể giải quyết.
 
 **Câu hỏi nghiên cứu**
 
-1. Hermes Agent, OpenClaw, ClickUp Super Agents và Claude Tag hỗ trợ đa người dùng ở mức nào, theo kiến trúc nào?
-2. Các hệ thống này còn hạn chế gì về cô lập bộ nhớ, phân quyền và phối hợp nhóm?
-3. Những mối đe dọa chính là gì, chẳng hạn prompt injection, đầu độc bộ nhớ (memory poisoning) và lạm dụng quyền của công cụ?
-4. Nên chọn chiến lược phát triển nào: fork một dự án mã nguồn mở, tích hợp các thành phần có sẵn hay tự xây dựng phần lõi?
+1. Hermes Agent, OpenClaw, ClickUp Super Agents và Claude Tag hỗ trợ đa người dùng tới mức nào?
+2. Khoảng trống nào còn tồn tại và Ultron có thể khác biệt ở điểm nào?
 
-**Kết quả cần đạt:** Bảng so sánh các hệ thống, danh sách khoảng trống, các mối đe dọa chính và khuyến nghị về chiến lược phát triển.
+**Kết quả cần đạt:** Bảng so sánh ngắn các hệ thống và 2–3 khoảng trống đáng chú ý.
 
 ## Mình đã đọc hoặc thử gì?
 
-Chọn 2–4 nguồn, dẫn tới đoạn liên quan và ghi rõ điều nguồn đó xác nhận.
+Ưu tiên hai tài liệu có dấu ⭐ ở cuối trang. Dẫn tới đoạn liên quan và ghi rõ điều nguồn đó xác nhận.
 
 - […]
 

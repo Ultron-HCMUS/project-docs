@@ -11,14 +11,13 @@ Phú phụ trách · [Issue #3](https://github.com/Ultron-HCMUS/project-docs/iss
 **Câu hỏi nghiên cứu**
 
 1. Miền ứng dụng nào phù hợp nhất với đồ án: nhóm dự án, phòng ban trong doanh nghiệp hay gia đình?
-2. Trong miền đó, Ultron giữ vai trò gì: kho tri thức chung, điều phối công việc hay thành viên hỗ trợ trực tiếp trong dự án?
-3. Nghiệp vụ nào cần tổng hợp ngữ cảnh từ nhiều thành viên và không thể giải quyết bằng các trợ lý cá nhân riêng lẻ?
+2. Nghiệp vụ nào cần tổng hợp ngữ cảnh từ nhiều thành viên và không thể giải quyết bằng các trợ lý cá nhân riêng lẻ?
 
-**Kết quả cần đạt:** Bảng so sánh các miền ứng dụng theo nhu cầu thực tế, tính đa người dùng, tính khả thi và khả năng kiểm thử. Đề xuất một miền ứng dụng cùng 3–5 use case.
+**Kết quả cần đạt:** Đề xuất một miền ứng dụng kèm lý do và 2–3 use case tiêu biểu.
 
 ## Mình đã đọc hoặc thử gì?
 
-Chọn 2–4 nguồn, dẫn tới đoạn liên quan và ghi rõ điều nguồn đó xác nhận.
+Ưu tiên hai tài liệu có dấu ⭐ ở cuối trang. Dẫn tới đoạn liên quan và ghi rõ điều nguồn đó xác nhận.
 
 - […]
 

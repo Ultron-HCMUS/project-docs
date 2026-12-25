@@ -6,20 +6,18 @@ Phát phụ trách · [Issue #3](https://github.com/Ultron-HCMUS/project-docs/is
 
 ## Câu hỏi nhóm đang vướng
 
-**Mục tiêu:** Đề xuất kiến trúc bộ nhớ cho hệ thống đa người dùng, gồm bộ nhớ cá nhân, bộ nhớ chung và ngữ cảnh phiên làm việc.
+**Mục tiêu:** Nắm được các khái niệm về bộ nhớ của trợ lý AI và cách phân biệt bộ nhớ cá nhân với bộ nhớ chung.
 
 **Câu hỏi nghiên cứu**
 
-1. Cần những loại bộ nhớ nào, mỗi loại lưu thông tin gì và thuộc sở hữu của ai?
-2. Vòng đời của một mục bộ nhớ gồm những bước nào: ghi nhận, truy xuất, cập nhật, hết hiệu lực và xóa?
-3. Khi thông tin mâu thuẫn hoặc lỗi thời, hệ thống xác định phiên bản có hiệu lực dựa trên tiêu chí nào?
-4. Điều kiện nào cho phép chuyển thông tin từ bộ nhớ cá nhân sang bộ nhớ chung, và làm sao truy vết nguồn gốc (provenance)?
+1. Trợ lý AI có những loại bộ nhớ nào và mỗi loại phục vụ mục đích gì?
+2. Tiêu chí nào phân biệt thông tin thuộc bộ nhớ cá nhân với thông tin thuộc bộ nhớ chung?
 
-**Kết quả cần đạt:** Mô hình dữ liệu của bộ nhớ, sơ đồ vòng đời và nguyên tắc chuyển thông tin giữa bộ nhớ cá nhân và bộ nhớ chung.
+**Kết quả cần đạt:** Phần tổng hợp các loại bộ nhớ và tiêu chí phân loại đề xuất cho Ultron.
 
 ## Mình đã đọc hoặc thử gì?
 
-Chọn 2–4 nguồn, dẫn tới đoạn liên quan và ghi rõ điều nguồn đó xác nhận.
+Ưu tiên hai tài liệu có dấu ⭐ ở cuối trang. Dẫn tới đoạn liên quan và ghi rõ điều nguồn đó xác nhận.
 
 - […]
 

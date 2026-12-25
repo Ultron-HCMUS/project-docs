@@ -6,21 +6,18 @@ Quân phụ trách · [Issue #3](https://github.com/Ultron-HCMUS/project-docs/is
 
 ## Câu hỏi nhóm đang vướng
 
-**Mục tiêu:** Xác định nguyên tắc và cơ chế cho phép Ultron khai thác thông tin cá nhân để phục vụ mục tiêu chung mà không tiết lộ trái phép.
+**Mục tiêu:** Xác định nguyên tắc khai thác thông tin cá nhân cho mục đích chung mà không tiết lộ trái phép.
 
 **Câu hỏi nghiên cứu**
 
-1. Cần tách biệt các quyền sử dụng, tiết lộ, lưu trữ và hành động trên thông tin cá nhân như thế nào?
-2. Trường hợp nào cần sự đồng thuận (consent) của chủ thông tin, trường hợp nào có thể áp dụng chính sách đã thiết lập trước?
-3. Thông tin có thể bị lộ gián tiếp qua suy luận (inference) từ phản hồi của hệ thống ra sao?
-4. Cơ chế bảo vệ nào hiệu quả: lọc dữ liệu trước khi truy xuất, ràng buộc trong prompt hay kiểm tra đầu ra? Mức đánh đổi giữa riêng tư và tính hữu ích là gì?
-5. Dùng chỉ số và bộ kiểm thử nào để đánh giá mức độ rò rỉ?
+1. Trường hợp nào Ultron được sử dụng thông tin cá nhân để phục vụ công việc chung?
+2. Trường hợp nào cần sự đồng thuận (consent) của chủ thông tin trước khi sử dụng hoặc chia sẻ?
 
-**Kết quả cần đạt:** Bộ nguyên tắc về sử dụng và chia sẻ thông tin cá nhân, kèm đề xuất phương pháp đánh giá mức độ rò rỉ.
+**Kết quả cần đạt:** Bộ nguyên tắc sơ bộ về sử dụng và chia sẻ thông tin cá nhân.
 
 ## Mình đã đọc hoặc thử gì?
 
-Chọn 2–4 nguồn, dẫn tới đoạn liên quan và ghi rõ điều nguồn đó xác nhận.
+Ưu tiên hai tài liệu có dấu ⭐ ở cuối trang. Dẫn tới đoạn liên quan và ghi rõ điều nguồn đó xác nhận.
 
 - […]
 

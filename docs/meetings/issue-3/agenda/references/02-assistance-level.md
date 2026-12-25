@@ -6,20 +6,18 @@ Vỹ phụ trách · [Issue #3](https://github.com/Ultron-HCMUS/project-docs/iss
 
 ## Câu hỏi nhóm đang vướng
 
-**Mục tiêu:** Xác định phạm vi chức năng và mức độ tự chủ (level of autonomy) của Ultron đối với từng loại tác vụ.
+**Mục tiêu:** Xác định phạm vi hỗ trợ của Ultron trong công việc của cá nhân và của nhóm.
 
 **Câu hỏi nghiên cứu**
 
 1. Phạm vi hỗ trợ dừng ở mức nào? (a) **Quản lý:** theo dõi tiến độ, nhắc hạn, lưu trữ và tra cứu tài liệu. (b) **Hỗ trợ chuyên môn:** phân tích yêu cầu, soạn tài liệu, tổng hợp báo cáo. (c) **Thực thi:** trực tiếp viết code, kiểm thử, cập nhật hệ thống của dự án.
-2. Phạm vi hỗ trợ cho cá nhân và cho cả nhóm khác nhau như thế nào?
-3. Tác vụ nào Ultron được tự thực hiện, tác vụ nào cần con người phê duyệt (human-in-the-loop), và ai có thẩm quyền phê duyệt?
-4. Cơ chế chủ động (proactivity) được kích hoạt bởi sự kiện nào và cần giới hạn ra sao?
+2. Những loại tác vụ nào cần con người phê duyệt trước khi thực hiện (human-in-the-loop)?
 
-**Kết quả cần đạt:** Ma trận tác vụ và mức độ tự chủ, kèm đề xuất phạm vi chức năng cho MVP.
+**Kết quả cần đạt:** Đề xuất mức hỗ trợ cho MVP kèm lý do và danh sách loại tác vụ cần phê duyệt.
 
 ## Mình đã đọc hoặc thử gì?
 
-Chọn 2–4 nguồn, dẫn tới đoạn liên quan và ghi rõ điều nguồn đó xác nhận.
+Ưu tiên hai tài liệu có dấu ⭐ ở cuối trang. Dẫn tới đoạn liên quan và ghi rõ điều nguồn đó xác nhận.
 
 - […]
 
