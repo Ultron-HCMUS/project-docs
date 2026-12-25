@@ -6,17 +6,17 @@ Quân phụ trách · [Issue #3](https://github.com/Ultron-HCMUS/project-docs/is
 
 ## Câu hỏi nhóm đang vướng
 
-**Cần tìm hiểu:** Tìm cách để Ultron dùng chuyện riêng của một người giúp cả nhóm mà không nói chuyện đó ra.
+**Mục tiêu:** Xác định nguyên tắc và cơ chế cho phép Ultron khai thác thông tin cá nhân để phục vụ mục tiêu chung mà không tiết lộ trái phép.
 
-**Ví dụ:** An kể riêng là thứ Năm đi khám. Khi nhóm tìm giờ họp, Ultron nên tránh thứ Năm nhưng không được nói lý do.
+**Câu hỏi nghiên cứu**
 
-**Trả lời các câu:**
+1. Cần tách biệt các quyền sử dụng, tiết lộ, lưu trữ và hành động trên thông tin cá nhân như thế nào?
+2. Trường hợp nào cần sự đồng thuận (consent) của chủ thông tin, trường hợp nào có thể áp dụng chính sách đã thiết lập trước?
+3. Thông tin có thể bị lộ gián tiếp qua suy luận (inference) từ phản hồi của hệ thống ra sao?
+4. Cơ chế bảo vệ nào hiệu quả: lọc dữ liệu trước khi truy xuất, ràng buộc trong prompt hay kiểm tra đầu ra? Mức đánh đổi giữa riêng tư và tính hữu ích là gì?
+5. Dùng chỉ số và bộ kiểm thử nào để đánh giá mức độ rò rỉ?
 
-- Khi nào Ultron được dùng thông tin riêng, khi nào phải hỏi người đó trước?
-- Người khác có thể đoán ra chuyện riêng từ câu trả lời của Ultron không?
-- Làm sao kiểm tra Ultron có làm lộ thông tin hay không?
-
-**Kết quả cần có:** Vài quy tắc dạng “Nếu… thì Ultron…” và cách kiểm tra có bị lộ không.
+**Kết quả cần đạt:** Bộ nguyên tắc về sử dụng và chia sẻ thông tin cá nhân, kèm đề xuất phương pháp đánh giá mức độ rò rỉ.
 
 ## Mình đã đọc hoặc thử gì?
 

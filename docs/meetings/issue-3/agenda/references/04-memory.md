@@ -6,17 +6,16 @@ Phát phụ trách · [Issue #3](https://github.com/Ultron-HCMUS/project-docs/is
 
 ## Câu hỏi nhóm đang vướng
 
-**Cần tìm hiểu:** Tìm hiểu trợ lý ghi nhớ thông tin thế nào, khi nào phải sửa hoặc xóa.
+**Mục tiêu:** Đề xuất kiến trúc bộ nhớ cho hệ thống đa người dùng, gồm bộ nhớ cá nhân, bộ nhớ chung và ngữ cảnh phiên làm việc.
 
-**Ví dụ:** Thứ Hai An nói họp vào thứ Năm. Thứ Tư An đổi sang thứ Sáu. Ultron phải nhớ ngày nào?
+**Câu hỏi nghiên cứu**
 
-**Trả lời các câu:**
+1. Cần những loại bộ nhớ nào, mỗi loại lưu thông tin gì và thuộc sở hữu của ai?
+2. Vòng đời của một mục bộ nhớ gồm những bước nào: ghi nhận, truy xuất, cập nhật, hết hiệu lực và xóa?
+3. Khi thông tin mâu thuẫn hoặc lỗi thời, hệ thống xác định phiên bản có hiệu lực dựa trên tiêu chí nào?
+4. Điều kiện nào cho phép chuyển thông tin từ bộ nhớ cá nhân sang bộ nhớ chung, và làm sao truy vết nguồn gốc (provenance)?
 
-- Thông tin nào nên nhớ, thông tin nào không nên?
-- Thông tin nào nhớ riêng cho từng người, thông tin nào nhớ chung cho cả nhóm?
-- Khi tin mới khác tin cũ, hoặc hai người nói khác nhau, Ultron xử lý thế nào?
-
-**Kết quả cần có:** Danh sách những gì nhớ riêng, những gì nhớ chung và cách xử lý khi thông tin thay đổi.
+**Kết quả cần đạt:** Mô hình dữ liệu của bộ nhớ, sơ đồ vòng đời và nguyên tắc chuyển thông tin giữa bộ nhớ cá nhân và bộ nhớ chung.
 
 ## Mình đã đọc hoặc thử gì?
 

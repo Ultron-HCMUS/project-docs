@@ -6,17 +6,16 @@ Vượng phụ trách · [Issue #3](https://github.com/Ultron-HCMUS/project-docs
 
 ## Câu hỏi nhóm đang vướng
 
-**Cần tìm hiểu:** Xem các sản phẩm tương tự đã làm được gì cho nhiều người dùng, còn yếu ở đâu.
+**Mục tiêu:** Khảo sát các hệ thống liên quan để xác định khoảng trống mà Ultron có thể giải quyết, đồng thời nhận diện các rủi ro bảo mật.
 
-**Ví dụ:** An và Chi cùng nhắn với một bot Hermes. Chi có hỏi ra được chuyện An kể riêng không?
+**Câu hỏi nghiên cứu**
 
-**Trả lời các câu:**
+1. Hermes Agent, OpenClaw, ClickUp Super Agents và Claude Tag hỗ trợ đa người dùng ở mức nào, theo kiến trúc nào?
+2. Các hệ thống này còn hạn chế gì về cô lập bộ nhớ, phân quyền và phối hợp nhóm?
+3. Những mối đe dọa chính là gì, chẳng hạn prompt injection, đầu độc bộ nhớ (memory poisoning) và lạm dụng quyền của công cụ?
+4. Nên chọn chiến lược phát triển nào: fork một dự án mã nguồn mở, tích hợp các thành phần có sẵn hay tự xây dựng phần lõi?
 
-- Hermes, OpenClaw và ClickUp hỗ trợ nhiều người dùng tới đâu, còn thiếu gì?
-- Người dùng có thể lừa trợ lý để lấy thông tin hoặc làm việc không được phép bằng cách nào?
-- Nhóm nên sửa từ mã nguồn có sẵn hay tự viết? Vì sao?
-
-**Kết quả cần có:** Bảng so sánh các sản phẩm, 3 rủi ro lớn nhất và ý kiến nên dùng lại hay tự viết.
+**Kết quả cần đạt:** Bảng so sánh các hệ thống, danh sách khoảng trống, các mối đe dọa chính và khuyến nghị về chiến lược phát triển.
 
 ## Mình đã đọc hoặc thử gì?
 

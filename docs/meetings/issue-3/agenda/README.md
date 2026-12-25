@@ -4,7 +4,7 @@ Quân chủ trì · [Issue #3](https://github.com/Ultron-HCMUS/project-docs/issu
 
 ## Vì sao họp buổi này?
 
-Nhóm còn bí ở hai câu: Ultron dùng chung thì ứng dụng vào đâu, và Ultron hỗ trợ tới mức nào. Mỗi bạn tìm hiểu một chủ đề để cả nhóm có đủ căn cứ trước khi chọn.
+Nhóm cần làm rõ hai vấn đề: trợ lý đa người dùng phù hợp với miền ứng dụng nào, và phạm vi hỗ trợ của Ultron tới đâu, chỉ quản lý công việc và tài liệu hay tham gia hỗ trợ trực tiếp trong dự án. Mỗi bạn tìm hiểu một chủ đề để cả nhóm có đủ căn cứ trước khi chọn.
 
 ## Đọc gì trước buổi họp?
 
