@@ -13,6 +13,7 @@ Cả sáu đọc hết các tệp dưới đây. Cột kết luận được b�
 | # | Chủ đề | Người phụ trách | Kết luận trong một câu |
 | --- | --- | --- | --- |
 | 1 | [Ứng dụng của trợ lý dùng chung](references/01-applications.md) | Phú | chưa có |
+| 1B · Đề xuất | [Mô hình triển khai và vận hành](references/01b-deployment-model.md) · [HTML](references/01b-deployment-model.html) | Vỹ | Ultron chạy ở đâu và ai có thể đọc dữ liệu riêng trên máy đó? |
 | 2 | [Mức hỗ trợ](references/02-assistance-level.md) | Vỹ | chưa có |
 | 3 | [Hệ thống có sẵn và bảo mật](references/03-existing-systems.md) | Vượng | chưa có |
 | 4 | [Bộ nhớ](references/04-memory.md) | Phát | chưa có |

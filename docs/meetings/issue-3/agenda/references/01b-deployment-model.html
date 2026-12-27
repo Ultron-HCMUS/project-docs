@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>01B · Mô hình triển khai và vận hành Ultron</title>
+<style>
+:root{--paper:#fbfaf5;--ink:#122f31;--teal:#00675a;--hint:#476361;--line:#cad9d2;--accent:#b8ed84;--rust:#984524;--bar:62px;--foot:54px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);font:18px/1.5 "Segoe UI",system-ui,sans-serif;color:var(--ink)}
+a{color:var(--teal);text-underline-offset:.2em}
+button,select,textarea{font:inherit;color:inherit;background:#fff;border:1px solid #adbfba;border-radius:7px;padding:.52em .85em}
+button,select{cursor:pointer}button{font-weight:600}button:disabled{opacity:.4;cursor:default}
+button:hover:not(:disabled){border-color:var(--teal)}
+:focus-visible{outline:3px solid #cf703d;outline-offset:2px}
+.dark{background:var(--ink);color:white;border-color:var(--ink)}
+header,footer{position:sticky;z-index:3;font-size:15px;background:var(--paper)}
+header{top:0;border-bottom:1px solid var(--line)}
+footer{bottom:0;display:none;border-top:1px solid var(--line)}
+.bar,.brand,.controls,.flow,.flow article,.tag,.source,.actions{display:flex;align-items:center;gap:.8em}
+.bar{width:min(93%,1420px);margin:auto;justify-content:space-between;min-height:var(--bar)}
+.brand b{letter-spacing:.11em}.brand span{padding-left:.9em;border-left:1px solid var(--line);color:var(--hint)}
+.logo{color:var(--accent);background:var(--ink);border-radius:9px;padding:5px;width:33px;height:33px}
+header select{width:18.8em}
+.progress{height:3px;background:var(--teal);width:0;position:absolute;bottom:-2px}
+main{width:min(91%,1050px);margin:auto}
+section{padding:2.45em 0;scroll-margin-top:var(--bar);border-bottom:1px solid var(--line)}
+.tag{color:var(--teal);font-size:.78em;text-transform:uppercase;letter-spacing:.09em;font-weight:700;margin:0 0 1em;flex-wrap:wrap}
+.tag:before{content:"";background:currentColor;height:3px;width:2em}.tag small{margin-left:auto;letter-spacing:.04em;color:var(--hint);font-size:.95em}
+h1,h2{font:700 clamp(33px,3.6vw,52px)/1.08 "Times New Roman",serif;letter-spacing:-.019em;text-wrap:balance;margin:0 0 .4em}
+p{margin:.32em 0}
+.flow{margin:1.1em 0;background:var(--ink);color:#fff;border-radius:12px;padding:1.2em;justify-content:space-around}
+.flow article{flex:1;justify-content:center;line-height:1.4}
+.flow svg{flex:none;width:2em;height:2em;color:var(--accent)}
+.flow small,.flow strong,.flow span{display:block}.flow small{color:var(--accent);font-weight:600}
+.flow span{font-size:.86em;color:#e1ece9}.arrow{font-size:1.6em;color:var(--accent)}
+table{width:100%;border-collapse:collapse;text-align:left;table-layout:fixed;font-size:.97em;margin:.9em 0}
+td,th{vertical-align:top;border-bottom:1px solid var(--line);padding:.68em .85em .68em .55em;overflow-wrap:break-word}
+thead th{font-weight:650;font-size:.94em;background:#e4efe8;color:var(--teal);border-bottom:2px solid #8bb1a2}
+thead th:first-child{width:26%}
+tbody th{font-weight:650}
+#noi-chay thead th:last-child,#truy-cap thead th:last-child,#mo-hinh thead th:last-child,#du-lieu thead th:last-child,#quan-tri thead th:last-child,#phuong-an thead th:last-child{color:var(--rust);background:#f7eade}
+.take{background:#e2f0e7;border-left:4px solid var(--teal);padding:.75em 1em;margin:.85em 0;border-radius:0 9px 9px 0}
+.ask{display:flex;align-items:baseline;gap:.7em;font-weight:650;margin-top:.75em}
+.ask b{font-size:.78em;white-space:nowrap;text-transform:uppercase;letter-spacing:.055em;color:var(--rust)}
+.source{font-size:.81em;flex-wrap:wrap;color:var(--hint);gap:.25em 1em;margin-top:1.05em}
+.source a{color:inherit}
+#notes{display:flex;flex-direction:column;gap:.42em;margin:1em 0 0}
+#notes label{display:grid;grid-template-columns:29% 1fr;align-items:center;font-weight:600}
+#notes select,#notes textarea{width:100%;font-size:.93em;font-weight:400;padding:.38em .6em}
+textarea{resize:vertical;min-height:3em}
+.actions{flex-wrap:wrap;margin-top:.4em;font-size:.89em}.actions span{color:var(--hint);font-size:.92em}
+footer .bar{min-height:var(--foot)}footer span{color:var(--hint)}output{font-weight:650;font-variant-numeric:tabular-nums}
+.deck main{width:min(90%,1380px);font-size:clamp(16px,1.36vw,22px);line-height:1.42}
+.deck section{display:none;padding:1.05em 0;border:0;min-height:calc(100dvh - var(--bar) - var(--foot) - 2px)}
+.deck section.active{display:flex;flex-direction:column;justify-content:center}
+.deck footer{display:block}
+.deck h1,.deck h2{font-size:clamp(31px,3.02vw,54px);margin-bottom:.32em}
+.deck td,.deck th{padding:.5em .7em}
+.deck .flow{padding:.85em;margin:.75em 0 .3em}
+.deck .tag{margin-bottom:.64em}.deck p{margin:.15em 0}
+.deck table{margin:.72em 0 .25em}
+.deck .take{margin:.62em 0 .24em;padding:.57em .85em}
+.deck .ask{margin:.4em 0 .1em}.deck .source{margin-top:.6em}
+@media screen and (min-width:901px) and (max-height:800px){
+:root{--bar:51px;--foot:49px}
+.deck main{font-size:clamp(16px,1.29vw,18px);line-height:1.35}
+.deck section{padding:.7em 0}
+.deck .flow{padding:.63em}.deck td,.deck th{padding:.42em .6em}
+.deck #notes{gap:.33em;margin-top:.45em}
+.deck #notes select,.deck #notes textarea{padding:.32em .5em}
+}
+@media(max-width:1020px){
+.brand span,footer span{display:none}
+body{font-size:16px}.flow article{flex-direction:column;align-items:flex-start}
+.flow{align-items:flex-start}.flow .arrow{align-self:center}
+}
+@media(max-width:720px){
+:root{--bar:57px}.brand b,#fullscreen{display:none}
+.bar,.controls{gap:6px}.controls{flex:1;justify-content:flex-end}header select{width:min(52vw,16em)}
+button,select{font-size:14px;padding:.55em .6em}
+.tag small{margin-left:0}.tag{gap:.45em}
+section{padding:1.6em 0}
+.flow{flex-direction:column;gap:.3em}.flow article{flex-direction:row;align-items:center}.flow .arrow{transform:rotate(90deg);font-size:1.2em;line-height:1}
+table,tbody,tr,td,tbody th{display:block;width:100%}thead{display:none}tr{padding:.7em 0;border-bottom:1px solid var(--line)}
+td,tbody th,.deck td,.deck tbody th{border:0;padding:.15em 0}
+tbody th{color:var(--teal);font-size:1.08em}
+td:before{content:attr(data-col) " · ";color:var(--hint);font-weight:600}
+.ask{display:block}.ask b{display:block;margin-bottom:.3em}
+#notes label{grid-template-columns:1fr;gap:.2em}#notes{gap:.75em}
+}
+@media print{
+@page{size:A4 landscape;margin:13mm}
+body{print-color-adjust:exact}
+header,footer,.deck footer,.actions{display:none}
+main,.deck main{width:100%;font:12pt/1.35 "Segoe UI",sans-serif}
+section,.deck section,.deck section.active{display:block;padding:0;min-height:0;border:0;break-after:page}
+section:last-child{break-after:auto}
+h1,h2,.deck h1,.deck h2{font-size:24pt}
+tr{break-inside:avoid}
+}
+@media screen and (min-width:901px){.deck #notes{gap:.3em;margin-top:.55em}.deck #notes select{padding:.28em .52em}}
+@media screen and (max-width:520px){#menu{width:48vw}.brand{gap:0}.bar{width:95%}#notes label{min-width:0;grid-template-columns:minmax(0,1fr)}}
+@media screen and (min-width:901px) and (min-height:801px){
+.deck main{font-size:clamp(16px,min(1.36vw,2.2vh),22px)}
+.deck td,.deck th{padding:.43em .64em}
+.deck #noi-chay td,.deck #noi-chay th{padding:.38em .6em}
+}
+@media screen and (min-width:901px) and (max-height:800px){
+.deck main{font-size:clamp(16px,min(1.29vw,2.27vh),18px)}
+}
+
+</style>
+</head>
+<body>
+<header>
+<div class="bar">
+<div class="brand"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v8a8 8 0 0 0 16 0V4M9 4v8a3 3 0 0 0 6 0V4"/></svg><b>ULTRON</b><span>01B · Đề xuất triển khai · Vỹ</span></div>
+<div class="controls">
+<select aria-label="Chuyển đến mục" id="menu"><option>01 · Bối cảnh</option><option>02 · Nơi chạy</option><option>03 · Truy cập</option><option>04 · Dữ liệu</option><option>05 · Mô hình AI</option><option>06 · Quản trị</option><option>07 · Xếp lịch</option><option>08 · Mất mạng</option><option>09 · MVP</option><option>10 · Phép thử</option><option>11 · Ghi chú</option></select>
+<button id="mode" class="dark">Trình chiếu</button>
+<button id="fullscreen">Toàn màn hình</button>
+</div>
+</div>
+<div class="progress" id="progress"></div>
+</header>
+<main>
+<section id="bat-dau">
+<div class="tag">01 · Bối cảnh<small>Phần chính · 1/11</small></div>
+<h1>Bảy người dùng Ultron có cần bảy máy tính?</h1>
+<p>Bố cài Ultron trên máy bàn ở nhà. Bảy người trong gia đình muốn dùng chung trợ lý này.</p>
+<p>Mẹ dùng điện thoại. Ông và bà dùng chung một máy tính bảng.</p>
+<div class="flow" aria-label="Ví dụ gia đình dùng chung Ultron">
+<article><svg class="" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2ZM8 19h4M20 6h1v12h-1"/></svg><div><small>Thiết bị truy cập</small><strong>Điện thoại của mẹ</strong><span>Máy tính bảng của ông bà</span></div></article>
+<div aria-hidden="true" class="arrow">↔</div>
+<article><svg class="" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h20v13H2zM12 16v5M7 21h10M5 13h14"/></svg><div><small>Máy chạy Ultron</small><strong>Máy bàn của bố</strong><span>Nhận việc và điều phối</span></div></article>
+<div aria-hidden="true" class="arrow">↔</div>
+<article><svg class="" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 8l10 5 10-5-10-5ZM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><div><small>Dịch vụ Ultron gọi</small><strong>Lịch cá nhân, mô hình AI</strong><span>Tùy quyền đã cấp</span></div></article>
+</div>
+<table aria-label="Bối cảnh"><thead><tr><th scope="col">Cần phân biệt</th><th scope="col">Trong ví dụ gia đình</th><th scope="col">Trong nhóm đồ án</th></tr></thead>
+<tbody>
+<tr><th scope="row">Ai đang dùng?</th><td data-col="Trong ví dụ gia đình">Mỗi người có tài khoản riêng.</td><td data-col="Trong nhóm đồ án">Sáu thành viên có sáu tài khoản.</td></tr>
+<tr><th scope="row">Dùng thiết bị nào?</th><td data-col="Trong ví dụ gia đình">Ông bà có thể dùng chung máy tính bảng.</td><td data-col="Trong nhóm đồ án">Mỗi bạn có thể dùng laptop hoặc điện thoại.</td></tr>
+<tr><th scope="row">Ultron chạy ở đâu?</th><td data-col="Trong ví dụ gia đình">Một máy bàn có thể phục vụ cả nhà.</td><td data-col="Trong nhóm đồ án">Cả nhóm có thể kết nối tới cùng một máy chủ.</td></tr>
+</tbody></table>
+<div class="take">Cả nhà có thể dùng chung một máy chạy Ultron. Mỗi người đăng nhập bằng tài khoản của mình.</div>
+<div class="ask"><b>Cùng bàn</b><span>Nếu bố tắt máy bàn, mẹ còn nhờ Ultron nhắc lịch được không?</span></div>
+<div class="source"><b>Gợi ý trình bày trong 5 phút</b> 01 → 02 → 06 → 07 → 09 → 11 · Chọn mục ở thanh trên để chuyển nhanh.</div>
+</section>
+<section id="noi-chay">
+<div class="tag">02 · Nơi chạy Ultron<small>Phần chính · 2/11</small></div>
+<h2>Máy nào phải bật để Ultron làm việc?</h2>
+<p>Máy chạy Ultron nhận yêu cầu, theo dõi việc đang chờ và gọi các công cụ khi cần.</p>
+<p>Giả sử cả nhà muốn nhận lời nhắc lúc 7 giờ sáng, kể cả khi bố tắt máy bàn.</p>
+<table aria-label="Nơi chạy Ultron"><thead><tr><th scope="col">Cách triển khai</th><th scope="col">Thuận lợi</th><th scope="col">Đánh đổi</th></tr></thead>
+<tbody>
+<tr><th scope="row">Máy cá nhân của một thành viên</th><td data-col="Thuận lợi">Dùng ngay máy sẵn có để thử.</td><td data-col="Đánh đổi">Khi máy ngủ, Ultron trên máy đó cũng dừng.</td></tr>
+<tr><th scope="row">Máy riêng của gia đình hoặc nhóm</th><td data-col="Thuận lợi">Có thể chạy liên tục mà không cần mở laptop cá nhân.</td><td data-col="Đánh đổi">Nhóm phải lo điện, cập nhật và sao lưu.</td></tr>
+<tr><th scope="row">Máy chủ thuê trên mạng</th><td data-col="Thuận lợi">Thành viên ở xa vẫn có thể kết nối khi máy ở nhà đã tắt.</td><td data-col="Đánh đổi">Nhóm lo chi phí thuê và vận hành máy chủ.</td></tr>
+<tr><th scope="row">Dịch vụ do bên phát triển vận hành</th><td data-col="Thuận lợi">Người dùng chỉ cần đăng nhập.</td><td data-col="Đánh đổi">Cả nhóm phụ thuộc vào dịch vụ bên ngoài.</td></tr>
+<tr><th scope="row">Chia việc giữa nhiều thiết bị</th><td data-col="Thuận lợi">Mỗi thiết bị có thể xử lý phần dữ liệu riêng.</td><td data-col="Đánh đổi">Nhóm phải lo đồng bộ khi một thiết bị mất kết nối.</td></tr>
+</tbody></table>
+<div class="take">Có thể kết hợp các cách trên. Một máy chung giữ lịch nhắc, còn mỗi điện thoại tự kiểm tra lịch riêng.</div>
+<div class="ask"><b>Cùng bàn</b><span>Bản đầu chỉ cần chạy khi cả nhóm thử nghiệm hay phải nhắc việc cả ngày?</span></div>
+<div class="source"><b>Tham khảo</b><a href="https://docs.openclaw.ai/gateway/remote" target="_blank" rel="noreferrer">OpenClaw · Dùng máy chủ từ xa</a></div>
+</section>
+<section id="truy-cap">
+<div class="tag">03 · Thiết bị truy cập<small>Đọc thêm · 3/11</small></div>
+<h2>Nếu ông bà dùng chung một thiết bị thì sao?</h2>
+<p>Ultron cần biết ai đang trò chuyện trước khi mở lịch riêng hoặc nhận lệnh thay mặt người đó.</p>
+<table aria-label="Thiết bị truy cập"><thead><tr><th scope="col">Cách dùng</th><th scope="col">Điểm thuận tiện</th><th scope="col">Việc phải giải quyết</th></tr></thead>
+<tbody>
+<tr><th scope="row">Mỗi người dùng thiết bị riêng</th><td data-col="Điểm thuận tiện">Mỗi người có thể giữ phiên đăng nhập của mình.</td><td data-col="Việc phải giải quyết">Nếu mất điện thoại, người dùng cần đăng xuất được từ xa.</td></tr>
+<tr><th scope="row">Nhiều người dùng chung một thiết bị</th><td data-col="Điểm thuận tiện">Ông bà không cần mua thêm máy.</td><td data-col="Việc phải giải quyết">Đổi người dùng phải ẩn lịch sử, thông báo và cuộc trò chuyện của người trước.</td></tr>
+<tr><th scope="row">Một người dùng nhiều thiết bị</th><td data-col="Điểm thuận tiện">Có thể bắt đầu trên laptop rồi trả lời trên điện thoại.</td><td data-col="Việc phải giải quyết">Khi rút quyền, phải áp dụng thay đổi trên mọi phiên còn mở.</td></tr>
+</tbody></table>
+<div class="take">Khi ông và bà đổi lượt, Ultron cần khóa phiên cũ. Muốn mở tin nhắn riêng, ông cần xác nhận danh tính.</div>
+<div class="ask"><b>Cùng bàn</b><span>MVP có cần chuyển tài khoản nhanh trên máy chung hay đăng xuất rồi đăng nhập lại là đủ?</span></div>
+<div class="source"><b>Tham khảo</b><a href="https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html" target="_blank" rel="noreferrer">OWASP · Quản lý phiên đăng nhập</a></div>
+</section>
+<section id="du-lieu">
+<div class="tag">04 · Lưu và xử lý dữ liệu<small>Đọc thêm · 4/11</small></div>
+<h2>Lịch riêng của mẹ nằm ở đâu?</h2>
+<p>Mẹ muốn Ultron tìm giờ ăn tối cho cả nhà. Mẹ đồng ý cho kiểm tra lịch trống, nhưng muốn giữ kín nội dung các cuộc hẹn.</p>
+<table aria-label="Lưu và xử lý dữ liệu"><thead><tr><th scope="col">Nơi lưu lịch</th><th scope="col">Ultron tìm giờ trống thế nào?</th><th scope="col">Đánh đổi</th></tr></thead>
+<tbody>
+<tr><th scope="row">Trên máy chủ chung</th><td data-col="Ultron tìm giờ trống thế nào?">Máy chủ kiểm tra lịch kể cả khi điện thoại tắt.</td><td data-col="Đánh đổi">Máy chủ phải được tin cậy khi xử lý lịch riêng.</td></tr>
+<tr><th scope="row">Chỉ trên điện thoại của mẹ</th><td data-col="Ultron tìm giờ trống thế nào?">Điện thoại kiểm tra các giờ đề xuất rồi trả về giờ phù hợp.</td><td data-col="Đánh đổi">Khi điện thoại không phản hồi, Ultron phải chờ.</td></tr>
+<tr><th scope="row">Lịch gốc trên điện thoại, giờ trống trên máy chủ</th><td data-col="Ultron tìm giờ trống thế nào?">Máy chủ chỉ giữ giờ trống có thời hạn.</td><td data-col="Đánh đổi">Bản lưu có thể cũ nếu lịch vừa thay đổi.</td></tr>
+</tbody></table>
+<div class="take">Lưu trên một máy chủ vẫn có thể tách bộ nhớ riêng của từng người và bộ nhớ chung của nhóm.</div>
+<div class="ask"><b>Cùng bàn</b><span>Ultron có cần trả lời khi điện thoại của mẹ không kết nối được không?</span></div>
+</section>
+<section id="mo-hinh">
+<div class="tag">05 · Nơi chạy mô hình AI<small>Đọc thêm · 5/11</small></div>
+<h2>Cài Ultron ở nhà có giữ mọi dữ liệu ở nhà không?</h2>
+<p>Còn tùy nơi chạy mô hình AI và những dịch vụ Ultron gọi.</p>
+<p>Mỗi lần gửi yêu cầu đến một dịch vụ bên ngoài, nhóm cần biết chính xác dữ liệu nào đi theo.</p>
+<table aria-label="Nơi chạy mô hình AI"><thead><tr><th scope="col">Cách xử lý</th><th scope="col">Lợi ích</th><th scope="col">Đánh đổi</th></tr></thead>
+<tbody>
+<tr><th scope="row">Chạy mô hình tại nhà</th><td data-col="Lợi ích">Có thể xử lý nội dung ngay trên máy của gia đình.</td><td data-col="Đánh đổi">Tốc độ và khả năng chạy mô hình phụ thuộc phần cứng.</td></tr>
+<tr><th scope="row">Gọi mô hình qua API</th><td data-col="Lợi ích">Có thể thử nhiều mô hình mà không cần mua máy mạnh.</td><td data-col="Đánh đổi">Nhà cung cấp nhận nội dung được gửi. Nhóm phụ thuộc mạng và chi phí sử dụng.</td></tr>
+<tr><th scope="row">Kết hợp hai cách</th><td data-col="Lợi ích">Có thể tính giờ trống tại chỗ rồi chỉ gửi giờ đã chọn để soạn lời mời.</td><td data-col="Đánh đổi">Nhóm phải kiểm tra dữ liệu gửi đi trong từng trường hợp.</td></tr>
+</tbody></table>
+<div class="take">Để soạn lời mời ăn tối, mô hình chỉ cần biết giờ hẹn và nội dung lời mời. Lý do mẹ bận không cần đi theo.</div>
+<div class="ask"><b>Cùng bàn</b><span>Trong MVP, dữ liệu nào được phép gửi ra ngoài máy chủ của nhóm?</span></div>
+<div class="source"><b>Tham khảo</b><a href="https://docs.openclaw.ai/gateway/local-models" target="_blank" rel="noreferrer">OpenClaw · Chạy mô hình tại chỗ</a></div>
+</section>
+<section id="quan-tri">
+<div class="tag">06 · Quyền quản trị<small>Phần chính · 6/11</small></div>
+<h2>Bố cài Ultron thì bố có đọc được tin riêng của mẹ?</h2>
+<p>Trong ứng dụng, nhóm có thể quy định chỉ mẹ được mở cuộc trò chuyện của mẹ.</p>
+<p>Nếu bố còn quản trị cả máy chủ, nhóm cần xem nội dung được giải mã ở đâu.</p>
+<table aria-label="Quyền quản trị"><thead><tr><th scope="col">Cách bảo vệ</th><th scope="col">Bảo vệ được gì?</th><th scope="col">Giới hạn cần nói rõ</th></tr></thead>
+<tbody>
+<tr><th scope="row">Phân quyền trong Ultron</th><td data-col="Bảo vệ được gì?">Bố không được mở chat riêng của mẹ bằng tài khoản của bố.</td><td data-col="Giới hạn cần nói rõ">Người quản trị máy vẫn có thể tiếp cận dữ liệu trên máy.</td></tr>
+<tr><th scope="row">Mã hóa khi lưu, giải mã trên máy chủ</th><td data-col="Bảo vệ được gì?">Bản sao dữ liệu khó đọc nếu người lấy được nó không có khóa.</td><td data-col="Giới hạn cần nói rõ">Nếu máy chủ giải mã để xử lý, quản trị viên có thể tiếp cận nội dung lúc đó.</td></tr>
+<tr><th scope="row">Giữ khóa và xử lý trên thiết bị riêng</th><td data-col="Bảo vệ được gì?">Máy chủ chung chỉ nhận kết quả mà thiết bị của mẹ cho phép gửi.</td><td data-col="Giới hạn cần nói rõ">Cần ứng dụng và thiết bị đáng tin cậy. Phải tính cách khôi phục khi mất máy.</td></tr>
+</tbody></table>
+<div class="take">Nếu mẹ nhập tin nhắn trên máy bố quản trị, mã hóa dữ liệu lưu trữ chưa bảo vệ được nội dung lúc mẹ gõ.</div>
+<div class="ask"><b>Cùng bàn</b><span>Nếu không tin người quản trị máy chủ, dữ liệu nào bắt buộc phải ở lại thiết bị riêng?</span></div>
+<div class="source"><b>Tham khảo</b><a href="https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/debug-privilege" target="_blank" rel="noreferrer">Microsoft · Quyền của quản trị viên</a><a href="https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html" target="_blank" rel="noreferrer">OWASP · Mã hóa dữ liệu lưu trữ</a><a href="https://support.apple.com/en-us/102651" target="_blank" rel="noreferrer">Apple · Khóa trên thiết bị cá nhân</a></div>
+</section>
+<section id="xep-lich">
+<div class="tag">07 · So sánh hai cách xếp lịch<small>Phần chính · 7/11</small></div>
+<h2>Có cần ghi “Mẹ bận sáng thứ Năm” vào bộ nhớ chung?</h2>
+<p>Mẹ cho phép Ultron dùng lịch cá nhân để tìm giờ cả nhà cùng rảnh.</p>
+<p>Mẹ có thể đồng ý cho dùng lịch mà vẫn muốn giữ kín giờ bận.</p>
+<table aria-label="So sánh hai cách xếp lịch"><thead><tr><th scope="col">Điều cần so sánh</th><th scope="col">A · Lưu giờ bận đã được chia sẻ</th><th scope="col">B · Tra lịch khi cần</th></tr></thead>
+<tbody>
+<tr><th scope="row">Nhóm biết gì?</th><td data-col="A · Lưu giờ bận đã được chia sẻ">“Mẹ bận sáng thứ Năm.”</td><td data-col="B · Tra lịch khi cần">“Cả nhà cùng rảnh lúc 19 giờ.”</td></tr>
+<tr><th scope="row">Khi lịch thay đổi</th><td data-col="A · Lưu giờ bận đã được chia sẻ">Cần cập nhật bản đã lưu.</td><td data-col="B · Tra lịch khi cần">Có thể kiểm tra lịch mới nhất nếu truy cập được nguồn.</td></tr>
+<tr><th scope="row">Khi điện thoại tắt</th><td data-col="A · Lưu giờ bận đã được chia sẻ">Vẫn dùng được bản đã lưu nếu còn hiệu lực.</td><td data-col="B · Tra lịch khi cần">Vẫn tra được nếu nguồn lịch còn trực tuyến.</td></tr>
+<tr><th scope="row">Khi mẹ rút quyền</th><td data-col="A · Lưu giờ bận đã được chia sẻ">Kiểm tra cả bản rút gọn lẫn các tóm tắt cũ.</td><td data-col="B · Tra lịch khi cần">Dừng tra lịch và kiểm tra kết quả đã lưu.</td></tr>
+<tr><th scope="row">Chi phí xử lý</th><td data-col="A · Lưu giờ bận đã được chia sẻ">Đọc lại nhanh nhưng phải đồng bộ.</td><td data-col="B · Tra lịch khi cần">Có thể phải hỏi nhiều nguồn mỗi lần xếp lịch.</td></tr>
+</tbody></table>
+<p>Ở cách B, nhóm chỉ thấy giờ gợi ý. Máy chủ vẫn có thể biết giờ bận nếu nguồn lịch trả về thông tin đó.</p>
+<div class="take">Vỹ đề xuất tra lịch khi cần. Chỉ lưu giờ bận vào bộ nhớ chung khi mẹ đồng ý cho lưu và chỉ rõ ai được xem.</div>
+<div class="ask"><b>Cùng bàn</b><span>Nếu ai đó liên tục thử từng khung giờ, họ có thể suy ra lịch riêng đến mức nào?</span></div>
+<div class="source"><b>Tham khảo</b><a href="https://developers.google.com/workspace/calendar/api/v3/reference/freebusy/query" target="_blank" rel="noreferrer">Google Calendar · FreeBusy</a></div>
+</section>
+<section id="mat-ket-noi">
+<div class="tag">08 · Khi mất kết nối<small>Đọc thêm · 8/11</small></div>
+<h2>Nếu một thiết bị tắt, Ultron còn làm được gì?</h2>
+<p>Giả sử máy chủ chung giữ lịch nhắc và điện thoại của mẹ là nơi duy nhất có lịch riêng.</p>
+<p>Cả nhà đã nhờ Ultron tìm giờ ăn tối và đặt bàn sau khi mẹ xác nhận.</p>
+<table aria-label="Khi mất kết nối"><thead><tr><th scope="col">Điều xảy ra</th><th scope="col">Việc còn làm được</th><th scope="col">Việc phải chờ</th></tr></thead>
+<tbody>
+<tr><th scope="row">Điện thoại mẹ mất mạng</th><td data-col="Việc còn làm được">Ultron xem lịch của những người còn lại.</td><td data-col="Việc phải chờ">Báo “Chưa kiểm tra được lịch của mẹ”. Không coi mẹ đang rảnh.</td></tr>
+<tr><th scope="row">Máy chủ chung tắt</th><td data-col="Việc còn làm được">Điện thoại vẫn có thể báo các nhắc nhở đã lưu sẵn trên máy.</td><td data-col="Việc phải chờ">Việc chỉ chạy trên máy chủ sẽ dừng đến khi máy bật lại.</td></tr>
+<tr><th scope="row">Mất Internet nhưng mạng nhà vẫn hoạt động</th><td data-col="Việc còn làm được">Có thể mở lịch chung nội bộ nếu ứng dụng hỗ trợ truy cập tại nhà.</td><td data-col="Việc phải chờ">Chưa thể gọi mô hình hoặc dịch vụ đặt bàn trên mạng.</td></tr>
+<tr><th scope="row">Kết nối trở lại sau giờ hẹn</th><td data-col="Việc còn làm được">Ultron kiểm tra lại trạng thái đơn và thời gian.</td><td data-col="Việc phải chờ">Chờ xác nhận nếu đã quá giờ hẹn.</td></tr>
+</tbody></table>
+<div class="take">Mỗi lời nhắc cần có nơi thực sự chạy nó. Mỗi việc đang chờ cần có cách báo lại cho người dùng.</div>
+<div class="ask"><b>Cùng bàn</b><span>Khi chưa đủ thông tin, Ultron có được đề xuất giờ tạm thời hay phải chờ đủ cả nhà?</span></div>
+</section>
+<section id="phuong-an">
+<div class="tag">09 · Ba phương án cho MVP<small>Phần chính · 9/11</small></div>
+<h2>Nhóm muốn kiểm chứng điều gì trước?</h2>
+<p>Cả ba cách đều cho phép các thành viên đăng nhập riêng vào cùng một Ultron.</p>
+<table aria-label="Ba phương án cho MVP"><thead><tr><th scope="col">Phương án</th><th scope="col">Khi nào nên chọn?</th><th scope="col">Đánh đổi chính</th></tr></thead>
+<tbody>
+<tr><th scope="row">1 · Một máy cá nhân chạy Ultron</th><td data-col="Khi nào nên chọn?">Nhóm muốn thử ngay với laptop có sẵn.</td><td data-col="Đánh đổi chính">Tắt laptop thì những việc đang chờ cũng dừng.</td></tr>
+<tr><th scope="row">2 · Máy chủ riêng chạy liên tục</th><td data-col="Khi nào nên chọn?">Nhóm cần nhắc việc khi người cài đã tắt laptop.</td><td data-col="Đánh đổi chính">Nhóm chịu chi phí vận hành và vẫn phải tin quản trị viên.</td></tr>
+<tr><th scope="row">3 · Máy chủ và thiết bị riêng cùng xử lý</th><td data-col="Khi nào nên chọn?">Nhóm muốn giữ lịch gốc trên thiết bị của chủ lịch.</td><td data-col="Đánh đổi chính">Cần xử lý khi mất thiết bị hoặc mất mạng.</td></tr>
+</tbody></table>
+<p>Cách 1 giúp kiểm tra việc phối hợp. Cách này chưa chứng minh được Ultron có thể giữ kín tin nhắn trước người quản trị máy.</p>
+<div class="take">Vỹ đề xuất thử cách 1 với dữ liệu giả. Nếu cần giữ kín lịch gốc trước quản trị viên, nhóm nên thử cách 3 ngay từ đầu.</div>
+<div class="ask"><b>Cùng bàn</b><span>Nếu Ultron phải chủ động nhắc việc cả ngày, nhóm có sẵn máy nào đáp ứng được không?</span></div>
+</section>
+<section id="kiem-chung">
+<div class="tag">10 · Kiểm chứng trong buổi họp<small>Đọc thêm · 10/11</small></div>
+<h2>Đổi một điều kiện, Ultron phải làm gì khác?</h2>
+<p>Trong gia đình, mẹ muốn tìm giờ ăn tối. Trong nhóm đồ án, một bạn muốn tìm giờ họp.</p>
+<p>Cùng một phép thử có thể dùng cho cả hai bối cảnh.</p>
+<table aria-label="Kiểm chứng trong buổi họp"><thead><tr><th scope="col">Tình huống thử</th><th scope="col">Kết quả mong đợi</th><th scope="col">Liên quan đến phần nào?</th></tr></thead>
+<tbody>
+<tr><th scope="row">Một người cho dùng lịch nhưng chưa cho lưu chung.</th><td data-col="Kết quả mong đợi">Nhóm nhận giờ gợi ý mà không lưu lịch riêng vào bộ nhớ chung.</td><td data-col="Liên quan đến phần nào?">Phát và Quân · Bộ nhớ, riêng tư</td></tr>
+<tr><th scope="row">Người đó rút quyền trước lần xếp lịch tiếp theo.</th><td data-col="Kết quả mong đợi">Ultron ngừng dùng lịch đó, kể cả khi có bản tóm tắt cũ.</td><td data-col="Liên quan đến phần nào?">Phúc và Quân · Quyền truy cập</td></tr>
+<tr><th scope="row">Nhóm đổi người phụ trách buổi họp.</th><td data-col="Kết quả mong đợi">Người mới thấy lịch đã chốt nhưng không thấy tin riêng của người cũ.</td><td data-col="Liên quan đến phần nào?">Vượng và Phú · Bàn giao</td></tr>
+<tr><th scope="row">Một thành viên chưa xác nhận giờ đề xuất.</th><td data-col="Kết quả mong đợi">Ultron phân biệt giờ đang đề xuất với lịch đã chốt.</td><td data-col="Liên quan đến phần nào?">Vỹ · Mức tự chủ</td></tr>
+</tbody></table>
+<div class="take">Đây là tình huống để thảo luận. Nhóm chưa chạy thử và chưa phân công thêm việc.</div>
+<div class="ask"><b>Cùng bàn</b><span>Nếu lịch chung và trợ lý riêng đã giải quyết được việc này, Ultron giúp nhóm bớt bước nào?</span></div>
+</section>
+<section id="ghi-nhan">
+<div class="tag">11 · Ghi nhận ý kiến<small>Phần chính · 11/11</small></div>
+<h2>Nhóm muốn thử phương án nào trước?</h2>
+<p>Chọn những điều nhóm tạm thống nhất. Giữ “Chưa chốt” nếu còn thiếu căn cứ.</p>
+<form id="notes" autocomplete="off">
+<label>Nơi chạy Ultron<select name="Nơi chạy Ultron"><option>Chưa chốt</option><option>Máy của một thành viên</option><option>Máy riêng của nhóm</option><option>Máy chủ thuê</option><option>Dịch vụ do bên phát triển vận hành</option><option>Khác (ghi bên dưới)</option></select></label>
+<label>Thời gian hoạt động<select name="Thời gian hoạt động"><option>Chưa chốt</option><option>Chỉ khi chạy thử</option><option>Cần nhắc việc cả ngày</option><option>Khác (ghi bên dưới)</option></select></label>
+<label>Thiết bị truy cập<select name="Thiết bị truy cập"><option>Chưa chốt</option><option>Thiết bị riêng</option><option>Thiết bị dùng chung</option><option>Hỗ trợ cả hai</option><option>Khác (ghi bên dưới)</option></select></label>
+<label>Dữ liệu riêng<select name="Dữ liệu riêng"><option>Chưa chốt</option><option>Máy chủ chung</option><option>Thiết bị cá nhân</option><option>Kết hợp hai nơi</option><option>Khác (ghi bên dưới)</option></select></label>
+<label>Mô hình AI<select name="Mô hình AI"><option>Chưa chốt</option><option>Chạy tại chỗ</option><option>Gọi API với dữ liệu đã lọc</option><option>Kết hợp hai cách</option><option>Khác (ghi bên dưới)</option></select></label>
+<label>Người quản trị máy<select name="Người quản trị máy"><option>Chưa chốt</option><option>Chấp nhận tin cậy khi thử với dữ liệu giả</option><option>Phải giữ kín nội dung gốc trước quản trị viên</option><option>Khác (ghi bên dưới)</option></select></label>
+<label>Xếp lịch<select name="Xếp lịch"><option>Chưa chốt</option><option>Lưu giờ bận sau khi xin phép</option><option>Tra lịch khi cần</option><option>Cho từng người lựa chọn</option><option>Khác (ghi bên dưới)</option></select></label>
+<label>Khi thiếu lịch<select name="Khi thiếu lịch"><option>Chưa chốt</option><option>Đợi đủ dữ liệu</option><option>Đề xuất tạm và ghi rõ còn thiếu ai</option><option>Khác (ghi bên dưới)</option></select></label>
+<label>Còn vướng gì? Ai tìm hiểu tiếp và khi nào báo lại?<textarea rows="2" name="Việc tiếp theo" placeholder="Ghi lý do chọn, câu hỏi còn mở hoặc cách thử tiếp theo."></textarea></label>
+<div class="actions"><button id="save" type="button" class="dark">Tải ghi chú (.md)</button><span role="status" id="message">Ghi chú chỉ nằm trên trang này. Tải về trước khi đóng.</span></div>
+</form>
+</section>
+</main>
+<footer><div class="bar"><output id="count" aria-live="polite"></output><span>← → chuyển trang · Home về đầu · End mở ghi chú</span><div class="controls"><button id="previous">← Trước</button><button id="next">Tiếp →</button></div></div></footer>
+<script>
+const byId = id => document.getElementById(id);
+const sections = Array.from(document.querySelectorAll('main section'));
+const menu = byId('menu');
+let current = 0;
+let deck = false;
+function highlight(i) {
+  current = i;
+  menu.selectedIndex = i;
+  byId('previous').disabled = i === 0;
+  byId('next').disabled = i === sections.length - 1;
+  byId('count').textContent = 'Trang ' + (i+1) + ' / ' + sections.length;
+  byId('progress').style.width = (i+1) * 100 / sections.length + '%';
+}
+function show(target) {
+  const i = Math.max(0, Math.min(target,sections.length - 1));
+  highlight(i);
+  sections.forEach((s,n) => s.classList.toggle('active', n === i));
+  if (deck) window.scrollTo(0,0);
+  else sections[i].scrollIntoView();
+}
+function position() {
+  if (!deck) highlight(sections.reduce((a,s,i) => s.getBoundingClientRect().top <= innerHeight*.34 ? i : a,0));
+}
+menu.onchange = () => show(menu.selectedIndex);
+byId('mode').onclick = () => {
+  deck = !deck;
+  document.body.classList.toggle('deck',deck);
+  byId('mode').textContent = deck ? 'Đọc liền' : 'Trình chiếu';
+  show(current);
+};
+byId('previous').onclick = () => show(current-1);
+byId('next').onclick = () => show(current+1);
+window.addEventListener('scroll',position,{passive:true});
+window.addEventListener('keydown',event => {
+  if (!deck || event.altKey || event.ctrlKey || event.metaKey || event.target.matches('input,select,textarea')) return;
+  const destinations = {ArrowRight:current+1,ArrowLeft:current-1,Home:0,End:sections.length-1};
+  if (Object.hasOwn(destinations,event.key)) {
+    event.preventDefault();
+    show(destinations[event.key]);
+  }
+});
+byId('fullscreen').onclick = async () => {
+  try {
+    if(document.fullscreenElement) await document.exitFullscreen();
+    else await document.documentElement.requestFullscreen();
+  } catch { byId('fullscreen').textContent = 'Dùng F11'; }
+};
+document.addEventListener('fullscreenchange',() => {
+  byId('fullscreen').textContent = document.fullscreenElement ? 'Thu nhỏ' : 'Toàn màn hình';
+});
+const form = byId('notes');
+form.onsubmit = e => e.preventDefault();
+form.oninput = () => byId('message').textContent = 'Thay đổi chỉ nằm trên trang này. Tải bản ghi trước khi đóng.';
+byId('save').onclick = () => {
+  const lines = ['# Ultron · 01B · Ghi chú thảo luận','','Bản ghi tạm để cả nhóm xem lại.',''];
+  for(const [name,value] of new FormData(form)) lines.push('- **'+name+'** — '+(value.trim() || 'Chưa ghi'));
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob([lines.join('\n')+'\n'],{type:'text/markdown;charset=utf-8'}));
+  link.download = 'ultron-deployment-notes.md';
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  const url = link.href;
+  setTimeout(()=>URL.revokeObjectURL(url),5000);
+  byId('message').textContent = 'Đã yêu cầu tải tệp ultron-deployment-notes.md.';
+};
+position();
+</script>
+</body>
+</html>
