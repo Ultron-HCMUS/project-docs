@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ultron · Tài khoản và workspace · Ba câu hỏi cho nhóm</title>
+<style>
+* { box-sizing: border-box }
+:root { --ink: #162f36; --teal: #006759; --line: #cddad5; --muted: #475d62 }
+html { scroll-padding-top: 20px }
+body { margin: 0; background: #fbfaf5; color: var(--ink); font: 18px/1.62 "Segoe UI", Arial, sans-serif }
+main { width: min(960px, 91%); margin: 0 auto; padding: 32px 0 70px }
+a { color: var(--teal); text-underline-offset: 4px }
+header, nav { display: flex; gap: 12px 22px; flex-wrap: wrap; font-size: 16px; align-items: center }
+header { justify-content: space-between; padding-bottom: 16px; border-bottom: 2px solid var(--ink) }
+header strong, .kicker { letter-spacing: .09em; font-size: 14px; font-weight: 700; color: var(--teal); text-transform: uppercase }
+h1,h2,h3 { line-height: 1.23; margin: 0; text-wrap: balance }
+h1 { font-size: clamp(33px,5.1vw,55px); letter-spacing: -.035em; margin: 36px 0 20px }
+h2 { font-size: clamp(27px,4vw,37px); letter-spacing: -.02em; margin: 8px 0 16px }
+h3 { font-size: 21px; margin: 8px 0 10px }
+p { margin: 12px 0; max-width: 78ch }
+.lead { font-size: clamp(19px,2.3vw,22px) }
+.note { background: #fff0cb; padding: 16px 20px; margin: 24px 0; border-left: 4px solid #b07521 }
+section,footer { margin-top: 36px; padding-top: 34px; border-top: 1px solid var(--line) }
+.options { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; margin: 24px 0 16px }
+.option { border-top: 2px solid #749087; padding-top: 12px }
+.option p { font-size: 17px; color: var(--muted) }
+.three { grid-template-columns: 1fr; gap: 8px }
+.three .option { display: grid; grid-template-columns: 36% 1fr; gap: 24px; border-top: 1px solid var(--line) }
+.three p,.three h3 { margin: 0 0 12px }
+.diagram { display: flex; gap: 10px; align-items: stretch; font-size: 16px; text-align: center; margin: 16px 0 }
+.system { flex: 1; border: 1.5px solid #478477; padding: 12px 8px; background: #e7f3ed; border-radius: 8px }
+.teams { display: flex; gap: 8px; margin-top: 10px }
+.teams span { flex: 1; padding: 8px 2px; background: white; border-radius: 4px; color: #233e48 }
+.suggestion { padding: 16px 20px; background: #e6f2ee; margin: 22px 0 14px }
+.suggestion strong { color: var(--teal) }
+.ask { font-weight: 600; margin: 18px 0 0 }
+footer h2 { font-size: 28px }
+li { margin: 8px 0 }
+@media(max-width: 720px) {
+  body { font-size: 17px }
+  main { padding-top: 18px }
+  .options,.three .option { grid-template-columns: 1fr; gap: 12px }
+  .three .option { display: block }
+  .diagram { font-size: 15px }
+  .suggestion,.note { padding: 12px 15px }
+}
+@media print {
+  body { background: white; font-size: 12pt }
+  main { width: 100%; padding: 0 }
+  nav { display: none }
+  section { break-before: page; margin: 0 }
+  .option, .suggestion, .ask { break-inside: avoid }
+}
+</style>
+</head>
+<body>
+<main>
+<header><strong>Ultron / Nhóm nghiên cứu sản phẩm</strong><a href="https://github.com/Ultron-HCMUS/project-docs/issues/7">Issue #7 · Đang thảo luận</a></header>
+<h1>Một người, hai nhóm. Ultron sẽ giúp A làm việc với từng nhóm thế nào?</h1>
+<p class="lead">Vỹ, Quân và Phú thử theo chân A và B từ lúc tham gia nhóm đến khi hẹn lịch họp. Mục tiêu là tìm ra vài điều cả ba cần hiểu giống nhau để viết phần của mình.</p>
+<aside class="note"><strong>Đây chỉ là gợi ý của Codex.</strong> Vỹ, Quân và Phú chưa xác nhận phương án nào. Cả ba hãy đọc, nêu ý kiến riêng trên PR và giải thích vì sao mình đồng ý hoặc muốn sửa. Nếu thấy câu nào chưa cần bàn, cứ đề xuất bỏ.</aside>
+<nav aria-label="Mục lục">
+  <a href="#q1">01 · Hai nhóm</a>
+  <a href="#q2">02 · Tài khoản và thiết bị</a>
+  <a href="#q3">03 · Xếp lịch họp</a>
+  <a href="#end">Ví dụ chung</a>
+</nav>
+<section id="q1">
+  <div class="kicker">01 / Hai nhóm</div>
+  <h2>Muốn dùng Ultron cho hai nhóm, A có cần cài hai lần?</h2>
+  <p class="lead">A đã cài Ultron cho gia đình. Bây giờ A muốn mời B vào làm đồ án. Cả hai muốn xem công việc của nhóm mà không lẫn với lịch sinh hoạt gia đình.</p>
+  <p>Một <strong>Instance</strong> là một hệ thống Ultron chạy độc lập. <strong>Workspace</strong> là nơi một nhóm quản lý thành viên, công việc và thông tin chung. Tạo thêm một nhóm có nhất thiết phải chạy thêm một hệ thống?</p>
+  <div class="options">
+    <div class="option">
+      <h3>Cách 1 · Mỗi nhóm dùng một bản Ultron riêng</h3>
+      <div class="diagram"><div class="system"><b>Ultron 1</b><div class="teams"><span>Gia đình</span></div></div><div class="system"><b>Ultron 2</b><div class="teams"><span>Đồ án</span></div></div></div>
+      <p>A triển khai thêm một bản cho nhóm đồ án. Hai nhóm có thể vận hành độc lập, nhưng A phải cấu hình và cập nhật từng bản.</p>
+    </div>
+    <div class="option">
+      <h3>Cách 2 · Một bản Ultron có nhiều workspace</h3>
+      <div class="diagram"><div class="system"><b>Một hệ thống Ultron</b><div class="teams"><span>Gia đình</span><span>Đồ án</span></div></div></div>
+      <p>A tạo thêm workspace Đồ án rồi mời B vào đó. A chỉ quản lý một bản Ultron, nhưng hệ thống phải tách được dữ liệu và quyền của từng nhóm.</p>
+    </div>
+  </div>
+  <div class="suggestion"><strong>Codex gợi ý</strong> · Thử cách 2 để A chỉ cần cài một lần. Giả sử A và B cùng hỏi “Nhóm mình tuần này có việc gì?”. Cả hai đang xem nhóm Đồ án nên Ultron chỉ lấy việc của nhóm đó.</div>
+  <p class="ask">Nếu chỉ xét nhóm đồ án, Quân hoặc Phú có gặp bước nào buộc phải biết A còn tham gia nhóm khác không?</p>
+</section>
+<section id="q2">
+  <div class="kicker">02 / Tài khoản và thiết bị</div>
+  <h2>Khi nào A cần tài khoản mới?</h2>
+  <p class="lead">Buổi sáng A dùng laptop. Buổi chiều A mở Ultron trên điện thoại. Hôm sau, B mời A vào một hệ thống Ultron khác do B tự cài.</p>
+  <p><strong>Tài khoản</strong> giúp Ultron nhận ra ai đang gửi yêu cầu. <strong>Thiết bị</strong> là máy người đó dùng để truy cập. Đổi điện thoại và chuyển sang một hệ thống khác là hai việc riêng.</p>
+  <div class="options">
+    <div class="option">
+      <h3>Cách 1 · Mỗi hệ thống quản lý tài khoản riêng</h3>
+      <p>A dùng lại tài khoản khi vào workspace khác trên cùng hệ thống. Khi sang hệ thống của B, A cần tài khoản ở đó. Từng hệ thống tự quản lý được người dùng, nhưng A có thể phải quản lý nhiều tài khoản.</p>
+    </div>
+    <div class="option">
+      <h3>Cách 2 · Dùng chung một tài khoản ở nhiều hệ thống</h3>
+      <p>A đăng nhập qua một dịch vụ danh tính mà cả hai hệ thống cùng chấp nhận. A đỡ phải tạo tài khoản mới. Mỗi hệ thống vẫn cần kiểm tra xem A đã được mời vào nhóm nào.</p>
+    </div>
+  </div>
+  <p><strong>Còn khi đổi máy?</strong> Có thể chỉ cho dùng một máy tại một thời điểm, hoặc cho phép nhiều máy cùng đăng nhập. Cách thứ hai tiện cho A hơn, nhưng A cần biết mình đã đăng nhập ở đâu và có thể đăng xuất máy cũ.</p>
+  <div class="suggestion"><strong>Codex gợi ý</strong> · Thử cách 1 để từng nhóm có thể tự vận hành Ultron. Trong cùng một hệ thống, A dùng một tài khoản trên cả laptop lẫn điện thoại. B có tài khoản riêng. Chưa cần giả định rằng mọi cuộc trò chuyện và công cụ đều có sẵn trên cả hai máy.</div>
+  <p class="ask">Nếu A nhận lời mời trên laptop rồi phản hồi bằng điện thoại, phần của hai bạn có cần biết thêm gì ngoài việc Ultron nhận ra đúng A không?</p>
+</section>
+<section id="q3">
+  <div class="kicker">03 / Xếp lịch họp</div>
+  <h2>Khi B nhờ xếp lịch họp, Ultron cần biết gì về A?</h2>
+  <p class="lead">B muốn họp đồ án lúc 19h thứ Sáu. A đã có lịch ăn tối với gia đình. A đồng ý cho Ultron dùng thông tin rảnh hoặc bận để xếp lịch, nhưng muốn giữ riêng lý do.</p>
+  <p>Cùng một yêu cầu, phạm vi thông tin Ultron được dùng sẽ làm thay đổi câu trả lời cho B.</p>
+  <div class="options three">
+    <div class="option">
+      <h3>Cách 1 · Chỉ xem lịch của nhóm đồ án</h3>
+      <p>Ultron chưa biết A có rảnh hay không nên cần hỏi A. Cách này dễ mô tả, nhưng A phải trả lời lại dù đã cho phép dùng lịch cá nhân.</p>
+    </div>
+    <div class="option">
+      <h3>Cách 2 · Dùng thêm giờ rảnh, bận mà A cho phép</h3>
+      <p>Ultron có thể đề nghị tìm giờ khác mà không kể chuyện gia đình. Quân cần làm rõ A cho phép dùng thông tin gì và B được biết đến đâu.</p>
+    </div>
+    <div class="option">
+      <h3>Cách 3 · Phối hợp trực tiếp với nhóm gia đình</h3>
+      <p>Nếu được cấp quyền, Ultron có thể đề nghị đổi giờ ăn tối. Lúc này phải xét thêm ai bên gia đình được nhận đề nghị và ai có quyền đổi lịch.</p>
+    </div>
+  </div>
+  <div class="suggestion"><strong>Codex gợi ý</strong> · Thử cách 2. Trong ví dụ này, chỉ xét việc xếp lịch cho nhóm đồ án. A có thể cung cấp giờ bận trực tiếp, nên chưa cần giả định Ultron có quyền đọc hoặc sửa lịch gia đình.</div>
+  <p class="ask">Phú có thể viết các bước xếp lịch nếu chưa chọn kênh trao đổi không? Quân cần biết thêm gì để xác định lúc nào Ultron phải hỏi A?</p>
+</section>
+<footer id="end">
+  <h2>Ba đứa có thể bắt đầu viết từ ví dụ nào?</h2>
+  <p class="lead">A và B có tài khoản riêng trên cùng một hệ thống Ultron. Cả hai đã tham gia nhóm Đồ án. A cho phép dùng giờ bận để xếp lịch. B nhờ Ultron tìm giờ họp.</p>
+  <ul>
+    <li><strong>Vỹ</strong> thử kể lại A đã tạo nhóm và mời B bằng cách nào.</li>
+    <li><strong>Quân</strong> thử chỉ ra Ultron cần hỏi ai và B được biết những gì.</li>
+    <li><strong>Phú</strong> thử giữ nguyên hai người A và B khi mô tả ba việc ở Issue #3. Có bước nào cần thêm giả định không?</li>
+  </ul>
+  <p>Nếu ví dụ trên đã đủ, từng người xác nhận trên PR và nêu lý do. Nếu chưa đủ, hãy chỉ ra bước nào đang vướng. Chuyện có cần nhiều workspace, có chat chung hay công cụ chạy ở đâu vẫn có thể để cả nhóm bàn vào Chủ nhật.</p>
+  <a href="https://github.com/Ultron-HCMUS/project-docs/issues/7">Về Issue #7 để mở PR thảo luận</a>
+</footer>
+</main>
+</body>
+</html>
