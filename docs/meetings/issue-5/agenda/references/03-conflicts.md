@@ -1,3 +1,5 @@
+> **Phiếu cũ · vòng kiểm chứng sau.** Mở [phân công hiện hành](../README.md) để tìm đúng phần cần viết. Xem [phụ lục A–C](../validation-scenarios.md) nếu cần đối chiếu.
+
 # Phú · Ai phân xử khi hai lệnh trái nhau?
 
 [Đề cương và tình huống A–C](../README.md) · [Issue #5](https://github.com/Ultron-HCMUS/project-docs/issues/5) · [Nghiên cứu trước](https://github.com/Ultron-HCMUS/project-docs/pull/4)
