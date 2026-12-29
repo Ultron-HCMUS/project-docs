@@ -40,9 +40,9 @@ Dùng A phụ trách Authentication và B phụ trách Payment để nối hai p
 
 ## 3. Chuẩn bị và review
 
-- **Thứ Sáu 01/01, 20h** · Gửi kết quả hoặc link theo bảng trên.
+- **Thứ Sáu 01/01, 20h** · Nhóm sản phẩm gửi kết quả hoặc link cho mục 01–03.
 - **Thứ Bảy 02/01, 12h** · Vượng tổng hợp luồng U1–U3, các điểm khác ý và mục 07. Ghi ở đầu PR #6 ai cần xem lại phần nào.
-- **Thứ Bảy 02/01, 20h** · Cả nhóm phản hồi về bản chung trên PR #6. Nêu rõ phần đã hiểu, một điểm cần bàn hoặc thời gian có thể xem lại. Các mốc tính theo giờ Việt Nam.
+- **Thứ Bảy 02/01/2027, 20h** · Nhóm kỹ thuật gửi kết quả hoặc link cho mục 04–06 trên PR #10 (Issue #9). Cả nhóm phản hồi về bản chung trên PR #6. Nêu rõ phần đã hiểu, một điểm cần bàn hoặc thời gian có thể xem lại. Các mốc tính theo giờ Việt Nam.
 
 | Mục | Khi nào hoàn thành? |
 |---|---|
