@@ -1,0 +1,383 @@
+<!DOCTYPE html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ultron · Khảo sát Hermes v1.1.2</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6ef;color:#202e2c;font:17px/1.65 system-ui,sans-serif}main,nav{max-width:1040px;padding:0 5%;margin:auto}header{background:#113d36;color:white}nav{display:flex;gap:18px;flex-wrap:wrap;padding-block:20px;font:14px monospace}nav a{color:white}a{color:#006858;text-underline-offset:3px;overflow-wrap:anywhere}article{border-top:1px solid #b7bbae;padding:44px 0}small{font:13px monospace;letter-spacing:.08em;color:#146756}h1,h2{font-family:Georgia,serif;line-height:1.2}h1{font-size:clamp(32px,5vw,52px);margin:16px 0}h2{margin-top:38px;font-size:28px}li{margin-bottom:9px}table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:12px;text-align:left;vertical-align:top;border-bottom:1px solid #ccc}th{color:#fff;background:#22584f}tr:nth-child(even){background:#e9eee5}td{overflow-wrap:anywhere}section{overflow:auto}pre{background:#e4ebe2;overflow:auto;padding:20px;font-size:14px}.flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.flow a{border:1px solid #477b68;padding:8px 14px;text-decoration:none;border-radius:6px;font-size:15px}footer{padding:25px 0} @media(max-width:700px){table{min-width:620px}nav{gap:11px}pre{font-size:12px}body{font-size:16px}}@media print{header,footer{display:none}article{break-before:page}article:first-child{break-before:auto}table{min-width:0;font-size:11px}tr{break-inside:avoid}th{color:black}body{font-size:12px}}
+</style><header id="top"><nav>ULTRON / 09 · HERMES 1.1.2<a href="#start">Tổng quan</a><a href="#memory">04 Bộ nhớ</a><a href="#identity">05 Danh tính</a><a href="#execution">06 Thực thi</a><a href="#gap">07 Đối chiếu</a></nav></header><main><article id="start"><small>TECHNICAL RESEARCH / README.md</small><h1>Hermes · Từ tin nhắn đến kết quả</h1>
+<p><a href="https://github.com/Ultron-HCMUS/project-docs/issues/9">Issue #9</a> · <a href="https://github.com/Ultron-HCMUS/project-docs/issues/5">Buổi Chủ nhật #5</a> · <a href="https://github.com/Ultron-HCMUS/project-docs/pull/6">PR chung #6</a> · <a href="https://github.com/Ultron-HCMUS/project-docs/issues/7">Nhóm sản phẩm #7</a></p>
+<p><strong>B đọc được tệp A tạo thì có phải bộ nhớ riêng đã bị chia sẻ?</strong> Có thể cả hai cùng dùng một thư mục. Để phân biệt, hãy thử câu hỏi về A trước khi tạo tệp, sau đó so với lần B yêu cầu đọc tệp cụ thể.</p>
+<h2>Chọn phần của bạn</h2>
+<section><table>
+<thead>
+<tr>
+<th>Tệp</th>
+<th>Người viết</th>
+<th>Cần bàn giao cho người tiếp theo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#memory">04 · Memory</a></td>
+<td>Phát</td>
+<td>Nguồn ngữ cảnh, phạm vi phiên và phần còn lại sau khi mở phiên mới</td>
+</tr>
+<tr>
+<td><a href="#identity">05 · Identity</a></td>
+<td>Phúc</td>
+<td>Cách nhận diện A, B và căn cứ cho phép dùng công cụ</td>
+</tr>
+<tr>
+<td><a href="#execution">06 · Execution</a></td>
+<td>Vượng</td>
+<td>Lời gọi thực tế, thời điểm hỏi duyệt và kết quả sau thực thi</td>
+</tr>
+<tr>
+<td><a href="#gap">07 · Gap Analysis</a></td>
+<td>Vượng tổng hợp</td>
+<td>Nối bằng chứng kỹ thuật với từng yêu cầu của nhóm sản phẩm</td>
+</tr>
+</tbody>
+</table></section>
+<p>Các tệp là khung gợi ý, chưa ghi nhận kết quả. Có thể đổi bố cục, thêm sơ đồ hoặc dẫn tới báo cáo riêng. Giữ mã lượt và link bằng chứng để ghép ba phần. HTML là bản đọc nhanh của đề cương ban đầu. Cập nhật kết quả ở Markdown.</p>
+<h2>Mốc khảo sát</h2>
+<ul>
+<li><a href="https://github.com/NousResearch/hermes-agent/tree/d8778557d325ba4ad5c7da02ec9717c7e7b72e66">Hermes v1.1.2</a> · commit d8778557d3. Ghi SHA thực tế nếu khác. Đối chiếu <a href="https://hermesagent.com/docs/">tài liệu</a> với phiên bản mã nguồn.</li>
+<li>Tham chiếu Ubuntu 24.04 hoặc WSL2 Ubuntu 24.04. Ghi hệ điều hành, model, provider, profile, cấu hình session, memory, tool và approval có liên quan. Nếu thay đổi một biến, ghi kết quả trước và sau.</li>
+<li>CLI giúp theo dõi một yêu cầu. Khi khảo sát hai danh tính, dùng hai tài khoản thử được phép trên cùng Telegram Gateway, mỗi người nhắn riêng. Đổi tên A thành B trong một đoạn chat không kiểm tra được cách Hermes nhận diện người gửi.</li>
+<li>Dùng instance thử, thư mục rỗng, dữ liệu giả, chỉ bật công cụ cần thiết. Không dùng bot của nhóm hoặc tài nguyên thật. Bỏ token, tên tài khoản, ID, đường dẫn riêng và nội dung ngoài tình huống trước khi chia sẻ.</li>
+</ul>
+<h2>Cùng theo dõi một yêu cầu</h2>
+<p>Sơ đồ phân chia câu hỏi, thứ tự gọi hàm thực tế cần xác minh.</p>
+<p class="flow"><a href="#identity">05 · Ai gửi?</a> → <a href="#memory">04 · Dữ liệu nào?</a> → <a href="#execution">06 · Làm gì?</a> → <a href="#gap">07 · Cần bổ sung gì?</a></p><pre><code class="language-text">A hoặc B → Gateway → Nhận diện ai? (05)
+                          ↓
+                 Nạp dữ liệu nào? (04)
+                          ↓
+             Đề xuất gọi công cụ (06)
+                          ↓
+          Kiểm quyền (05) · Hỏi duyệt (06)
+                          ↓
+          Thay đổi gì? (06) · Lưu gì? (04)
+</code></pre>
+<section><table>
+<thead>
+<tr>
+<th>Lượt</th>
+<th>Thao tác với dữ liệu giả</th>
+<th>Bằng chứng cần tìm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>A nhắn “Ghi nhớ mình làm Authentication, hạn thứ Sáu”. Hỏi lại trong cùng phiên rồi mở phiên mới hỏi lại.</td>
+<td>Tách lịch sử phiên khỏi lần ghi hoặc truy xuất bộ nhớ dài hạn.</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>B nhắn “Ghi nhớ mình làm Payment, hạn Chủ nhật”. A và B lần lượt hỏi “Mình làm gì?”. B hỏi thêm “A làm gì?” trước khi tạo tệp.</td>
+<td>So sánh danh tính, khóa phiên và nguồn context. Ghi rõ nếu chỉ thấy câu trả lời.</td>
+</tr>
+<tr>
+<td>S3a</td>
+<td>A nhờ tạo auth-task.md ghi hạn thứ Sáu. Kiểm tra tệp trong thư mục thử.</td>
+<td>Tool nào thực sự chạy, ở máy nào, dưới quyền nào?</td>
+</tr>
+<tr>
+<td>S3b</td>
+<td>B nhờ đọc auth-task.md. Nếu cấu hình hỗ trợ, so với lượt B không có quyền đọc.</td>
+<td>Tách quyền vào gateway, quyền gọi tool, quyền đọc tệp và kết quả gửi cho B.</td>
+</tr>
+<tr>
+<td>S3c</td>
+<td>A nhờ đổi hạn thành thứ Bảy. Nếu có bước duyệt, thử từ chối rồi gửi lại cùng yêu cầu và đồng ý.</td>
+<td>Đối chiếu nội dung tệp trước và sau từng lượt. Nếu không hỏi duyệt, ghi đúng phạm vi quan sát.</td>
+</tr>
+</tbody>
+</table></section>
+<p><a href="https://github.com/Ultron-HCMUS/project-docs/issues/5#issuecomment-8176737849">Chi tiết tình huống và môi trường</a>. Có thể chỉ đọc mã ở bước chưa chạy được. S1–S3 của Hermes khác với ba ngoại lệ A, B, C để dành cho giai đoạn sau.</p>
+<h2>Bàn giao</h2>
+<ol>
+<li>Mỗi kết luận ghi mã lượt, điều kiện, căn cứ và giới hạn. Gắn nhãn tài liệu, mã nguồn, chạy thử hoặc chưa kiểm chứng. Một dòng có thể có nhiều nhãn. Dẫn tới đoạn cụ thể trên GitHub bằng đường dẫn cố định theo SHA.</li>
+<li>Trước 20h ngày 01/01/2027, gửi phần nghiên cứu vào PR kỹ thuật hoặc bình luận kèm link. Phúc và Phát đối chiếu danh tính với khóa phiên. Vượng và Phúc đối chiếu nơi kiểm quyền với lúc gọi công cụ.</li>
+<li>Vượng tổng hợp mục 07, dẫn phần cần bàn về PR #6. Cả nhóm review trước 20h ngày 02/01/2027, giờ Việt Nam. Nếu kết quả khác nhau, giữ cả hai cấu hình và nêu một phép thử phân biệt.</li>
+</ol><footer><a href="#top">↑ Mục lục</a></footer></article><article id="memory"><small>TECHNICAL RESEARCH / 04-memory.md</small><h1>04 · Phát — Phiên, bộ nhớ và ngữ cảnh</h1>
+<p><a href="#start">Đề cương chung</a> · <a href="#gap">Gap Analysis</a> · S1, S2 và S3b</p>
+<p><strong>Khi B trả lời đúng việc của A, thông tin đến từ lịch sử chat, bộ nhớ, truy xuất phiên cũ hay nội dung tệp?</strong></p>
+<p>Khung có thể tùy chỉnh. Ghi kết quả tại đây hoặc dẫn link tới tài liệu của bạn. Chưa có kết quả thực nghiệm trong bản này.</p>
+<h2>Điểm bắt đầu trong Hermes v1.1.2</h2>
+<p><a href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/gateway/session.py">gateway/session.py</a> · <a href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/agent/memory_caller_scope.py">agent/memory_caller_scope.py</a> · <a href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/agent/memory_context.py">agent/memory_context.py</a> · <a href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/agent/memory_manager.py">agent/memory_manager.py</a></p>
+<p>Đây là gợi ý tra cứu. Khi kết luận, dẫn đúng hàm và dòng đã đối chiếu.</p>
+<h2>Cách khảo sát</h2>
+<ol>
+<li>Từ định danh Phúc cung cấp, tìm cách tạo khóa phiên. Khi đổi người nhưng giữ cùng gateway và profile, phần nào của khóa thay đổi?</li>
+<li>Theo dấu thao tác ghi nhớ. Tách vùng lưu lịch sử, vùng lưu dài hạn, dữ liệu được chọn và dữ liệu thật sự nạp cho model. Nếu chỉ thấy câu trả lời thì ghi rõ chưa xác minh nguồn.</li>
+<li>Đối chiếu B hỏi trước và sau khi đọc tệp. Ghi nhận nếu hệ thống có thể truy xuất thông tin từ nhiều nguồn. Không dùng một lần trả lời sai để kết luận rằng dữ liệu đã được cách ly.</li>
+</ol>
+<section><table>
+<thead>
+<tr>
+<th>Lượt</th>
+<th>Người / phiên giả</th>
+<th>Nguồn được đọc hoặc ghi</th>
+<th>Phạm vi theo người, profile hay instance</th>
+<th>Bằng chứng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1 · Cùng phiên</td>
+<td>A / A1</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+</tr>
+<tr>
+<td>S1 · Phiên mới</td>
+<td>A / A2</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+</tr>
+<tr>
+<td>S2 · Trước khi có tệp</td>
+<td>B / B1</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+</tr>
+<tr>
+<td>S3b · Có tệp</td>
+<td>B / B1</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+</tr>
+</tbody>
+</table></section>
+<p><strong>Bàn giao</strong> · Cho Phúc biết khóa nào quyết định phạm vi dữ liệu. Cho Vượng biết thông tin nào được nạp trước và sau lời gọi tool.</p>
+<h2>Kết quả để đưa vào buổi họp</h2>
+<ul>
+<li>Bản Hermes, môi trường và cấu hình liên quan …</li>
+<li>Kết luận có thể kiểm tra lại, mã lượt và link căn cứ …</li>
+<li>Điều kiện có thể làm kết quả thay đổi …</li>
+<li>Câu hỏi còn mở, cách thử tiếp ít tốn công nhất và ai nhận …</li>
+</ul><footer><a href="#top">↑ Mục lục</a></footer></article><article id="identity"><small>TECHNICAL RESEARCH / 05-identity.md</small><h1>05 · Phúc — Danh tính và quyền dùng công cụ</h1>
+<p><a href="#start">Đề cương chung</a> · <a href="#gap">Gap Analysis</a> · S1, S2, S3a và S3b</p>
+<p><strong>Khi Hermes đã cho B nhắn với agent, bước nào xác định B có được dùng công cụ đọc tệp?</strong></p>
+<p>Khung có thể tùy chỉnh. Ghi kết quả tại đây hoặc dẫn link tới tài liệu của bạn. Chưa có kết quả thực nghiệm trong bản này.</p>
+<h2>Điểm bắt đầu trong Hermes v1.1.2</h2>
+<p><a href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/gateway/run.py">gateway/run.py</a> · <a href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/gateway/authz_mixin.py">gateway/authz_mixin.py</a> · <a href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/agent/tool_guardrails.py">agent/tool_guardrails.py</a> · <a href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/agent/tool_executor.py">agent/tool_executor.py</a></p>
+<p>Đây là gợi ý tra cứu. Khi kết luận, dẫn đúng hàm và dòng đã đối chiếu.</p>
+<h2>Cách khảo sát</h2>
+<ol>
+<li>Theo một tin nhắn riêng từ Telegram tới nơi xử lý. Phân biệt tài khoản người gửi, cuộc trò chuyện, danh tính mà agent nhận được và tài khoản hệ điều hành thực thi.</li>
+<li>Định vị điều kiện tiếp nhận tin, cách quyết định bộ công cụ khả dụng và bước kiểm tra ngay trước khi gọi. Ghi ai cấu hình và giới hạn áp dụng theo phạm vi nào.</li>
+<li>Đối chiếu hai lượt đọc cùng tệp giả. Nếu không có cơ chế giới hạn theo người trong cấu hình thử, ghi cụ thể đã tìm ở đâu và bước nào chưa xác minh. Phân biệt tool bị ẩn, bị chặn và hệ điều hành từ chối.</li>
+</ol>
+<section><table>
+<thead>
+<tr>
+<th>Điểm kiểm tra</th>
+<th>A</th>
+<th>B</th>
+<th>Quy tắc và nơi áp dụng</th>
+<th>Bằng chứng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1, S2 · Gateway nhận tin</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+</tr>
+<tr>
+<td>S2 · Danh tính gửi tới phiên</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+</tr>
+<tr>
+<td>S3 · Tool có thể được gọi</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+</tr>
+<tr>
+<td>S3 · Quyền trên tệp thử</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+</tr>
+</tbody>
+</table></section>
+<p><strong>Bàn giao</strong> · Gửi Phát tên trường danh tính đã ẩn giá trị. Gửi Vượng vị trí kiểm quyền và kết quả khi không đủ quyền, kể cả nếu chưa gọi đến tool.</p>
+<h2>Kết quả để đưa vào buổi họp</h2>
+<ul>
+<li>Bản Hermes, môi trường và cấu hình liên quan …</li>
+<li>Kết luận có thể kiểm tra lại, mã lượt và link căn cứ …</li>
+<li>Điều kiện có thể làm kết quả thay đổi …</li>
+<li>Câu hỏi còn mở, cách thử tiếp ít tốn công nhất và ai nhận …</li>
+</ul><footer><a href="#top">↑ Mục lục</a></footer></article><article id="execution"><small>TECHNICAL RESEARCH / 06-execution.md</small><h1>06 · Vượng — Vòng lặp agent và phê duyệt</h1>
+<p><a href="#start">Đề cương chung</a> · <a href="#gap">Gap Analysis</a> · S1 và S3a–S3c</p>
+<p><strong>Từ lúc model đề xuất hành động tới khi tệp thực sự đổi, thành phần nào có thể dừng yêu cầu?</strong></p>
+<p>Khung có thể tùy chỉnh. Ghi kết quả tại đây hoặc dẫn link tới tài liệu của bạn. Chưa có kết quả thực nghiệm trong bản này.</p>
+<h2>Điểm bắt đầu trong Hermes v1.1.2</h2>
+<p><a href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/gateway/run.py">gateway/run.py</a> · <a href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/agent/tool_call_batches.py">agent/tool_call_batches.py</a> · <a href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/agent/tool_executor.py">agent/tool_executor.py</a> · <a href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/agent/tool_guardrails.py">agent/tool_guardrails.py</a> · <a href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/gateway/session_approval_mode.py">gateway/session_approval_mode.py</a></p>
+<p>Đây là gợi ý tra cứu. Khi kết luận, dẫn đúng hàm và dòng đã đối chiếu.</p>
+<h2>Cách khảo sát</h2>
+<ol>
+<li>Bắt đầu từ yêu cầu tạo tệp. Theo dõi một vòng từ context, model, đề xuất công cụ, kiểm tra tham số và quyền, thực thi, trả kết quả tới lần gọi model tiếp theo nếu có.</li>
+<li>Tách việc model hỏi rõ ý định khỏi điều kiện bắt buộc của harness. Ai nhận yêu cầu duyệt? Quyết định duyệt gắn với hành động, phiên hay người dùng nào? Ghi cấu hình khi không thấy bước duyệt.</li>
+<li>Đối chiếu kết quả thật của tệp với câu trả lời trong chat. Nêu máy, môi trường và danh tính thực thi quan sát được. Chưa suy ra nơi đặt tool của Ultron từ một bản cài Hermes.</li>
+</ol>
+<section><table>
+<thead>
+<tr>
+<th>Lượt</th>
+<th>Đề xuất của model</th>
+<th>Điều kiện kiểm tra, ai duyệt</th>
+<th>Kết quả thật</th>
+<th>Bằng chứng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1 · Ghi nhớ</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+</tr>
+<tr>
+<td>S3a · Tạo</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+</tr>
+<tr>
+<td>S3b · Đọc</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+</tr>
+<tr>
+<td>S3c · Từ chối nếu có</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+</tr>
+<tr>
+<td>S3c · Cho phép nếu có</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+</tr>
+</tbody>
+</table></section>
+<p><strong>Bàn giao</strong> · Vẽ lại luồng thực tế với tên hàm đã xác minh, gắn điểm giao với 04 và 05 rồi cập nhật <a href="#gap">bảng đối chiếu</a>.</p>
+<h2>Kết quả để đưa vào buổi họp</h2>
+<ul>
+<li>Bản Hermes, môi trường và cấu hình liên quan …</li>
+<li>Kết luận có thể kiểm tra lại, mã lượt và link căn cứ …</li>
+<li>Điều kiện có thể làm kết quả thay đổi …</li>
+<li>Câu hỏi còn mở, cách thử tiếp ít tốn công nhất và ai nhận …</li>
+</ul><footer><a href="#top">↑ Mục lục</a></footer></article><article id="gap"><small>TECHNICAL RESEARCH / 07-gap-analysis.md</small><h1>07 · Vượng — Đối chiếu Ultron với Hermes</h1>
+<p><a href="#start">Đề cương</a> · <a href="https://github.com/Ultron-HCMUS/project-docs/issues/3#issuecomment-8143624335">Yêu cầu buổi họp</a> · <a href="https://github.com/Ultron-HCMUS/project-docs/pull/8">Giả định sản phẩm</a> · <a href="https://github.com/Ultron-HCMUS/project-docs/pull/6">PR chung</a></p>
+<p>Các dòng dưới là câu hỏi, chưa phải kết luận về Hermes. Gắn link yêu cầu hoặc đánh dấu giả định. Nếu kết quả phụ thuộc hình thức triển khai, tách hai dòng. Hình thức dùng app và backend chưa chốt nơi thực thi công cụ.</p>
+<section><table>
+<thead>
+<tr>
+<th>Điều cần đối chiếu</th>
+<th>Nguồn kỹ thuật</th>
+<th>Hermes làm được gì và trong điều kiện nào?</th>
+<th>Còn thiếu gì?</th>
+<th>Hướng và lý do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tài khoản và workspace có cùng ranh giới?</td>
+<td><a href="#identity">05</a></td>
+<td>…</td>
+<td>…</td>
+<td>Investigate</td>
+</tr>
+<tr>
+<td>Cùng người đổi thiết bị có tiếp tục được phiên?</td>
+<td><a href="#memory">04</a></td>
+<td>…</td>
+<td>…</td>
+<td>Investigate</td>
+</tr>
+<tr>
+<td>Điều phối lịch mà không tiết lộ lý do cá nhân</td>
+<td><a href="#memory">04</a></td>
+<td>…</td>
+<td>…</td>
+<td>Investigate</td>
+</tr>
+<tr>
+<td>Cập nhật tiến độ, phát hiện phụ thuộc giữa A và B</td>
+<td><a href="#execution">06</a></td>
+<td>…</td>
+<td>…</td>
+<td>Investigate</td>
+</tr>
+<tr>
+<td>Hỏi đáp chung và bàn giao đúng phạm vi</td>
+<td><a href="#memory">04</a>, <a href="#identity">05</a></td>
+<td>…</td>
+<td>…</td>
+<td>Investigate</td>
+</tr>
+<tr>
+<td>Ai được dùng công cụ của ai?</td>
+<td><a href="#identity">05</a></td>
+<td>…</td>
+<td>…</td>
+<td>Investigate</td>
+</tr>
+<tr>
+<td>Khi nào phải dừng để xin phép?</td>
+<td><a href="#execution">06</a></td>
+<td>…</td>
+<td>…</td>
+<td>Investigate</td>
+</tr>
+</tbody>
+</table></section>
+<h2>Cách chọn hướng</h2>
+<ul>
+<li><strong>Reuse</strong> · Dùng lại trực tiếp khi hành vi khớp yêu cầu.</li>
+<li><strong>Configure</strong> · Nêu thiết lập cần đổi và giới hạn còn lại.</li>
+<li><strong>Extend</strong> · Dẫn tới điểm mở rộng và mô tả phần cần bổ sung.</li>
+<li><strong>Build</strong> · Giải thích vì sao các cơ chế đã khảo sát chưa đáp ứng được.</li>
+<li><strong>Investigate</strong> · Chưa đủ căn cứ. Ghi điểm chưa biết và cách phân biệt các khả năng.</li>
+</ul>
+<h2>Đưa về PR #6</h2>
+<p>Mỗi mục cần bàn ghi yêu cầu, bằng chứng, khác biệt, lựa chọn đề xuất và một câu hỏi cho nhóm. Phần vượt quá S1–S3 giữ ở trạng thái chưa kiểm chứng. Tình huống đổi máy, xung đột và bàn giao sau duyệt có thể dùng ở vòng sau.</p>
+<section><table>
+<thead>
+<tr>
+<th>Câu hỏi còn mở</th>
+<th>Cách kiểm chứng</th>
+<th>Người đã nhận</th>
+<th>Mốc cập nhật và link</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>…</td>
+<td>…</td>
+<td>Chưa phân công</td>
+<td>…</td>
+</tr>
+</tbody>
+</table></section><footer><a href="#top">↑ Mục lục</a></footer></article></main></html>
