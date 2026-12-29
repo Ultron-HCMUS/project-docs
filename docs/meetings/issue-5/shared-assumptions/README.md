@@ -1,89 +1,566 @@
-# Một người, hai nhóm. Ultron sẽ giúp A làm việc với từng nhóm thế nào?
+# Ultron — Thống nhất giả định chung trước khi nghiên cứu
 
-[Issue con #7](https://github.com/Ultron-HCMUS/project-docs/issues/7) · [Phân công ở Issue #5](https://github.com/Ultron-HCMUS/project-docs/issues/5#issuecomment-8179870246) · [Tình huống A và B của nhóm Hermes](https://github.com/Ultron-HCMUS/project-docs/issues/5#issuecomment-8176737849)
+[Issue #7](https://github.com/Ultron-HCMUS/project-docs/issues/7) · [Phân công ở Issue #5](https://github.com/Ultron-HCMUS/project-docs/issues/5#issuecomment-8179870246) · [Thảo luận trên PR #8](https://github.com/Ultron-HCMUS/project-docs/pull/8)
 
-Vỹ, Quân và Phú thử theo chân A và B từ lúc tham gia nhóm đến khi hẹn lịch họp. Mục tiêu là tìm ra vài điều cả ba cần hiểu giống nhau để viết phần của mình.
+**Thành viên phụ trách** · Vỹ, Quân, Phú
 
-> **Đây chỉ là gợi ý của Codex.** Vỹ, Quân và Phú chưa xác nhận phương án nào. Cả ba hãy đọc, nêu ý kiến riêng trên PR và giải thích vì sao mình đồng ý hoặc muốn sửa. Nếu thấy câu nào chưa cần bàn, cứ đề xuất bỏ.
+Đọc trực tiếp trên GitHub hoặc tải [index.html](index.html) về và mở bằng trình duyệt để xem sơ đồ.
 
-Đọc ngay bên dưới hoặc tải [index.html](index.html) về và mở bằng trình duyệt để xem sơ đồ hai nhóm.
+## Mục đích của tài liệu
 
-## 01. Muốn dùng Ultron cho hai nhóm, A có cần cài hai lần?
+Trước khi bắt đầu nghiên cứu phần cá nhân, cả ba thành viên cần có một cách hình dung tương đối thống nhất về Ultron.
 
-A đã cài Ultron cho gia đình. Bây giờ A muốn mời B vào làm đồ án. Cả hai muốn xem công việc của nhóm mà không lẫn với lịch sinh hoạt gia đình.
+Ví dụ, nếu Vỹ đang nghiên cứu theo hướng một Ultron phục vụ nhiều tập thể, trong khi Quân và Phú lại hình dung mỗi tập thể sử dụng một Ultron độc lập, kết quả nghiên cứu có thể thiếu nhất quán khi tổng hợp.
 
-Một **Instance** là một hệ thống Ultron chạy độc lập. **Workspace** là nơi một nhóm quản lý thành viên, công việc và thông tin chung. Tạo thêm một nhóm có nhất thiết phải chạy thêm một hệ thống?
+Tài liệu này được xây dựng nhằm giải quyết vấn đề đó.
 
-### Cách 1 · Mỗi nhóm dùng một bản Ultron riêng
+> **Lưu ý về nội dung**
+>
+> Các khái niệm, phương án, phân tích và đề xuất dưới đây do Codex gợi ý trong quá trình brainstorm cùng Vỹ.
+>
+> Vỹ cũng chưa mặc định đồng ý với các đề xuất này.
+>
+> Cả ba thành viên cần trực tiếp đọc, đánh giá và đưa ra quan điểm cá nhân. Nếu đồng ý, hãy giải thích lý do. Nếu chưa đồng ý, hãy chỉ ra vấn đề hoặc đề xuất phương án khác.
+>
+> Mọi người hoàn toàn có thể phản biện ngay cả câu hỏi được đặt ra nếu cảm thấy chưa cần thiết hoặc đang phức tạp hóa bài toán.
 
-A triển khai thêm một bản cho nhóm đồ án. Hai nhóm có thể vận hành độc lập, nhưng A phải cấu hình và cập nhật từng bản.
+Những đề xuất dưới đây đều là **giả định tạm phục vụ việc nghiên cứu tuần này**. Các quyết định chính thức sẽ được thảo luận trong buổi họp Chủ nhật.
 
-### Cách 2 · Một bản Ultron có nhiều workspace
+## Mục lục
 
-A tạo thêm workspace Đồ án rồi mời B vào đó. A chỉ quản lý một bản Ultron, nhưng hệ thống phải tách được dữ liệu và quyền của từng nhóm.
+- [01. Một Ultron Instance có thể phục vụ bao nhiêu Workspace?](#instance)
+- [02. Người dùng, tài khoản và thiết bị được tổ chức như thế nào?](#user)
+  - [2.1. Tài khoản người dùng được quản lý ở đâu?](#account)
+  - [2.2. Một tài khoản có thể tham gia nhiều Workspace không?](#membership)
+  - [2.3. Một tài khoản có thể sử dụng trên nhiều thiết bị không?](#device)
+- [Tổng kết và xác nhận ý kiến](#summary)
 
-**Codex gợi ý** · Thử cách 2 để A chỉ cần cài một lần. Giả sử A và B cùng hỏi “Nhóm mình tuần này có việc gì?”. Cả hai đang xem nhóm Đồ án nên Ultron chỉ lấy việc của nhóm đó.
+<a name="instance"></a>
 
-**Nếu chỉ xét nhóm đồ án, Quân hoặc Phú có gặp bước nào buộc phải biết A còn tham gia nhóm khác không?**
+## 01. Một Ultron Instance có thể phục vụ bao nhiêu Workspace?
 
-## 02. Khi nào A cần tài khoản mới?
+### Bối cảnh
 
-Buổi sáng A dùng laptop. Buổi chiều A mở Ultron trên điện thoại. Hôm sau, B mời A vào một hệ thống Ultron khác do B tự cài.
+Quay lại ví dụ ban đầu của thầy. Thầy tải Ultron về, cài đặt trên máy bàn và cho 7 thành viên trong gia đình cùng sử dụng.
 
-**Tài khoản** giúp Ultron nhận ra ai đang gửi yêu cầu. **Thiết bị** là máy người đó dùng để truy cập. Đổi điện thoại và chuyển sang một hệ thống khác là hai việc riêng.
+Sau một thời gian, thầy muốn sử dụng Ultron cho cả nhóm nghiên cứu và nhóm sinh viên mà thầy đang hướng dẫn.
 
-### Cách 1 · Mỗi hệ thống quản lý tài khoản riêng
+**Lúc này, thầy có cần cài thêm Ultron không?**
 
-A dùng lại tài khoản khi vào workspace khác trên cùng hệ thống. Khi sang hệ thống của B, A cần tài khoản ở đó. Từng hệ thống tự quản lý được người dùng, nhưng A có thể phải quản lý nhiều tài khoản.
+### Làm rõ khái niệm
 
-### Cách 2 · Dùng chung một tài khoản ở nhiều hệ thống
+| Khái niệm | Ý nghĩa |
+| --- | --- |
+| **Ultron Instance** | Một hệ thống Ultron được cài đặt, cấu hình và vận hành độc lập. |
+| **Workspace** | Không gian làm việc của một tập thể, có danh sách thành viên, công việc, tài liệu và ngữ cảnh chung. |
 
-A đăng nhập qua một dịch vụ danh tính mà cả hai hệ thống cùng chấp nhận. A đỡ phải tạo tài khoản mới. Mỗi hệ thống vẫn cần kiểm tra xem A đã được mời vào nhóm nào.
+Workspace hiện là một khái niệm được đề xuất trong quá trình nghiên cứu. Việc Ultron có thực sự cần Workspace hay không cũng là một vấn đề cần thảo luận.
 
-**Còn khi đổi máy?** Có thể chỉ cho dùng một máy tại một thời điểm, hoặc cho phép nhiều máy cùng đăng nhập. Cách thứ hai tiện cho A hơn, nhưng A cần biết mình đã đăng nhập ở đâu và có thể đăng xuất máy cũ.
+### Phương án A — Một Instance chỉ phục vụ một Workspace
 
-**Codex gợi ý** · Thử cách 1 để từng nhóm có thể tự vận hành Ultron. Trong cùng một hệ thống, A dùng một tài khoản trên cả laptop lẫn điện thoại. B có tài khoản riêng. Chưa cần giả định rằng mọi cuộc trò chuyện và công cụ đều có sẵn trên cả hai máy.
+```text
+Máy tính của thầy
+│
+├── Ultron Instance 01
+│   └── Gia đình
+│
+├── Ultron Instance 02
+│   └── Nhóm nghiên cứu
+│
+└── Ultron Instance 03
+    └── Nhóm đồ án tốt nghiệp
+```
 
-**Nếu A nhận lời mời trên laptop rồi phản hồi bằng điện thoại, phần của hai bạn có cần biết thêm gì ngoài việc Ultron nhận ra đúng A không?**
+Mỗi khi muốn phục vụ một tập thể mới, thầy cần triển khai thêm một Ultron Instance.
 
-## 03. Khi B nhờ xếp lịch họp, Ultron cần biết gì về A?
+Mỗi Instance có thể có tài khoản, cấu hình, công cụ và dữ liệu độc lập.
 
-B muốn họp đồ án lúc 19h thứ Sáu. A đã có lịch ăn tối với gia đình. A đồng ý cho Ultron dùng thông tin rảnh hoặc bận để xếp lịch, nhưng muốn giữ riêng lý do.
+Với phương án này, nhóm thậm chí có thể cân nhắc bỏ khái niệm Workspace khỏi hệ thống nếu chưa có nhu cầu quản lý nhiều tập thể trong cùng một Instance.
 
-Cùng một yêu cầu, phạm vi thông tin Ultron được dùng sẽ làm thay đổi câu trả lời cho B.
+### Phương án B — Một Instance có thể phục vụ nhiều Workspace
 
-### Cách 1 · Chỉ xem lịch của nhóm đồ án
+```text
+Máy tính của thầy
+│
+└── Ultron Instance
+    │
+    ├── Workspace Gia đình
+    │   └── 7 thành viên
+    │
+    ├── Workspace Nhóm nghiên cứu
+    │   └── 4 thành viên
+    │
+    └── Workspace Đồ án tốt nghiệp
+        └── 6 thành viên
+```
 
-Ultron chưa biết A có rảnh hay không nên cần hỏi A. Cách này dễ mô tả, nhưng A phải trả lời lại dù đã cho phép dùng lịch cá nhân.
+Thầy chỉ cần triển khai Ultron một lần.
 
-### Cách 2 · Dùng thêm giờ rảnh, bận mà A cho phép
+Khi muốn sử dụng Ultron cho một tập thể mới, thầy tạo thêm Workspace và mời các thành viên tương ứng tham gia.
 
-Ultron có thể đề nghị tìm giờ khác mà không kể chuyện gia đình. Quân cần làm rõ A cho phép dùng thông tin gì và B được biết đến đâu.
+Mỗi Workspace có danh sách thành viên, công việc, tài liệu và ngữ cảnh chung riêng.
 
-### Cách 3 · Phối hợp trực tiếp với nhóm gia đình
+### So sánh và trade-off
 
-Nếu được cấp quyền, Ultron có thể đề nghị đổi giờ ăn tối. Lúc này phải xét thêm ai bên gia đình được nhận đề nghị và ai có quyền đổi lịch.
-
-**Codex gợi ý** · Thử cách 2. Trong ví dụ này, chỉ xét việc xếp lịch cho nhóm đồ án. A có thể cung cấp giờ bận trực tiếp, nên chưa cần giả định Ultron có quyền đọc hoặc sửa lịch gia đình.
-
-**Phú có thể viết các bước xếp lịch nếu chưa chọn kênh trao đổi không? Quân cần biết thêm gì để xác định lúc nào Ultron phải hỏi A?**
-
-## Ba đứa có thể bắt đầu viết từ ví dụ nào?
-
-> A và B có tài khoản riêng trên cùng một hệ thống Ultron. Cả hai đã tham gia nhóm Đồ án. A cho phép dùng giờ bận để xếp lịch. B nhờ Ultron tìm giờ họp.
-
-- **Vỹ** thử kể lại A đã tạo nhóm và mời B bằng cách nào.
-- **Quân** thử chỉ ra Ultron cần hỏi ai và B được biết những gì.
-- **Phú** thử giữ nguyên hai người A và B khi mô tả ba việc ở Issue #3. Có bước nào cần thêm giả định không?
-
-Nếu ví dụ trên đã đủ, từng người xác nhận trên PR và nêu lý do. Nếu chưa đủ, hãy chỉ ra bước nào đang vướng. Chuyện có cần nhiều workspace, có chat chung hay công cụ chạy ở đâu vẫn có thể để cả nhóm bàn vào Chủ nhật.
-
-## Kết quả đang chờ xác nhận
-
-| Người đọc | Có thể dùng ví dụ này để viết tiếp chưa? | Lý do hoặc điều cần bổ sung |
+| Tiêu chí | A — Một Instance, một Workspace | B — Một Instance, nhiều Workspace |
 | --- | --- | --- |
-| Vỹ | Chưa xác nhận | — |
-| Quân | Chưa xác nhận | — |
-| Phú | Chưa xác nhận | — |
+| Khi có thêm tập thể | Triển khai thêm Instance | Tạo thêm Workspace |
+| Quản lý hệ thống | Quản lý từng Instance | Quản lý tập trung |
+| Cập nhật phiên bản | Cập nhật từng Instance | Cập nhật một Instance |
+| Cách ly dữ liệu | Dễ thực hiện hơn | Cần thiết kế cơ chế cách ly |
+| Cấu hình công cụ | Độc lập theo Instance | Cần xác định phạm vi dùng chung và riêng |
+| Phân quyền | Đơn giản hơn | Phải xét quyền theo Workspace |
+| Khi hệ thống gặp sự cố | Có thể giới hạn trong một Instance | Có thể ảnh hưởng nhiều Workspace |
+| Độ phức tạp khi phát triển | Thấp hơn | Cao hơn |
 
-Sau khi trao đổi, ghi lại giả định cả ba cùng dùng và câu hỏi cần đưa về [PR #6](https://github.com/Ultron-HCMUS/project-docs/pull/6).
+### Quyết định này ảnh hưởng như thế nào đến từng thành viên?
+
+| Thành viên | Ảnh hưởng |
+| --- | --- |
+| Vỹ | Cách khởi tạo Ultron, tạo nhóm, quản lý tài khoản và mời thành viên. |
+| Quân | Cách phân biệt ngữ cảnh, quyền truy cập và thông tin giữa các tập thể. |
+| Phú | Cách xác định tập thể mà Ultron đang hỗ trợ khi tiếp nhận một yêu cầu. |
+
+### Codex gợi ý — Phương án B
+
+Một Instance có thể phục vụ nhiều Workspace.
+
+Phương án này cho phép người dùng mở rộng phạm vi sử dụng Ultron mà không cần triển khai thêm hệ thống.
+
+Tuy nhiên, việc hỗ trợ nhiều Workspace sẽ làm phát sinh thêm các bài toán về phân quyền, cách ly dữ liệu, quản lý công cụ và xác định ngữ cảnh.
+
+Nhóm cần cân nhắc liệu những lợi ích trên có đủ lớn để đánh đổi phần phức tạp phát sinh hay không.
+
+### Câu hỏi dành cho thành viên
+
+- Ultron có thực sự cần khái niệm Workspace không?
+- Nếu có, một Instance nên hỗ trợ một hay nhiều Workspace?
+- Việc hỗ trợ nhiều Workspace có đang làm phức tạp hóa bài toán quá sớm không?
+- Với phạm vi nghiên cứu tuần này, có cần giả định Ultron hỗ trợ nhiều Workspace không?
+
+<a name="user"></a>
+
+## 02. Người dùng, tài khoản và thiết bị được tổ chức như thế nào?
+
+### Bối cảnh
+
+Tiếp tục với ví dụ ở mục 01, giả sử thầy đã triển khai thành công Ultron trên máy tính cá nhân và mời Vỹ tham gia để phục vụ đồ án tốt nghiệp.
+
+Trong khi đó, Vỹ cũng đã tự triển khai một Ultron khác tại nhà để gia đình mình sử dụng.
+
+Lúc này, một số câu hỏi bắt đầu xuất hiện.
+
+- Vỹ có cần tạo thêm tài khoản khi tham gia Ultron của thầy không?
+- Nếu sử dụng cùng một tài khoản, Ultron của thầy có biết những thông tin mà Vỹ đã trao đổi với Ultron ở nhà không?
+- Nếu thầy tạo thêm một Workspace cho nhóm nghiên cứu, Vỹ có cần đăng ký lại tài khoản để tham gia không?
+- Vỹ có thể sử dụng Ultron trên laptop, điện thoại và máy tính bàn cùng lúc không?
+
+Để trả lời những câu hỏi này, trước tiên cần làm rõ mối quan hệ giữa người dùng, tài khoản và thiết bị.
+
+### Làm rõ khái niệm
+
+| Khái niệm | Ý nghĩa | Ví dụ |
+| --- | --- | --- |
+| **User** | Người thực sự sử dụng Ultron. | Vỹ, Quân, Phú. |
+| **Account** | Tài khoản giúp hệ thống nhận diện một người dùng và quản lý thông tin liên quan đến người đó. | Tài khoản của Vỹ trên Ultron. |
+| **Device** | Thiết bị mà người dùng sử dụng để truy cập Ultron. | Laptop, điện thoại, máy tính bàn. |
+| **Instance** | Một hệ thống Ultron được triển khai và vận hành độc lập. | Ultron do thầy cài đặt. |
+| **Workspace** | Không gian làm việc của một tập thể. | Nhóm đồ án tốt nghiệp. |
+
+Một User có thể sở hữu nhiều Account. Một Account cũng có thể được sử dụng trên nhiều Device.
+
+Việc Ultron có cho phép những điều này hay không phụ thuộc vào mô hình mà nhóm lựa chọn.
+
+<a name="account"></a>
+
+### 2.1. Tài khoản người dùng được quản lý ở đâu?
+
+#### Phương án A — Local Account
+
+Mỗi Ultron Instance tự quản lý tài khoản của mình.
+
+Khi Vỹ tham gia Ultron của thầy, Vỹ cần đăng ký hoặc được cấp một tài khoản mới tại Instance đó.
+
+```text
+                         Vỹ
+                         │
+            ┌────────────┴────────────┐
+            │                         │
+     Ultron của Vỹ             Ultron của thầy
+            │                         │
+      Account Vỹ 01             Account Vỹ 02
+            │                         │
+        Gia đình               Đồ án tốt nghiệp
+```
+
+Hai tài khoản này được quản lý độc lập.
+
+Ngay cả khi Vỹ sử dụng cùng địa chỉ email để đăng ký, hai Instance cũng không mặc định biết hai tài khoản thuộc cùng một người.
+
+Mỗi Instance có thể tự quản lý tài khoản, dữ liệu, cấu hình và quyền hạn của thành viên.
+
+Nếu Ultron của thầy ngừng hoạt động, Vỹ vẫn có thể tiếp tục sử dụng Ultron tại nhà.
+
+#### Phương án B — Global Account
+
+Ultron có một hệ thống quản lý tài khoản chung.
+
+Vỹ chỉ cần tạo tài khoản Ultron một lần và sử dụng tài khoản đó để tham gia các Instance khác nhau.
+
+```text
+                         Vỹ
+                         │
+                  Ultron Account
+                         │
+            ┌────────────┴────────────┐
+            │                         │
+     Ultron của Vỹ             Ultron của thầy
+            │                         │
+        Gia đình               Đồ án tốt nghiệp
+```
+
+Khi muốn tham gia Ultron của thầy, Vỹ sử dụng tài khoản hiện tại để đăng nhập và nhận lời mời tham gia.
+
+Thầy vẫn có quyền quyết định Vỹ có được tham gia Instance của mình hay không.
+
+Một vấn đề cần lưu ý là việc sử dụng chung tài khoản **không đồng nghĩa với việc chia sẻ bộ nhớ, lịch sử trò chuyện hoặc dữ liệu cá nhân giữa các Instance**.
+
+Nhóm vẫn cần quyết định những thông tin nào được phép sử dụng chung và những thông tin nào phải được lưu trữ độc lập.
+
+#### Phương án C — Hybrid Account
+
+Ultron hỗ trợ nhiều hình thức quản lý tài khoản.
+
+Người triển khai Instance có thể lựa chọn hình thức phù hợp với nhu cầu của mình.
+
+```text
+                    Ultron Instance
+                           │
+          ┌────────────────┼────────────────┐
+          │                │                │
+    Local Account    Ultron Account    External Account
+          │                │                │
+    Tài khoản do      Tài khoản do     Google, Microsoft,
+    Instance quản lý  Ultron quản lý   tài khoản công ty...
+```
+
+Ví dụ, tùy vào nhu cầu của từng tập thể, cách đăng nhập có thể khác nhau.
+
+- Gia đình muốn tự vận hành Ultron hoàn toàn trên máy cá nhân nên sử dụng Local Account.
+- Nhóm sinh viên muốn đăng nhập thuận tiện nên sử dụng tài khoản Google.
+- Doanh nghiệp muốn nhân viên sử dụng tài khoản đã được công ty cấp.
+
+Phương án này cho phép Ultron thích nghi với nhiều đối tượng sử dụng khác nhau.
+
+Tuy nhiên, nhóm cần giải quyết thêm các vấn đề liên quan đến việc liên kết tài khoản, quản lý danh tính và hỗ trợ nhiều phương thức đăng nhập.
+
+#### So sánh và trade-off
+
+| Tiêu chí | A — Local Account | B — Global Account | C — Hybrid Account |
+| --- | --- | --- | --- |
+| Đăng ký tài khoản | Riêng tại từng Instance | Một lần cho nhiều Instance | Tùy cấu hình |
+| Khi tham gia Instance mới | Cần tài khoản tại đó | Có thể sử dụng tài khoản hiện tại | Tùy phương thức đăng nhập |
+| Khả năng tự vận hành độc lập | Cao | Phụ thuộc hệ thống danh tính chung | Linh hoạt |
+| Khả năng hoạt động khi không có Internet | Có thể hỗ trợ | Phụ thuộc thiết kế xác thực | Tùy cấu hình |
+| Quản lý tài khoản | Theo từng Instance | Tập trung | Kết hợp |
+| Trải nghiệm khi sử dụng nhiều Instance | Kém thuận tiện hơn | Thuận tiện | Linh hoạt |
+| Hạ tầng cần phát triển thêm | Ít hơn | Cần hệ thống danh tính chung | Nhiều hơn |
+| Độ phức tạp khi phát triển | Thấp hơn | Cao | Cao nhất |
+
+#### Mối liên hệ với quyết định ở mục 01
+
+Việc lựa chọn cách quản lý tài khoản có liên quan đến cách tổ chức Instance và Workspace ở mục 01.
+
+Tuy nhiên, hai quyết định này không hoàn toàn phụ thuộc vào nhau.
+
+| Cách tổ chức | Local Account | Global Account |
+| --- | --- | --- |
+| **Một Instance, một Workspace** | Mỗi tập thể quản lý tài khoản riêng. | Một tài khoản có thể tham gia nhiều Instance của các tập thể khác nhau. |
+| **Một Instance, nhiều Workspace** | Một tài khoản có thể tham gia nhiều Workspace trong cùng Instance nếu được phép. | Một tài khoản có thể tham gia nhiều Workspace trên nhiều Instance nếu được phép. |
+
+Cả bốn tổ hợp trên đều có thể triển khai.
+
+#### Codex gợi ý — Phương án A
+
+Mỗi Instance tự quản lý tài khoản của mình.
+
+Một trong những định hướng hiện tại của Ultron là người dùng có thể tải mã nguồn hoặc ứng dụng về, triển khai trên máy cá nhân hoặc VPS và tự vận hành hệ thống.
+
+Local Account phù hợp với định hướng này và giúp nhóm chưa phải xây dựng thêm một hệ thống quản lý tài khoản tập trung.
+
+Về lâu dài, nhóm có thể cân nhắc phương án C nếu có nhu cầu hỗ trợ nhiều hình thức đăng nhập.
+
+<a name="membership"></a>
+
+### 2.2. Một tài khoản có thể tham gia nhiều Workspace không?
+
+**Phần này được xét trong trường hợp nhóm lựa chọn phương án B ở mục 01.**
+
+#### Bối cảnh
+
+Giả sử thầy đã tạo hai Workspace trên cùng một Ultron Instance.
+
+- Workspace Đồ án tốt nghiệp.
+- Workspace Nhóm nghiên cứu.
+
+Vỹ là thành viên của cả hai nhóm.
+
+Trong nhóm đồ án, Vỹ là trưởng nhóm. Trong nhóm nghiên cứu, Vỹ là thành viên bình thường.
+
+**Vậy Vỹ có cần hai tài khoản khác nhau để tham gia hai Workspace này không?**
+
+#### Phương án A — Mỗi Account chỉ thuộc một Workspace
+
+```text
+                      Vỹ
+                      │
+            ┌─────────┴─────────┐
+            │                   │
+       Account 01          Account 02
+            │                   │
+     Đồ án tốt nghiệp      Nhóm nghiên cứu
+            │                   │
+       Trưởng nhóm           Thành viên
+```
+
+Vỹ sử dụng hai tài khoản khác nhau để tham gia hai Workspace.
+
+Mỗi tài khoản có thể có bộ nhớ cá nhân, lịch sử tương tác và cấu hình riêng.
+
+Khi muốn làm việc với một Workspace khác, Vỹ cần chuyển tài khoản.
+
+#### Phương án B — Một Account có thể tham gia nhiều Workspace
+
+```text
+                       Vỹ
+                       │
+                   Account Vỹ
+                       │
+            ┌──────────┴──────────┐
+            │                     │
+     Đồ án tốt nghiệp        Nhóm nghiên cứu
+            │                     │
+       Trưởng nhóm              Thành viên
+```
+
+Vỹ chỉ cần sử dụng một tài khoản duy nhất trong Instance của thầy.
+
+Tùy vào Workspace đang tham gia, Vỹ có thể có vai trò và quyền hạn khác nhau.
+
+Khi muốn chuyển từ công việc đồ án sang công việc nghiên cứu, Vỹ có thể chuyển Workspace mà không cần đăng nhập lại.
+
+#### So sánh và trade-off
+
+| Tiêu chí | A — Một Account, một Workspace | B — Một Account, nhiều Workspace |
+| --- | --- | --- |
+| Số tài khoản cần quản lý | Nhiều hơn | Ít hơn |
+| Chuyển đổi giữa các nhóm | Chuyển tài khoản | Chuyển Workspace |
+| Quản lý vai trò | Theo tài khoản và Workspace tương ứng | Theo từng Workspace mà tài khoản tham gia |
+| Tách biệt dữ liệu | Đơn giản hơn | Cần xác định rõ phạm vi dữ liệu |
+| Duy trì thông tin cá nhân | Có thể bị phân mảnh | Có thể duy trì nhất quán hơn |
+| Khả năng điều phối công việc cá nhân giữa nhiều nhóm | Hạn chế hơn | Thuận tiện hơn nếu được cấp quyền |
+
+#### Một vấn đề phát sinh khi lựa chọn phương án B
+
+Giả sử Vỹ gửi cho Ultron yêu cầu sau.
+
+> Tổng hợp tiến độ tuần này giúp tôi.
+
+Vỹ đang muốn xem tiến độ của nhóm đồ án hay nhóm nghiên cứu? Hay muốn xem toàn bộ công việc cá nhân trên cả hai Workspace?
+
+Ultron có thể cần một trong những cơ chế sau.
+
+- Người dùng chủ động lựa chọn Workspace trước khi gửi yêu cầu.
+- Ultron xác định Workspace dựa trên ngữ cảnh cuộc trò chuyện.
+- Ultron hỏi lại người dùng khi yêu cầu chưa đủ rõ ràng.
+
+Đây là một trong những vấn đề cần tiếp tục nghiên cứu nếu nhóm lựa chọn phương án B.
+
+#### Codex gợi ý — Phương án B
+
+Một Account có thể tham gia nhiều Workspace trong cùng một Instance.
+
+Một người có thể đồng thời tham gia nhiều tập thể và đảm nhận nhiều vai trò khác nhau.
+
+Việc duy trì một tài khoản giúp người dùng thuận tiện hơn trong quá trình sử dụng Ultron.
+
+Tuy nhiên, nhóm vẫn cần nghiên cứu riêng việc bộ nhớ cá nhân có được sử dụng giữa các Workspace hay không.
+
+<a name="device"></a>
+
+### 2.3. Một tài khoản có thể sử dụng trên nhiều thiết bị không?
+
+#### Bối cảnh
+
+Buổi sáng, Vỹ sử dụng Ultron trên laptop để chuẩn bị tài liệu.
+
+Buổi chiều, Vỹ ra ngoài và muốn sử dụng Ultron trên điện thoại.
+
+Buổi tối, Vỹ trở về nhà và tiếp tục làm việc trên máy tính bàn.
+
+Trong thời gian đó, các thành viên khác vẫn có thể gửi yêu cầu phối hợp công việc đến Vỹ thông qua Ultron.
+
+**Ultron sẽ nhận diện và phục vụ Vỹ trên các thiết bị này như thế nào?**
+
+#### Phương án A — Một Account chỉ sử dụng trên một thiết bị tại một thời điểm
+
+```text
+                  Account Vỹ
+                       │
+                    Laptop
+                       │
+              Đăng nhập điện thoại
+                       │
+              Laptop bị đăng xuất
+```
+
+Vỹ có thể chuyển đổi thiết bị nhưng chỉ được duy trì một phiên đăng nhập tại một thời điểm.
+
+Khi đăng nhập trên thiết bị mới, phiên đăng nhập trên thiết bị trước đó sẽ kết thúc.
+
+#### Phương án B — Một Account có thể sử dụng đồng thời trên nhiều thiết bị
+
+```text
+                    Account Vỹ
+                         │
+          ┌──────────────┼──────────────┐
+          │              │              │
+       Laptop        Điện thoại       Máy bàn
+```
+
+Vỹ có thể đăng nhập và sử dụng Ultron trên nhiều thiết bị cùng lúc.
+
+Ultron nhận diện đây là cùng một người dùng, bất kể yêu cầu được gửi từ thiết bị nào.
+
+#### Phương án C — Nhiều thiết bị, có phân biệt thiết bị chính và thiết bị phụ
+
+```text
+                    Account Vỹ
+                         │
+          ┌──────────────┼──────────────┐
+          │              │              │
+       Laptop        Điện thoại       Máy bàn
+          │              │              │
+     Thiết bị chính   Thiết bị phụ   Thiết bị phụ
+```
+
+Vỹ có thể sử dụng nhiều thiết bị nhưng một số quyền hạn chỉ được cấp cho thiết bị chính.
+
+Ví dụ, Vỹ có thể phân quyền cho từng thiết bị như sau.
+
+- Điện thoại có thể nhận thông báo và phản hồi yêu cầu.
+- Laptop có thể được phép truy cập tài liệu và thực thi một số công cụ.
+- Việc thêm thiết bị mới có thể cần xác nhận từ thiết bị chính.
+
+Những quyền hạn trên chỉ là ví dụ minh họa cho phương án này.
+
+#### So sánh và trade-off
+
+| Tiêu chí | A — Một thiết bị | B — Nhiều thiết bị | C — Thiết bị chính và phụ |
+| --- | --- | --- | --- |
+| Trải nghiệm sử dụng | Hạn chế | Thuận tiện | Tương đối thuận tiện |
+| Quản lý phiên đăng nhập | Đơn giản | Phức tạp hơn | Phức tạp hơn |
+| Đồng bộ dữ liệu | Ít trường hợp phát sinh hơn | Cần nghiên cứu | Cần nghiên cứu |
+| Quản lý quyền theo thiết bị | Ít yêu cầu hơn | Cần thiết kế thêm | Có cơ chế phân cấp |
+| Khi mất thiết bị | Cần khôi phục quyền truy cập | Cần hỗ trợ thu hồi từng phiên | Cần xử lý thêm trường hợp mất thiết bị chính |
+
+#### Một vấn đề cần phân biệt
+
+Việc một tài khoản có thể đăng nhập trên nhiều thiết bị chưa trả lời được những câu hỏi sau.
+
+- Lịch sử trò chuyện có được đồng bộ giữa các thiết bị không?
+- Bộ nhớ cá nhân được lưu ở đâu?
+- Ultron có thể truy cập tài liệu trên laptop khi người dùng đang sử dụng điện thoại không?
+- Một yêu cầu cần phê duyệt sẽ được gửi đến thiết bị nào?
+- Nếu người dùng đã xác nhận trên điện thoại, yêu cầu trên laptop sẽ được xử lý như thế nào?
+
+Những vấn đề này còn phụ thuộc vào hai hình thức triển khai mà nhóm đã thống nhất ở [Issue #3](https://github.com/Ultron-HCMUS/project-docs/issues/3#issuecomment-8143624335).
+
+| Hình thức | Nội dung đã thống nhất |
+| --- | --- |
+| **Hình thức 1** | Một máy host chứa toàn bộ công cụ. Thành viên sử dụng Ultron thông qua web hoặc Telegram. |
+| **Hình thức 2** | Backend được triển khai trên máy cá nhân hoặc VPS. Mỗi thành viên cài đặt ứng dụng để gửi yêu cầu đến backend. |
+
+Đối với hình thức 2, nơi thực thi công cụ vẫn là [câu hỏi mở](https://github.com/Ultron-HCMUS/project-docs/pull/6#issuecomment-8179861711).
+
+#### Codex gợi ý — Phương án B
+
+Một tài khoản có thể đăng nhập và sử dụng Ultron trên nhiều thiết bị cùng lúc.
+
+Đây là nhu cầu tương đối tự nhiên đối với một trợ lý AI được sử dụng trong công việc và sinh hoạt hằng ngày.
+
+Trước mắt, nhóm chỉ cần giả định Ultron có khả năng nhận diện cùng một người dùng trên nhiều thiết bị.
+
+Chưa cần mặc định toàn bộ dữ liệu, lịch sử trò chuyện và công cụ đều được đồng bộ hoặc có thể truy cập từ mọi thiết bị.
+
+### Quyết định tại mục 02 ảnh hưởng như thế nào đến từng thành viên?
+
+| Thành viên | Ảnh hưởng |
+| --- | --- |
+| **Vỹ** | Cách đăng ký, đăng nhập, tham gia nhóm, chuyển Workspace và sử dụng Ultron trên nhiều thiết bị. |
+| **Quân** | Cách nhận diện người dùng, xác định quyền hạn, gửi yêu cầu xác nhận và bảo vệ thông tin cá nhân. |
+| **Phú** | Cách xác định người nhận công việc, người thực hiện hành động và cách tiếp tục một công việc khi người dùng thay đổi thiết bị. |
+
+### Tổng hợp đề xuất của Codex tại mục 02
+
+| Vấn đề | Đề xuất |
+| --- | --- |
+| Quản lý tài khoản | Local Account |
+| Số lượng tài khoản | Giả định mỗi người sử dụng một Account trong mỗi Instance |
+| Tham gia Workspace | Một Account có thể tham gia nhiều Workspace |
+| Vai trò và quyền hạn | Có thể khác nhau giữa các Workspace |
+| Sử dụng thiết bị | Một Account có thể sử dụng đồng thời trên nhiều thiết bị |
+
+### Câu hỏi dành cho thành viên
+
+- Ultron có cần xây dựng hệ thống tài khoản toàn cục ngay từ đầu không?
+- Local Account có phù hợp với định hướng phát triển Ultron của nhóm không?
+- Một người có cần nhiều tài khoản trong cùng một Instance không?
+- Một tài khoản có nên tham gia nhiều Workspace không?
+- Việc sử dụng nhiều thiết bị có phải là một giả định cần thiết cho lần nghiên cứu này không?
+- Có vấn đề nào trong mục 02 chưa cần giải quyết ở thời điểm hiện tại không?
+
+<a name="summary"></a>
+
+## Tổng kết — Thống nhất giả định chung
+
+### Sơ đồ tổng hợp mô hình Codex đề xuất
+
+```text
+Ultron Instance
+│
+├── Accounts
+│   ├── Account A ── Laptop, điện thoại
+│   ├── Account B ── Laptop
+│   └── Account C ── Điện thoại
+│
+├── Workspace Gia đình
+│   └── A, C
+│
+└── Workspace Đồ án
+    └── A, B
+```
+
+Trong ví dụ này, A chỉ có một tài khoản và tham gia cả hai nhóm. B chỉ tham gia nhóm đồ án. C chỉ tham gia nhóm gia đình.
+
+### Bảng tổng hợp ý kiến thành viên
+
+| Nội dung | Codex gợi ý | Vỹ | Quân | Phú | Thống nhất |
+| --- | --- | --- | --- | --- | --- |
+| [01. Instance và Workspace](#instance) | B — Nhiều Workspace | — | — | — | — |
+| [2.1. Quản lý Account](#account) | A — Local Account | — | — | — | — |
+| [2.2. Account và Workspace](#membership) | B — Nhiều Workspace | — | — | — | — |
+| [2.3. Account và Device](#device) | B — Nhiều thiết bị | — | — | — | — |
+
+Dấu **—** nghĩa là chưa có ý kiến được ghi nhận hoặc chưa thống nhất. Nếu chọn phương án A ở mục 01, có thể ghi “Không áp dụng” ở mục 2.2.
+
+### Hướng dẫn thảo luận
+
+Mỗi thành viên đọc toàn bộ tài liệu và đưa ra ý kiến cá nhân trên [PR #8](https://github.com/Ultron-HCMUS/project-docs/pull/8).
+
+- Bạn lựa chọn phương án nào ở từng mục? Vì sao?
+- Có phương án nào khác chưa được đề cập không?
+- Có vấn đề nào đang bị phức tạp hóa quá mức không?
+- Những giả định trên đã đủ để bạn bắt đầu nghiên cứu phần cá nhân chưa? Nếu chưa thì còn thiếu gì?
+
+Sau khi cả ba thống nhất, Vỹ sẽ cập nhật lại bảng tổng hợp và sơ đồ tương ứng với kết quả thảo luận.

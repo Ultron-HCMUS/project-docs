@@ -3,141 +3,930 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ultron · Tài khoản và workspace · Ba câu hỏi cho nhóm</title>
+<title>Ultron · Thống nhất giả định chung trước khi nghiên cứu</title>
 <style>
-* { box-sizing: border-box }
-:root { --ink: #162f36; --teal: #006759; --line: #cddad5; --muted: #475d62 }
-html { scroll-padding-top: 20px }
-body { margin: 0; background: #fbfaf5; color: var(--ink); font: 18px/1.62 "Segoe UI", Arial, sans-serif }
-main { width: min(960px, 91%); margin: 0 auto; padding: 32px 0 70px }
-a { color: var(--teal); text-underline-offset: 4px }
-header, nav { display: flex; gap: 12px 22px; flex-wrap: wrap; font-size: 16px; align-items: center }
-header { justify-content: space-between; padding-bottom: 16px; border-bottom: 2px solid var(--ink) }
-header strong, .kicker { letter-spacing: .09em; font-size: 14px; font-weight: 700; color: var(--teal); text-transform: uppercase }
-h1,h2,h3 { line-height: 1.23; margin: 0; text-wrap: balance }
-h1 { font-size: clamp(33px,5.1vw,55px); letter-spacing: -.035em; margin: 36px 0 20px }
-h2 { font-size: clamp(27px,4vw,37px); letter-spacing: -.02em; margin: 8px 0 16px }
-h3 { font-size: 21px; margin: 8px 0 10px }
-p { margin: 12px 0; max-width: 78ch }
-.lead { font-size: clamp(19px,2.3vw,22px) }
-.note { background: #fff0cb; padding: 16px 20px; margin: 24px 0; border-left: 4px solid #b07521 }
-section,footer { margin-top: 36px; padding-top: 34px; border-top: 1px solid var(--line) }
-.options { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; margin: 24px 0 16px }
-.option { border-top: 2px solid #749087; padding-top: 12px }
-.option p { font-size: 17px; color: var(--muted) }
-.three { grid-template-columns: 1fr; gap: 8px }
-.three .option { display: grid; grid-template-columns: 36% 1fr; gap: 24px; border-top: 1px solid var(--line) }
-.three p,.three h3 { margin: 0 0 12px }
-.diagram { display: flex; gap: 10px; align-items: stretch; font-size: 16px; text-align: center; margin: 16px 0 }
-.system { flex: 1; border: 1.5px solid #478477; padding: 12px 8px; background: #e7f3ed; border-radius: 8px }
-.teams { display: flex; gap: 8px; margin-top: 10px }
-.teams span { flex: 1; padding: 8px 2px; background: white; border-radius: 4px; color: #233e48 }
-.suggestion { padding: 16px 20px; background: #e6f2ee; margin: 22px 0 14px }
-.suggestion strong { color: var(--teal) }
-.ask { font-weight: 600; margin: 18px 0 0 }
-footer h2 { font-size: 28px }
-li { margin: 8px 0 }
-@media(max-width: 720px) {
-  body { font-size: 17px }
-  main { padding-top: 18px }
-  .options,.three .option { grid-template-columns: 1fr; gap: 12px }
-  .three .option { display: block }
-  .diagram { font-size: 15px }
-  .suggestion,.note { padding: 12px 15px }
+*{box-sizing:border-box}
+:root{--ink:#162f33;--soft:#4b6064;--muted:#526668;--green:#126359;--line:#d8e1dd;--paper:#fffefa;--bar:67px;--gap:17px}
+html{scroll-padding-top:calc(var(--bar) + 23px)}
+body{margin:0;background:var(--paper);font:18px/1.66 "Segoe UI",Arial,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:.21em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #d58b2b;outline-offset:4px}
+.icon{width:20px;height:20px;flex:none;vertical-align:middle}
+.skip{position:fixed;top:-10em;z-index:6;background:white;padding:10px}
+.skip:focus{top:0}
+header{position:sticky;top:0;background:var(--paper);border-bottom:1px solid var(--line);z-index:4}
+.meter{background:#228470;width:100%;height:3px;position:absolute;bottom:-2px;transform:scaleX(0);transform-origin:left}
+.bar,.page{margin:auto;width:min(1216px,92%)}
+.bar,.brand,.actions,button,.pr,.by,.siderefs a,.status,footer{display:flex;align-items:center}
+.bar{height:var(--bar);font-size:15px}
+.brand{font-size:23px;letter-spacing:-.045em;font-weight:750;gap:10px;color:var(--ink);text-decoration:none}
+.version{margin-left:22px;padding-left:22px;border-left:1px solid #bdccc6;color:var(--soft)}
+.actions{margin-left:auto;gap:24px}
+button,.pr{gap:8px;font:inherit;color:var(--ink);font-weight:600;border:0;background:none;padding:7px 0;cursor:pointer}
+button:hover{color:var(--green)}
+.pr{background:#134e48;padding:8px 16px;border-radius:7px;color:#fff;text-decoration:none}
+.pr:hover{background:#0a3933}
+.pr .icon,.siderefs .icon,footer .icon{width:16px;height:16px}
+.page{display:grid;grid-template-columns:250px minmax(0,840px);gap:clamp(32px,5.7vw,90px);align-items:start;padding:50px 0 64px}
+aside{position:sticky;top:calc(var(--bar) + 42px);max-height:calc(100vh - var(--bar) - 58px);overflow:auto;padding:0 18px 0 0;font-size:15px}
+.sidehead,.status,.story h3{font-size:13px;text-transform:uppercase;font-weight:700;letter-spacing:.1em;color:var(--green)}
+.sidehead{margin:3px 0 14px 12px;color:var(--muted)}
+nav a{display:flex;align-items:baseline;color:var(--soft);text-decoration:none;padding:10px 10px 10px 13px;border-radius:5px;line-height:1.4;gap:7px;margin:3px 0;font-weight:600}
+nav b{font-size:14px;min-width:22px;color:var(--green);font-variant-numeric:tabular-nums}
+nav a.sub{margin-left:12px;border-left:1px solid var(--line);border-radius:0 5px 5px 0;font-weight:400}
+nav .sub b{min-width:25px;font-weight:600}
+nav a[aria-current],nav a:hover{color:#054d44;background:#e3f1e9}
+nav a[aria-current]{box-shadow:inset 3px 0 var(--green);font-weight:700}
+.siderefs{border-top:1px solid var(--line);padding:13px 0 0 13px;margin:22px 0 0}
+.siderefs a{gap:6px;margin:9px 0;text-decoration:none;font-size:14px}
+.siderefs a:hover{text-decoration:underline}
+#menu{display:none}
+main{min-width:0}
+.status{gap:9px}
+.status i{width:9px;height:9px;background:#d08b23;border-radius:50%}
+h1,h2,h3{margin:0;line-height:1.25;text-wrap:balance;letter-spacing:-.026em}
+h1{font-size:clamp(38px,3.8vw,53px);margin:13px 0 20px;letter-spacing:-.042em;line-height:1.16}
+.by{gap:6px 14px;flex-wrap:wrap;color:var(--soft);font-size:16px;border-bottom:1px solid var(--line);padding-bottom:27px}
+.by span:before{content:"·";margin-right:14px}
+h2{font-size:clamp(32px,3.3vw,41px)}
+h2 span{display:block;color:var(--green);font-size:22px;letter-spacing:.01em;margin-bottom:10px;font-weight:650;font-variant-numeric:tabular-nums}
+.part h2{font-size:33px}
+.purpose,h3{font-size:24px;letter-spacing:-.018em;line-height:1.36;margin-bottom:16px}
+.purpose{margin-top:30px}
+p{margin:0 0 13px;max-width:76ch}
+li{padding-left:4px;margin:7px 0;max-width:75ch}
+ul{padding-left:23px;margin:12px 0 18px}
+li::marker{color:var(--green)}
+p:last-child,li:last-child,ul:last-child{margin-bottom:0}
+#start blockquote,.condition{margin:26px 0;padding:20px 26px;border-left:4px solid #ce8b23;background:#fff4db;border-radius:0 10px 10px 0}
+#start blockquote p{font-size:17px;margin-bottom:9px}
+#start blockquote p:first-child{font-size:19px;color:#765111}
+#start blockquote p:last-child{margin:0}
+section{margin-top:62px;border-top:2px solid var(--green);padding-top:32px}
+.part{border-top:1px solid #a0bab2}
+.block{margin-top:35px}
+.jump{display:inline-block;font-size:15px;margin-top:12px}
+.story h3{margin-bottom:10px}
+.story p:last-child:has(>strong:only-child){font-size:21px;font-weight:600;line-height:1.45;color:#134f49;margin-top:17px}
+.option{border-top:1px solid var(--line);padding-top:28px}
+.option h3 span{display:block;font-size:15px;letter-spacing:.02em;color:var(--green);margin-bottom:6px}
+blockquote{margin:20px 0;padding:12px 22px;border-left:3px solid var(--green);background:#eef4f1;border-radius:0 6px 6px 0;font-size:20px}
+.advice{background:#e9f4ee;border-left:4px solid #24775f;padding:23px 26px;border-radius:0 10px 10px 0}
+.advice h3{font-size:20px;color:#115649;margin-bottom:9px}
+.advice p:first-of-type{font-weight:600}
+.questions h3{color:var(--green)}
+.questions li{list-style:none;border-top:1px solid var(--line);position:relative;padding:11px 0 11px 42px;margin:0;counter-increment:list}
+.questions ul{padding:0;counter-reset:list}
+.questions li:before{content:counter(list,decimal-leading-zero);font-size:15px;position:absolute;left:0;color:var(--green);font-weight:650;top:14px}
+footer{margin-top:42px;justify-content:space-between;border-top:1px solid var(--line);padding-top:26px;font-size:16px}
+.matrix{margin:18px 0 22px;border:1px solid #ccdad6;border-radius:10px;overflow:hidden}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:16px;line-height:1.52}
+th,td{padding:13px 14px;text-align:left;vertical-align:top;border-left:1px solid var(--line);overflow-wrap:break-word}
+tr>*:first-child{border-left:0}
+thead th{background:#174f49;color:white;font-weight:600;border-color:#48716c}
+tbody th{font-weight:600}
+tbody tr:nth-child(even){background:#f1f6f3}
+tbody tr+tr{border-top:1px solid var(--line)}
+tbody tr:hover{background:#e7f3e9}
+.cols2 th:first-child,.cols3 th:first-child{width:26%}
+.terms.cols3 th:first-child{width:19%}
+.terms.cols3 th:nth-child(2){width:48%}
+.cols6 th:first-child{width:28%}
+.cols6 th:nth-child(2){width:25%}
+.cols6 th:last-child{width:17%}
+.cols6 tr>:nth-child(n+3){text-align:center;padding-inline:5px}
+figure{--wire:#739e94;margin:23px 0 25px;background:#f1f6f3;border:1px solid #dae7e1;border-radius:12px;padding:25px;font-size:16px;line-height:1.35}
+.stack{display:flex;align-items:center;flex-direction:column;width:100%}
+.node{display:flex;align-items:center;justify-content:center;text-align:center;gap:9px;padding:12px 14px;border:1px solid #b6cfc5;border-radius:8px;background:white;max-width:100%;min-height:50px;position:relative;color:#1b5249}
+.node b{font-weight:650;display:block}
+.node small{font-size:14px;display:block;margin-top:3px;font-weight:400;color:var(--soft)}
+.node.server{background:#194d48;color:white;border-color:#194d48}
+.node.id{background:#f2f5ff;border-color:#bdcbe6;color:#294877}
+.node.user{border-radius:26px}
+.fork{display:grid;width:100%;padding-top:var(--gap);position:relative}
+.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.twig{position:relative;display:flex;justify-content:center;align-items:stretch;padding:var(--gap) 9px 0}
+.twig>.node,.twig>.stack>.node{width:100%}
+.twig>.stack{justify-content:flex-start}
+.stack>.node+.node{margin-top:var(--gap)}
+.fork:before,.twig:before,.stack>.node+.node:before{content:"";top:0;left:50%;height:var(--gap);position:absolute;border-left:1.5px solid var(--wire)}
+.stack>.node+.node:before{top:calc(-1 * var(--gap) - 1px)}
+.twig:after{content:"";position:absolute;top:0;left:0;right:0;border-top:1.5px solid var(--wire)}
+.twig:first-child:after{left:50%}
+.twig:last-child:after{right:50%}
+#summary .twig .node+.node:before{display:none}
+#summary .twig .node+.node{margin-top:7px}
+#summary .twig .node.user{border-radius:8px}
+#summary .twig:last-child .node{flex:1}
+@media screen and (max-width:1100px){
+.page{grid-template-columns:220px minmax(0,1fr);gap:28px}
+aside{padding-right:0}
+body{font-size:17px}
+table{font-size:15px}
+th,td{padding:11px 10px}
+figure{padding:20px 10px}
+.node{font-size:15px;padding:10px;gap:6px}
 }
-@media print {
-  body { background: white; font-size: 12pt }
-  main { width: 100%; padding: 0 }
-  nav { display: none }
-  section { break-before: page; margin: 0 }
-  .option, .suggestion, .ask { break-inside: avoid }
+@media screen and (max-width:940px){
+.page{display:block;max-width:800px;padding-top:32px}
+#menu{display:flex;margin-left:24px}
+.version{display:none}
+aside{display:none;background:var(--paper);position:fixed;inset:var(--bar) 0 auto 0;padding:20px 5% 24px;box-shadow:0 15px 24px #142d3822;z-index:3;max-height:calc(100dvh - var(--bar));border-bottom:1px solid var(--line)}
+aside.open{display:block}
+}
+@media screen and (max-width:720px){
+:root{--bar:58px}
+.page,.bar{width:91%}
+.page{padding:28px 0 40px}
+.bar{font-size:14px}
+.brand{gap:6px;font-size:20px}
+.brand svg{width:26px;height:26px}
+.actions{gap:16px}
+#menu{margin-left:18px;gap:5px}
+#print span{display:none}
+.pr{padding:6px 10px;gap:3px}
+h1{font-size:clamp(30px,7.8vw,40px)}
+h2,.part h2{font-size:27px}
+h2 span{font-size:19px}
+h3,.purpose{font-size:21px}
+.by{font-size:14px;gap:4px 8px;padding-bottom:21px}
+.by span:before{margin-right:8px}
+#start blockquote,.advice,.condition{padding:16px 17px}
+#start blockquote p{font-size:16px}
+section{margin-top:42px;padding-top:22px}
+.block{margin-top:27px}
+.node{flex-direction:column;padding:10px 6px;gap:4px}
+.node small{font-size:13px}
+.twig{padding-inline:4px}
+figure{margin:18px 0;padding:17px 8px}
+.node.user{border-radius:9px}
+.matrix{border:0;border-radius:0}
+table,tbody,tr,td,tbody th{display:block}
+thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+tbody tr{border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:0 0 12px}
+table th:first-child{width:100%!important}
+tbody th{background:#e1eee8;padding:10px 13px;color:#164e43}
+table tbody tr td,table.cols6 tbody tr td:nth-child(n+3){text-align:left;padding:9px 13px;background:white;border:0;border-top:1px solid #e8eeeb;display:grid;grid-template-columns:minmax(0,40%) minmax(0,1fr);gap:10px}
+td:before{content:attr(data-title);color:var(--muted);font-weight:600;font-size:14px}
+footer{font-size:15px}
+}
+@media screen and (max-width:540px){
+.n3{display:flex;flex-direction:column;padding:var(--gap) 3px 0 18px}
+.n3 .twig{padding:6px 0 6px 10px}
+.n3 .twig:before{left:0;height:100%}
+.n3 .twig:last-child:before{height:50%}
+.n3 .twig:after,.n3 .twig:first-child:after,.n3 .twig:last-child:after{left:0;right:auto;top:50%;width:10px}
+.n3:after{content:"";position:absolute;top:var(--gap);left:18px;right:50%;border-top:1.5px solid var(--wire)}
+.n3 .node,.stack>.node{flex-direction:row;padding:9px 10px}
+.n3 .twig>.stack{flex-direction:row;align-items:stretch;gap:8px}
+.n3 .twig>.stack>.node{width:50%;margin-top:0;flex-direction:column;font-size:14px}
+.n3 .twig>.stack>.node+.node:before{width:8px;height:0;left:-9px;top:50%;border-top:1px solid var(--wire)}
+.n2 .stack .node{flex-direction:column;padding-inline:4px;font-size:14px}
+.by span:last-child{width:100%}
+.by span:last-child:before{content:none}
+}
+@media screen and (max-width:380px){
+.bar{font-size:13px}
+.brand{font-size:17px}
+.actions{gap:10px}
+#menu{margin-left:12px}
+.pr{padding:6px 8px}
+.pr .icon{display:none}
+}
+@page{size:A4;margin:16mm}
+@media print{
+:root{--gap:12px}
+body{background:white;font-size:11pt;line-height:1.45}
+header,aside,.skip,footer,.jump{display:none!important}
+.page{display:block;width:100%;padding:0}
+h1{font-size:27pt}
+h2,.part h2{font-size:21pt}
+h3,.purpose{font-size:14pt}
+h1,h2,h3{break-after:avoid}
+section{break-before:page;margin:0;padding-top:14px}
+.block{margin-top:17px}
+.option,.advice,figure,li,tr,blockquote,.questions{break-inside:avoid}
+thead th{background:#e5efe9;color:#163631}
+table{font-size:10pt}
+th,td{padding:6px 9px}
+figure{font-size:10pt;padding:14px}
+.matrix{overflow:visible}
+.node.server{color:#163631;background:white}
+a{color:inherit}
+}
+@media print{
+ .block{margin-top:14px}
+ .option{padding-top:14px}
+ p{margin:0 0 8px}
+ .matrix,figure{margin:12px 0 14px;break-inside:avoid}
+ figure{padding:10px}
+ .node{padding:6px 8px;min-height:31px;font-size:10pt}
+ .node small{font-size:9pt}
+ .node .icon{width:15px;height:15px}
+ h2 span{margin-bottom:5px;font-size:13pt}
+ h2,.part h2{font-size:18pt}
+ h3,.purpose{margin-bottom:9px}
+ li{margin:3px 0}
+ .advice,.condition{padding:11px 15px}
+ .questions li{padding:6px 0 6px 32px}
+ .questions li:before{top:7px;font-size:10pt}
+ .questions ul{margin:6px 0}
+ .advice h3{font-size:13pt}
+ .story p:last-child:has(>strong:only-child){font-size:12pt}
+ table{font-size:9.5pt;line-height:1.34}
+ th,td{padding:6px}
+ #summary .node{min-height:29px;padding:5px}
+ #summary .node small{margin:0}
+ #summary .block{margin-top:10px}
+ #summary figure{margin:10px 0}
+ #summary .questions li{padding:3px 0 3px 32px}
+ #summary .questions li:before{top:3px}
 }
 </style>
 </head>
 <body>
-<main>
-<header><strong>Ultron / Nhóm nghiên cứu sản phẩm</strong><a href="https://github.com/Ultron-HCMUS/project-docs/issues/7">Issue #7 · Đang thảo luận</a></header>
-<h1>Một người, hai nhóm. Ultron sẽ giúp A làm việc với từng nhóm thế nào?</h1>
-<p class="lead">Vỹ, Quân và Phú thử theo chân A và B từ lúc tham gia nhóm đến khi hẹn lịch họp. Mục tiêu là tìm ra vài điều cả ba cần hiểu giống nhau để viết phần của mình.</p>
-<aside class="note"><strong>Đây chỉ là gợi ý của Codex.</strong> Vỹ, Quân và Phú chưa xác nhận phương án nào. Cả ba hãy đọc, nêu ý kiến riêng trên PR và giải thích vì sao mình đồng ý hoặc muốn sửa. Nếu thấy câu nào chưa cần bàn, cứ đề xuất bỏ.</aside>
-<nav aria-label="Mục lục">
-  <a href="#q1">01 · Hai nhóm</a>
-  <a href="#q2">02 · Tài khoản và thiết bị</a>
-  <a href="#q3">03 · Xếp lịch họp</a>
-  <a href="#end">Ví dụ chung</a>
+<a class="skip" href="#start">Đọc nội dung</a>
+<header><div class="bar">
+<a class="brand" href="#start"><svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#124e48"/><path fill="none" stroke="#fffdf7" stroke-linecap="round" stroke-width="3" d="M8 8v9a8 8 0 0 0 16 0V8"/><path stroke-linecap="round" stroke="#cce887" stroke-width="3" d="M15.9 8v8"/></svg>Ultron</a>
+<span class="version">Tài liệu thảo luận</span>
+<button id="menu" aria-expanded="false" aria-controls="side"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg> Mục lục</button>
+<div class="actions"><button id="print" aria-label="In tài liệu"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8V3h12v5M5 17H2V8h20v9h-3M17 11h1"/><rect x="6" y="14" width="12" height="7"/></svg><span>In tài liệu</span></button><a class="pr" href="https://github.com/Ultron-HCMUS/project-docs/pull/8">PR #8 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
+</div><div class="meter"></div></header>
+<div class="page">
+<aside id="side">
+<nav aria-label="Mục lục"><div class="sidehead">Mục lục</div>
+<a href="#start" class="">Mở đầu</a>
+<a href="#instance" class="mainlink"><b>01</b>Instance và Workspace</a>
+<a href="#user" class="mainlink"><b>02</b>Người dùng và thiết bị</a>
+<a href="#account" class="sub"><b>2.1</b>Quản lý tài khoản</a>
+<a href="#membership" class="sub"><b>2.2</b>Tham gia nhiều nhóm</a>
+<a href="#device" class="sub"><b>2.3</b>Dùng nhiều thiết bị</a>
+<a href="#summary" class="">Tổng kết và xác nhận</a>
 </nav>
-<section id="q1">
-  <div class="kicker">01 / Hai nhóm</div>
-  <h2>Muốn dùng Ultron cho hai nhóm, A có cần cài hai lần?</h2>
-  <p class="lead">A đã cài Ultron cho gia đình. Bây giờ A muốn mời B vào làm đồ án. Cả hai muốn xem công việc của nhóm mà không lẫn với lịch sinh hoạt gia đình.</p>
-  <p>Một <strong>Instance</strong> là một hệ thống Ultron chạy độc lập. <strong>Workspace</strong> là nơi một nhóm quản lý thành viên, công việc và thông tin chung. Tạo thêm một nhóm có nhất thiết phải chạy thêm một hệ thống?</p>
-  <div class="options">
-    <div class="option">
-      <h3>Cách 1 · Mỗi nhóm dùng một bản Ultron riêng</h3>
-      <div class="diagram"><div class="system"><b>Ultron 1</b><div class="teams"><span>Gia đình</span></div></div><div class="system"><b>Ultron 2</b><div class="teams"><span>Đồ án</span></div></div></div>
-      <p>A triển khai thêm một bản cho nhóm đồ án. Hai nhóm có thể vận hành độc lập, nhưng A phải cấu hình và cập nhật từng bản.</p>
-    </div>
-    <div class="option">
-      <h3>Cách 2 · Một bản Ultron có nhiều workspace</h3>
-      <div class="diagram"><div class="system"><b>Một hệ thống Ultron</b><div class="teams"><span>Gia đình</span><span>Đồ án</span></div></div></div>
-      <p>A tạo thêm workspace Đồ án rồi mời B vào đó. A chỉ quản lý một bản Ultron, nhưng hệ thống phải tách được dữ liệu và quyền của từng nhóm.</p>
-    </div>
-  </div>
-  <div class="suggestion"><strong>Codex gợi ý</strong> · Thử cách 2 để A chỉ cần cài một lần. Giả sử A và B cùng hỏi “Nhóm mình tuần này có việc gì?”. Cả hai đang xem nhóm Đồ án nên Ultron chỉ lấy việc của nhóm đó.</div>
-  <p class="ask">Nếu chỉ xét nhóm đồ án, Quân hoặc Phú có gặp bước nào buộc phải biết A còn tham gia nhóm khác không?</p>
+<div class="siderefs">
+<a href="https://github.com/Ultron-HCMUS/project-docs/issues/7">Issue #7 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+<a href="https://github.com/Ultron-HCMUS/project-docs/issues/5#issuecomment-8179870246">Phân công ở Issue #5 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+</div>
+</aside>
+<main>
+<div id="start">
+<div class="status"><i></i> Đang thảo luận</div>
+<h1>Thống nhất giả định chung trước khi nghiên cứu</h1>
+<div class="by"><b>Vỹ, Quân, Phú</b><span>2 mục</span><span>4 câu hỏi cần lựa chọn</span></div>
+<h2 class="purpose">Mục đích của tài liệu</h2>
+<p>Trước khi bắt đầu nghiên cứu phần cá nhân, cả ba thành viên cần có một cách hình dung tương đối thống nhất về Ultron.</p>
+<p>Ví dụ, nếu Vỹ đang nghiên cứu theo hướng một Ultron phục vụ nhiều tập thể, trong khi Quân và Phú lại hình dung mỗi tập thể sử dụng một Ultron độc lập, kết quả nghiên cứu có thể thiếu nhất quán khi tổng hợp.</p>
+<p>Tài liệu này được xây dựng nhằm giải quyết vấn đề đó.</p>
+<blockquote>
+<p><strong>Lưu ý về nội dung</strong></p>
+<p>Các khái niệm, phương án, phân tích và đề xuất dưới đây do Codex gợi ý trong quá trình brainstorm cùng Vỹ.</p>
+<p>Vỹ cũng chưa mặc định đồng ý với các đề xuất này.</p>
+<p>Cả ba thành viên cần trực tiếp đọc, đánh giá và đưa ra quan điểm cá nhân. Nếu đồng ý, hãy giải thích lý do. Nếu chưa đồng ý, hãy chỉ ra vấn đề hoặc đề xuất phương án khác.</p>
+<p>Mọi người hoàn toàn có thể phản biện ngay cả câu hỏi được đặt ra nếu cảm thấy chưa cần thiết hoặc đang phức tạp hóa bài toán.</p>
+</blockquote>
+<p>Những đề xuất dưới đây đều là <strong>giả định tạm phục vụ việc nghiên cứu tuần này</strong>. Các quyết định chính thức sẽ được thảo luận trong buổi họp Chủ nhật.</p>
+
+</div>
+<section id="instance" class="chapter">
+<h2><span>01</span>Một Ultron Instance có thể phục vụ bao nhiêu Workspace?</h2><a class="jump" href="#compare-instance">Đến bảng so sánh ↓</a>
+<div class="block story"><h3>Bối cảnh</h3><p>Quay lại ví dụ ban đầu của thầy. Thầy tải Ultron về, cài đặt trên máy bàn và cho 7 thành viên trong gia đình cùng sử dụng.</p>
+<p>Sau một thời gian, thầy muốn sử dụng Ultron cho cả nhóm nghiên cứu và nhóm sinh viên mà thầy đang hướng dẫn.</p>
+<p><strong>Lúc này, thầy có cần cài thêm Ultron không?</strong></p>
+</div>
+<div class="block plain"><h3>Làm rõ khái niệm</h3><div class="matrix"><table class="cols2 terms">
+<thead>
+<tr>
+<th scope="col">Khái niệm</th>
+<th scope="col">Ý nghĩa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row"><strong>Ultron Instance</strong></th>
+<td data-title="Ý nghĩa">Một hệ thống Ultron được cài đặt, cấu hình và vận hành độc lập.</td>
+</tr>
+<tr>
+<th scope="row"><strong>Workspace</strong></th>
+<td data-title="Ý nghĩa">Không gian làm việc của một tập thể, có danh sách thành viên, công việc, tài liệu và ngữ cảnh chung.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Workspace hiện là một khái niệm được đề xuất trong quá trình nghiên cứu. Việc Ultron có thực sự cần Workspace hay không cũng là một vấn đề cần thảo luận.</p>
+</div>
+<div class="block option"><h3><span>Phương án A</span> Một Instance chỉ phục vụ một Workspace</h3><figure aria-label="Ba nhóm dùng ba bản Ultron"><div class="stack"><div class="node pc"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4M7 21h10"/></svg><div><b>Máy tính của thầy</b></div></div><div class="fork n3"><div class="twig"><div class="stack"><div class="node server"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h1m-1 11h1"/></svg><div><b>Ultron Instance 01</b></div></div><div class="node team"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 6 0 0 1 14 0M16 5a3 3 0 1 1 0 6m2 3q4 1 4 6"/></svg><div><b>Gia đình</b></div></div></div></div><div class="twig"><div class="stack"><div class="node server"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h1m-1 11h1"/></svg><div><b>Ultron Instance 02</b></div></div><div class="node team"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 6 0 0 1 14 0M16 5a3 3 0 1 1 0 6m2 3q4 1 4 6"/></svg><div><b>Nhóm nghiên cứu</b></div></div></div></div><div class="twig"><div class="stack"><div class="node server"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h1m-1 11h1"/></svg><div><b>Ultron Instance 03</b></div></div><div class="node team"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 6 0 0 1 14 0M16 5a3 3 0 1 1 0 6m2 3q4 1 4 6"/></svg><div><b>Nhóm đồ án tốt nghiệp</b></div></div></div></div></div></div></figure>
+<p>Mỗi khi muốn phục vụ một tập thể mới, thầy cần triển khai thêm một Ultron Instance.</p>
+<p>Mỗi Instance có thể có tài khoản, cấu hình, công cụ và dữ liệu độc lập.</p>
+<p>Với phương án này, nhóm thậm chí có thể cân nhắc bỏ khái niệm Workspace khỏi hệ thống nếu chưa có nhu cầu quản lý nhiều tập thể trong cùng một Instance.</p>
+</div>
+<div class="block option"><h3><span>Phương án B</span> Một Instance có thể phục vụ nhiều Workspace</h3><figure aria-label="Ba nhóm dùng chung một bản Ultron"><div class="stack"><div class="node pc"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4M7 21h10"/></svg><div><b>Máy tính của thầy</b></div></div><div class="node server"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h1m-1 11h1"/></svg><div><b>Ultron Instance</b></div></div><div class="fork n3"><div class="twig"><div class="node team"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 6 0 0 1 14 0M16 5a3 3 0 1 1 0 6m2 3q4 1 4 6"/></svg><div><b>Workspace Gia đình</b><small>7 thành viên</small></div></div></div><div class="twig"><div class="node team"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 6 0 0 1 14 0M16 5a3 3 0 1 1 0 6m2 3q4 1 4 6"/></svg><div><b>Workspace Nhóm nghiên cứu</b><small>4 thành viên</small></div></div></div><div class="twig"><div class="node team"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 6 0 0 1 14 0M16 5a3 3 0 1 1 0 6m2 3q4 1 4 6"/></svg><div><b>Workspace Đồ án tốt nghiệp</b><small>6 thành viên</small></div></div></div></div></div></figure>
+<p>Thầy chỉ cần triển khai Ultron một lần.</p>
+<p>Khi muốn sử dụng Ultron cho một tập thể mới, thầy tạo thêm Workspace và mời các thành viên tương ứng tham gia.</p>
+<p>Mỗi Workspace có danh sách thành viên, công việc, tài liệu và ngữ cảnh chung riêng.</p>
+</div>
+<div class="block plain" id="compare-instance"><h3>So sánh và trade-off</h3><div class="matrix"><table class="cols3">
+<thead>
+<tr>
+<th scope="col">Tiêu chí</th>
+<th scope="col">A — Một Instance, một Workspace</th>
+<th scope="col">B — Một Instance, nhiều Workspace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Khi có thêm tập thể</th>
+<td data-title="A — Một Instance, một Workspace">Triển khai thêm Instance</td>
+<td data-title="B — Một Instance, nhiều Workspace">Tạo thêm Workspace</td>
+</tr>
+<tr>
+<th scope="row">Quản lý hệ thống</th>
+<td data-title="A — Một Instance, một Workspace">Quản lý từng Instance</td>
+<td data-title="B — Một Instance, nhiều Workspace">Quản lý tập trung</td>
+</tr>
+<tr>
+<th scope="row">Cập nhật phiên bản</th>
+<td data-title="A — Một Instance, một Workspace">Cập nhật từng Instance</td>
+<td data-title="B — Một Instance, nhiều Workspace">Cập nhật một Instance</td>
+</tr>
+<tr>
+<th scope="row">Cách ly dữ liệu</th>
+<td data-title="A — Một Instance, một Workspace">Dễ thực hiện hơn</td>
+<td data-title="B — Một Instance, nhiều Workspace">Cần thiết kế cơ chế cách ly</td>
+</tr>
+<tr>
+<th scope="row">Cấu hình công cụ</th>
+<td data-title="A — Một Instance, một Workspace">Độc lập theo Instance</td>
+<td data-title="B — Một Instance, nhiều Workspace">Cần xác định phạm vi dùng chung và riêng</td>
+</tr>
+<tr>
+<th scope="row">Phân quyền</th>
+<td data-title="A — Một Instance, một Workspace">Đơn giản hơn</td>
+<td data-title="B — Một Instance, nhiều Workspace">Phải xét quyền theo Workspace</td>
+</tr>
+<tr>
+<th scope="row">Khi hệ thống gặp sự cố</th>
+<td data-title="A — Một Instance, một Workspace">Có thể giới hạn trong một Instance</td>
+<td data-title="B — Một Instance, nhiều Workspace">Có thể ảnh hưởng nhiều Workspace</td>
+</tr>
+<tr>
+<th scope="row">Độ phức tạp khi phát triển</th>
+<td data-title="A — Một Instance, một Workspace">Thấp hơn</td>
+<td data-title="B — Một Instance, nhiều Workspace">Cao hơn</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="block plain"><h3>Quyết định này ảnh hưởng như thế nào đến từng thành viên?</h3><div class="matrix"><table class="cols2">
+<thead>
+<tr>
+<th scope="col">Thành viên</th>
+<th scope="col">Ảnh hưởng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Vỹ</th>
+<td data-title="Ảnh hưởng">Cách khởi tạo Ultron, tạo nhóm, quản lý tài khoản và mời thành viên.</td>
+</tr>
+<tr>
+<th scope="row">Quân</th>
+<td data-title="Ảnh hưởng">Cách phân biệt ngữ cảnh, quyền truy cập và thông tin giữa các tập thể.</td>
+</tr>
+<tr>
+<th scope="row">Phú</th>
+<td data-title="Ảnh hưởng">Cách xác định tập thể mà Ultron đang hỗ trợ khi tiếp nhận một yêu cầu.</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="block advice"><h3>Codex gợi ý — Phương án B</h3><p>Một Instance có thể phục vụ nhiều Workspace.</p>
+<p>Phương án này cho phép người dùng mở rộng phạm vi sử dụng Ultron mà không cần triển khai thêm hệ thống.</p>
+<p>Tuy nhiên, việc hỗ trợ nhiều Workspace sẽ làm phát sinh thêm các bài toán về phân quyền, cách ly dữ liệu, quản lý công cụ và xác định ngữ cảnh.</p>
+<p>Nhóm cần cân nhắc liệu những lợi ích trên có đủ lớn để đánh đổi phần phức tạp phát sinh hay không.</p>
+</div>
+<div class="block questions"><h3>Câu hỏi dành cho thành viên</h3><ul>
+<li>Ultron có thực sự cần khái niệm Workspace không?</li>
+<li>Nếu có, một Instance nên hỗ trợ một hay nhiều Workspace?</li>
+<li>Việc hỗ trợ nhiều Workspace có đang làm phức tạp hóa bài toán quá sớm không?</li>
+<li>Với phạm vi nghiên cứu tuần này, có cần giả định Ultron hỗ trợ nhiều Workspace không?</li>
+</ul>
+</div>
 </section>
-<section id="q2">
-  <div class="kicker">02 / Tài khoản và thiết bị</div>
-  <h2>Khi nào A cần tài khoản mới?</h2>
-  <p class="lead">Buổi sáng A dùng laptop. Buổi chiều A mở Ultron trên điện thoại. Hôm sau, B mời A vào một hệ thống Ultron khác do B tự cài.</p>
-  <p><strong>Tài khoản</strong> giúp Ultron nhận ra ai đang gửi yêu cầu. <strong>Thiết bị</strong> là máy người đó dùng để truy cập. Đổi điện thoại và chuyển sang một hệ thống khác là hai việc riêng.</p>
-  <div class="options">
-    <div class="option">
-      <h3>Cách 1 · Mỗi hệ thống quản lý tài khoản riêng</h3>
-      <p>A dùng lại tài khoản khi vào workspace khác trên cùng hệ thống. Khi sang hệ thống của B, A cần tài khoản ở đó. Từng hệ thống tự quản lý được người dùng, nhưng A có thể phải quản lý nhiều tài khoản.</p>
-    </div>
-    <div class="option">
-      <h3>Cách 2 · Dùng chung một tài khoản ở nhiều hệ thống</h3>
-      <p>A đăng nhập qua một dịch vụ danh tính mà cả hai hệ thống cùng chấp nhận. A đỡ phải tạo tài khoản mới. Mỗi hệ thống vẫn cần kiểm tra xem A đã được mời vào nhóm nào.</p>
-    </div>
-  </div>
-  <p><strong>Còn khi đổi máy?</strong> Có thể chỉ cho dùng một máy tại một thời điểm, hoặc cho phép nhiều máy cùng đăng nhập. Cách thứ hai tiện cho A hơn, nhưng A cần biết mình đã đăng nhập ở đâu và có thể đăng xuất máy cũ.</p>
-  <div class="suggestion"><strong>Codex gợi ý</strong> · Thử cách 1 để từng nhóm có thể tự vận hành Ultron. Trong cùng một hệ thống, A dùng một tài khoản trên cả laptop lẫn điện thoại. B có tài khoản riêng. Chưa cần giả định rằng mọi cuộc trò chuyện và công cụ đều có sẵn trên cả hai máy.</div>
-  <p class="ask">Nếu A nhận lời mời trên laptop rồi phản hồi bằng điện thoại, phần của hai bạn có cần biết thêm gì ngoài việc Ultron nhận ra đúng A không?</p>
+<section id="user" class="chapter">
+<h2><span>02</span>Người dùng, tài khoản và thiết bị được tổ chức như thế nào?</h2>
+<div class="block story"><h3>Bối cảnh</h3><p>Tiếp tục với ví dụ ở mục 01, giả sử thầy đã triển khai thành công Ultron trên máy tính cá nhân và mời Vỹ tham gia để phục vụ đồ án tốt nghiệp.</p>
+<p>Trong khi đó, Vỹ cũng đã tự triển khai một Ultron khác tại nhà để gia đình mình sử dụng.</p>
+<p>Lúc này, một số câu hỏi bắt đầu xuất hiện.</p>
+<ul>
+<li>Vỹ có cần tạo thêm tài khoản khi tham gia Ultron của thầy không?</li>
+<li>Nếu sử dụng cùng một tài khoản, Ultron của thầy có biết những thông tin mà Vỹ đã trao đổi với Ultron ở nhà không?</li>
+<li>Nếu thầy tạo thêm một Workspace cho nhóm nghiên cứu, Vỹ có cần đăng ký lại tài khoản để tham gia không?</li>
+<li>Vỹ có thể sử dụng Ultron trên laptop, điện thoại và máy tính bàn cùng lúc không?</li>
+</ul>
+<p>Để trả lời những câu hỏi này, trước tiên cần làm rõ mối quan hệ giữa người dùng, tài khoản và thiết bị.</p>
+</div>
+<div class="block plain"><h3>Làm rõ khái niệm</h3><div class="matrix"><table class="cols3 terms">
+<thead>
+<tr>
+<th scope="col">Khái niệm</th>
+<th scope="col">Ý nghĩa</th>
+<th scope="col">Ví dụ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row"><strong>User</strong></th>
+<td data-title="Ý nghĩa">Người thực sự sử dụng Ultron.</td>
+<td data-title="Ví dụ">Vỹ, Quân, Phú.</td>
+</tr>
+<tr>
+<th scope="row"><strong>Account</strong></th>
+<td data-title="Ý nghĩa">Tài khoản giúp hệ thống nhận diện một người dùng và quản lý thông tin liên quan đến người đó.</td>
+<td data-title="Ví dụ">Tài khoản của Vỹ trên Ultron.</td>
+</tr>
+<tr>
+<th scope="row"><strong>Device</strong></th>
+<td data-title="Ý nghĩa">Thiết bị mà người dùng sử dụng để truy cập Ultron.</td>
+<td data-title="Ví dụ">Laptop, điện thoại, máy tính bàn.</td>
+</tr>
+<tr>
+<th scope="row"><strong>Instance</strong></th>
+<td data-title="Ý nghĩa">Một hệ thống Ultron được triển khai và vận hành độc lập.</td>
+<td data-title="Ví dụ">Ultron do thầy cài đặt.</td>
+</tr>
+<tr>
+<th scope="row"><strong>Workspace</strong></th>
+<td data-title="Ý nghĩa">Không gian làm việc của một tập thể.</td>
+<td data-title="Ví dụ">Nhóm đồ án tốt nghiệp.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Một User có thể sở hữu nhiều Account. Một Account cũng có thể được sử dụng trên nhiều Device.</p>
+<p>Việc Ultron có cho phép những điều này hay không phụ thuộc vào mô hình mà nhóm lựa chọn.</p>
+</div>
 </section>
-<section id="q3">
-  <div class="kicker">03 / Xếp lịch họp</div>
-  <h2>Khi B nhờ xếp lịch họp, Ultron cần biết gì về A?</h2>
-  <p class="lead">B muốn họp đồ án lúc 19h thứ Sáu. A đã có lịch ăn tối với gia đình. A đồng ý cho Ultron dùng thông tin rảnh hoặc bận để xếp lịch, nhưng muốn giữ riêng lý do.</p>
-  <p>Cùng một yêu cầu, phạm vi thông tin Ultron được dùng sẽ làm thay đổi câu trả lời cho B.</p>
-  <div class="options three">
-    <div class="option">
-      <h3>Cách 1 · Chỉ xem lịch của nhóm đồ án</h3>
-      <p>Ultron chưa biết A có rảnh hay không nên cần hỏi A. Cách này dễ mô tả, nhưng A phải trả lời lại dù đã cho phép dùng lịch cá nhân.</p>
-    </div>
-    <div class="option">
-      <h3>Cách 2 · Dùng thêm giờ rảnh, bận mà A cho phép</h3>
-      <p>Ultron có thể đề nghị tìm giờ khác mà không kể chuyện gia đình. Quân cần làm rõ A cho phép dùng thông tin gì và B được biết đến đâu.</p>
-    </div>
-    <div class="option">
-      <h3>Cách 3 · Phối hợp trực tiếp với nhóm gia đình</h3>
-      <p>Nếu được cấp quyền, Ultron có thể đề nghị đổi giờ ăn tối. Lúc này phải xét thêm ai bên gia đình được nhận đề nghị và ai có quyền đổi lịch.</p>
-    </div>
-  </div>
-  <div class="suggestion"><strong>Codex gợi ý</strong> · Thử cách 2. Trong ví dụ này, chỉ xét việc xếp lịch cho nhóm đồ án. A có thể cung cấp giờ bận trực tiếp, nên chưa cần giả định Ultron có quyền đọc hoặc sửa lịch gia đình.</div>
-  <p class="ask">Phú có thể viết các bước xếp lịch nếu chưa chọn kênh trao đổi không? Quân cần biết thêm gì để xác định lúc nào Ultron phải hỏi A?</p>
+<section id="account" class="part">
+<h2><span>2.1</span>Tài khoản người dùng được quản lý ở đâu?</h2><a class="jump" href="#compare-account">Đến bảng so sánh ↓</a>
+<div class="block option"><h3><span>Phương án A</span> Local Account</h3><p>Mỗi Ultron Instance tự quản lý tài khoản của mình.</p>
+<p>Khi Vỹ tham gia Ultron của thầy, Vỹ cần đăng ký hoặc được cấp một tài khoản mới tại Instance đó.</p>
+<figure aria-label="Hai hệ thống, hai tài khoản"><div class="stack"><div class="node user"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></svg><div><b>Vỹ</b></div></div><div class="fork n2"><div class="twig"><div class="stack"><div class="node server"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h1m-1 11h1"/></svg><div><b>Ultron của Vỹ</b></div></div><div class="node id"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="8.5" cy="10" r="2"/><path d="M5 16c0-4 7-4 7 0m3-6h4m-4 4h3"/></svg><div><b>Account Vỹ 01</b></div></div><div class="node team"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 6 0 0 1 14 0M16 5a3 3 0 1 1 0 6m2 3q4 1 4 6"/></svg><div><b>Gia đình</b></div></div></div></div><div class="twig"><div class="stack"><div class="node server"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h1m-1 11h1"/></svg><div><b>Ultron của thầy</b></div></div><div class="node id"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="8.5" cy="10" r="2"/><path d="M5 16c0-4 7-4 7 0m3-6h4m-4 4h3"/></svg><div><b>Account Vỹ 02</b></div></div><div class="node team"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 6 0 0 1 14 0M16 5a3 3 0 1 1 0 6m2 3q4 1 4 6"/></svg><div><b>Đồ án tốt nghiệp</b></div></div></div></div></div></div></figure>
+<p>Hai tài khoản này được quản lý độc lập.</p>
+<p>Ngay cả khi Vỹ sử dụng cùng địa chỉ email để đăng ký, hai Instance cũng không mặc định biết hai tài khoản thuộc cùng một người.</p>
+<p>Mỗi Instance có thể tự quản lý tài khoản, dữ liệu, cấu hình và quyền hạn của thành viên.</p>
+<p>Nếu Ultron của thầy ngừng hoạt động, Vỹ vẫn có thể tiếp tục sử dụng Ultron tại nhà.</p>
+</div>
+<div class="block option"><h3><span>Phương án B</span> Global Account</h3><p>Ultron có một hệ thống quản lý tài khoản chung.</p>
+<p>Vỹ chỉ cần tạo tài khoản Ultron một lần và sử dụng tài khoản đó để tham gia các Instance khác nhau.</p>
+<figure aria-label="Hai hệ thống, một tài khoản"><div class="stack"><div class="node user"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></svg><div><b>Vỹ</b></div></div><div class="node id"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="8.5" cy="10" r="2"/><path d="M5 16c0-4 7-4 7 0m3-6h4m-4 4h3"/></svg><div><b>Ultron Account</b></div></div><div class="fork n2"><div class="twig"><div class="stack"><div class="node server"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h1m-1 11h1"/></svg><div><b>Ultron của Vỹ</b></div></div><div class="node team"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 6 0 0 1 14 0M16 5a3 3 0 1 1 0 6m2 3q4 1 4 6"/></svg><div><b>Gia đình</b></div></div></div></div><div class="twig"><div class="stack"><div class="node server"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h1m-1 11h1"/></svg><div><b>Ultron của thầy</b></div></div><div class="node team"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 6 0 0 1 14 0M16 5a3 3 0 1 1 0 6m2 3q4 1 4 6"/></svg><div><b>Đồ án tốt nghiệp</b></div></div></div></div></div></div></figure>
+<p>Khi muốn tham gia Ultron của thầy, Vỹ sử dụng tài khoản hiện tại để đăng nhập và nhận lời mời tham gia.</p>
+<p>Thầy vẫn có quyền quyết định Vỹ có được tham gia Instance của mình hay không.</p>
+<p>Một vấn đề cần lưu ý là việc sử dụng chung tài khoản <strong>không đồng nghĩa với việc chia sẻ bộ nhớ, lịch sử trò chuyện hoặc dữ liệu cá nhân giữa các Instance</strong>.</p>
+<p>Nhóm vẫn cần quyết định những thông tin nào được phép sử dụng chung và những thông tin nào phải được lưu trữ độc lập.</p>
+</div>
+<div class="block option"><h3><span>Phương án C</span> Hybrid Account</h3><p>Ultron hỗ trợ nhiều hình thức quản lý tài khoản.</p>
+<p>Người triển khai Instance có thể lựa chọn hình thức phù hợp với nhu cầu của mình.</p>
+<figure aria-label="Ba cách đăng nhập"><div class="stack"><div class="node server"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h1m-1 11h1"/></svg><div><b>Ultron Instance</b></div></div><div class="fork n3"><div class="twig"><div class="node id"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="8.5" cy="10" r="2"/><path d="M5 16c0-4 7-4 7 0m3-6h4m-4 4h3"/></svg><div><b>Local Account</b><small>Tài khoản do Instance quản lý</small></div></div></div><div class="twig"><div class="node id"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="8.5" cy="10" r="2"/><path d="M5 16c0-4 7-4 7 0m3-6h4m-4 4h3"/></svg><div><b>Ultron Account</b><small>Tài khoản do Ultron quản lý</small></div></div></div><div class="twig"><div class="node id"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="8.5" cy="10" r="2"/><path d="M5 16c0-4 7-4 7 0m3-6h4m-4 4h3"/></svg><div><b>External Account</b><small>Google, Microsoft, tài khoản công ty…</small></div></div></div></div></div></figure>
+<p>Ví dụ, tùy vào nhu cầu của từng tập thể, cách đăng nhập có thể khác nhau.</p>
+<ul>
+<li>Gia đình muốn tự vận hành Ultron hoàn toàn trên máy cá nhân nên sử dụng Local Account.</li>
+<li>Nhóm sinh viên muốn đăng nhập thuận tiện nên sử dụng tài khoản Google.</li>
+<li>Doanh nghiệp muốn nhân viên sử dụng tài khoản đã được công ty cấp.</li>
+</ul>
+<p>Phương án này cho phép Ultron thích nghi với nhiều đối tượng sử dụng khác nhau.</p>
+<p>Tuy nhiên, nhóm cần giải quyết thêm các vấn đề liên quan đến việc liên kết tài khoản, quản lý danh tính và hỗ trợ nhiều phương thức đăng nhập.</p>
+</div>
+<div class="block plain" id="compare-account"><h3>So sánh và trade-off</h3><div class="matrix"><table class="cols4">
+<thead>
+<tr>
+<th scope="col">Tiêu chí</th>
+<th scope="col">A — Local Account</th>
+<th scope="col">B — Global Account</th>
+<th scope="col">C — Hybrid Account</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Đăng ký tài khoản</th>
+<td data-title="A — Local Account">Riêng tại từng Instance</td>
+<td data-title="B — Global Account">Một lần cho nhiều Instance</td>
+<td data-title="C — Hybrid Account">Tùy cấu hình</td>
+</tr>
+<tr>
+<th scope="row">Khi tham gia Instance mới</th>
+<td data-title="A — Local Account">Cần tài khoản tại đó</td>
+<td data-title="B — Global Account">Có thể sử dụng tài khoản hiện tại</td>
+<td data-title="C — Hybrid Account">Tùy phương thức đăng nhập</td>
+</tr>
+<tr>
+<th scope="row">Khả năng tự vận hành độc lập</th>
+<td data-title="A — Local Account">Cao</td>
+<td data-title="B — Global Account">Phụ thuộc hệ thống danh tính chung</td>
+<td data-title="C — Hybrid Account">Linh hoạt</td>
+</tr>
+<tr>
+<th scope="row">Khả năng hoạt động khi không có Internet</th>
+<td data-title="A — Local Account">Có thể hỗ trợ</td>
+<td data-title="B — Global Account">Phụ thuộc thiết kế xác thực</td>
+<td data-title="C — Hybrid Account">Tùy cấu hình</td>
+</tr>
+<tr>
+<th scope="row">Quản lý tài khoản</th>
+<td data-title="A — Local Account">Theo từng Instance</td>
+<td data-title="B — Global Account">Tập trung</td>
+<td data-title="C — Hybrid Account">Kết hợp</td>
+</tr>
+<tr>
+<th scope="row">Trải nghiệm khi sử dụng nhiều Instance</th>
+<td data-title="A — Local Account">Kém thuận tiện hơn</td>
+<td data-title="B — Global Account">Thuận tiện</td>
+<td data-title="C — Hybrid Account">Linh hoạt</td>
+</tr>
+<tr>
+<th scope="row">Hạ tầng cần phát triển thêm</th>
+<td data-title="A — Local Account">Ít hơn</td>
+<td data-title="B — Global Account">Cần hệ thống danh tính chung</td>
+<td data-title="C — Hybrid Account">Nhiều hơn</td>
+</tr>
+<tr>
+<th scope="row">Độ phức tạp khi phát triển</th>
+<td data-title="A — Local Account">Thấp hơn</td>
+<td data-title="B — Global Account">Cao</td>
+<td data-title="C — Hybrid Account">Cao nhất</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="block plain"><h3>Mối liên hệ với quyết định ở mục 01</h3><p>Việc lựa chọn cách quản lý tài khoản có liên quan đến cách tổ chức Instance và Workspace ở mục 01.</p>
+<p>Tuy nhiên, hai quyết định này không hoàn toàn phụ thuộc vào nhau.</p>
+<div class="matrix"><table class="cols3">
+<thead>
+<tr>
+<th scope="col">Cách tổ chức</th>
+<th scope="col">Local Account</th>
+<th scope="col">Global Account</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row"><strong>Một Instance, một Workspace</strong></th>
+<td data-title="Local Account">Mỗi tập thể quản lý tài khoản riêng.</td>
+<td data-title="Global Account">Một tài khoản có thể tham gia nhiều Instance của các tập thể khác nhau.</td>
+</tr>
+<tr>
+<th scope="row"><strong>Một Instance, nhiều Workspace</strong></th>
+<td data-title="Local Account">Một tài khoản có thể tham gia nhiều Workspace trong cùng Instance nếu được phép.</td>
+<td data-title="Global Account">Một tài khoản có thể tham gia nhiều Workspace trên nhiều Instance nếu được phép.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Cả bốn tổ hợp trên đều có thể triển khai.</p>
+</div>
+<div class="block advice"><h3>Codex gợi ý — Phương án A</h3><p>Mỗi Instance tự quản lý tài khoản của mình.</p>
+<p>Một trong những định hướng hiện tại của Ultron là người dùng có thể tải mã nguồn hoặc ứng dụng về, triển khai trên máy cá nhân hoặc VPS và tự vận hành hệ thống.</p>
+<p>Local Account phù hợp với định hướng này và giúp nhóm chưa phải xây dựng thêm một hệ thống quản lý tài khoản tập trung.</p>
+<p>Về lâu dài, nhóm có thể cân nhắc phương án C nếu có nhu cầu hỗ trợ nhiều hình thức đăng nhập.</p>
+</div>
 </section>
-<footer id="end">
-  <h2>Ba đứa có thể bắt đầu viết từ ví dụ nào?</h2>
-  <p class="lead">A và B có tài khoản riêng trên cùng một hệ thống Ultron. Cả hai đã tham gia nhóm Đồ án. A cho phép dùng giờ bận để xếp lịch. B nhờ Ultron tìm giờ họp.</p>
-  <ul>
-    <li><strong>Vỹ</strong> thử kể lại A đã tạo nhóm và mời B bằng cách nào.</li>
-    <li><strong>Quân</strong> thử chỉ ra Ultron cần hỏi ai và B được biết những gì.</li>
-    <li><strong>Phú</strong> thử giữ nguyên hai người A và B khi mô tả ba việc ở Issue #3. Có bước nào cần thêm giả định không?</li>
-  </ul>
-  <p>Nếu ví dụ trên đã đủ, từng người xác nhận trên PR và nêu lý do. Nếu chưa đủ, hãy chỉ ra bước nào đang vướng. Chuyện có cần nhiều workspace, có chat chung hay công cụ chạy ở đâu vẫn có thể để cả nhóm bàn vào Chủ nhật.</p>
-  <a href="https://github.com/Ultron-HCMUS/project-docs/issues/7">Về Issue #7 để mở PR thảo luận</a>
-</footer>
+<section id="membership" class="part">
+<h2><span>2.2</span>Một tài khoản có thể tham gia nhiều Workspace không?</h2><a class="jump" href="#compare-membership">Đến bảng so sánh ↓</a>
+<div class="block condition"><p><strong>Phần này được xét trong trường hợp nhóm lựa chọn phương án B ở mục 01.</strong></p>
+</div>
+<div class="block story"><h3>Bối cảnh</h3><p>Giả sử thầy đã tạo hai Workspace trên cùng một Ultron Instance.</p>
+<ul>
+<li>Workspace Đồ án tốt nghiệp.</li>
+<li>Workspace Nhóm nghiên cứu.</li>
+</ul>
+<p>Vỹ là thành viên của cả hai nhóm.</p>
+<p>Trong nhóm đồ án, Vỹ là trưởng nhóm. Trong nhóm nghiên cứu, Vỹ là thành viên bình thường.</p>
+<p><strong>Vậy Vỹ có cần hai tài khoản khác nhau để tham gia hai Workspace này không?</strong></p>
+</div>
+<div class="block option"><h3><span>Phương án A</span> Mỗi Account chỉ thuộc một Workspace</h3><figure aria-label="Mỗi nhóm một tài khoản"><div class="stack"><div class="node user"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></svg><div><b>Vỹ</b></div></div><div class="fork n2"><div class="twig"><div class="stack"><div class="node id"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="8.5" cy="10" r="2"/><path d="M5 16c0-4 7-4 7 0m3-6h4m-4 4h3"/></svg><div><b>Account 01</b></div></div><div class="node team"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 6 0 0 1 14 0M16 5a3 3 0 1 1 0 6m2 3q4 1 4 6"/></svg><div><b>Đồ án tốt nghiệp</b><small>Trưởng nhóm</small></div></div></div></div><div class="twig"><div class="stack"><div class="node id"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="8.5" cy="10" r="2"/><path d="M5 16c0-4 7-4 7 0m3-6h4m-4 4h3"/></svg><div><b>Account 02</b></div></div><div class="node team"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 6 0 0 1 14 0M16 5a3 3 0 1 1 0 6m2 3q4 1 4 6"/></svg><div><b>Nhóm nghiên cứu</b><small>Thành viên</small></div></div></div></div></div></div></figure>
+<p>Vỹ sử dụng hai tài khoản khác nhau để tham gia hai Workspace.</p>
+<p>Mỗi tài khoản có thể có bộ nhớ cá nhân, lịch sử tương tác và cấu hình riêng.</p>
+<p>Khi muốn làm việc với một Workspace khác, Vỹ cần chuyển tài khoản.</p>
+</div>
+<div class="block option"><h3><span>Phương án B</span> Một Account có thể tham gia nhiều Workspace</h3><figure aria-label="Dùng một tài khoản ở hai nhóm"><div class="stack"><div class="node user"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></svg><div><b>Vỹ</b></div></div><div class="node id"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="8.5" cy="10" r="2"/><path d="M5 16c0-4 7-4 7 0m3-6h4m-4 4h3"/></svg><div><b>Account Vỹ</b></div></div><div class="fork n2"><div class="twig"><div class="node team"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 6 0 0 1 14 0M16 5a3 3 0 1 1 0 6m2 3q4 1 4 6"/></svg><div><b>Đồ án tốt nghiệp</b><small>Trưởng nhóm</small></div></div></div><div class="twig"><div class="node team"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 6 0 0 1 14 0M16 5a3 3 0 1 1 0 6m2 3q4 1 4 6"/></svg><div><b>Nhóm nghiên cứu</b><small>Thành viên</small></div></div></div></div></div></figure>
+<p>Vỹ chỉ cần sử dụng một tài khoản duy nhất trong Instance của thầy.</p>
+<p>Tùy vào Workspace đang tham gia, Vỹ có thể có vai trò và quyền hạn khác nhau.</p>
+<p>Khi muốn chuyển từ công việc đồ án sang công việc nghiên cứu, Vỹ có thể chuyển Workspace mà không cần đăng nhập lại.</p>
+</div>
+<div class="block plain" id="compare-membership"><h3>So sánh và trade-off</h3><div class="matrix"><table class="cols3">
+<thead>
+<tr>
+<th scope="col">Tiêu chí</th>
+<th scope="col">A — Một Account, một Workspace</th>
+<th scope="col">B — Một Account, nhiều Workspace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Số tài khoản cần quản lý</th>
+<td data-title="A — Một Account, một Workspace">Nhiều hơn</td>
+<td data-title="B — Một Account, nhiều Workspace">Ít hơn</td>
+</tr>
+<tr>
+<th scope="row">Chuyển đổi giữa các nhóm</th>
+<td data-title="A — Một Account, một Workspace">Chuyển tài khoản</td>
+<td data-title="B — Một Account, nhiều Workspace">Chuyển Workspace</td>
+</tr>
+<tr>
+<th scope="row">Quản lý vai trò</th>
+<td data-title="A — Một Account, một Workspace">Theo tài khoản và Workspace tương ứng</td>
+<td data-title="B — Một Account, nhiều Workspace">Theo từng Workspace mà tài khoản tham gia</td>
+</tr>
+<tr>
+<th scope="row">Tách biệt dữ liệu</th>
+<td data-title="A — Một Account, một Workspace">Đơn giản hơn</td>
+<td data-title="B — Một Account, nhiều Workspace">Cần xác định rõ phạm vi dữ liệu</td>
+</tr>
+<tr>
+<th scope="row">Duy trì thông tin cá nhân</th>
+<td data-title="A — Một Account, một Workspace">Có thể bị phân mảnh</td>
+<td data-title="B — Một Account, nhiều Workspace">Có thể duy trì nhất quán hơn</td>
+</tr>
+<tr>
+<th scope="row">Khả năng điều phối công việc cá nhân giữa nhiều nhóm</th>
+<td data-title="A — Một Account, một Workspace">Hạn chế hơn</td>
+<td data-title="B — Một Account, nhiều Workspace">Thuận tiện hơn nếu được cấp quyền</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="block plain"><h3>Một vấn đề phát sinh khi lựa chọn phương án B</h3><p>Giả sử Vỹ gửi cho Ultron yêu cầu sau.</p>
+<blockquote>
+<p>Tổng hợp tiến độ tuần này giúp tôi.</p>
+</blockquote>
+<p>Vỹ đang muốn xem tiến độ của nhóm đồ án hay nhóm nghiên cứu? Hay muốn xem toàn bộ công việc cá nhân trên cả hai Workspace?</p>
+<p>Ultron có thể cần một trong những cơ chế sau.</p>
+<ul>
+<li>Người dùng chủ động lựa chọn Workspace trước khi gửi yêu cầu.</li>
+<li>Ultron xác định Workspace dựa trên ngữ cảnh cuộc trò chuyện.</li>
+<li>Ultron hỏi lại người dùng khi yêu cầu chưa đủ rõ ràng.</li>
+</ul>
+<p>Đây là một trong những vấn đề cần tiếp tục nghiên cứu nếu nhóm lựa chọn phương án B.</p>
+</div>
+<div class="block advice"><h3>Codex gợi ý — Phương án B</h3><p>Một Account có thể tham gia nhiều Workspace trong cùng một Instance.</p>
+<p>Một người có thể đồng thời tham gia nhiều tập thể và đảm nhận nhiều vai trò khác nhau.</p>
+<p>Việc duy trì một tài khoản giúp người dùng thuận tiện hơn trong quá trình sử dụng Ultron.</p>
+<p>Tuy nhiên, nhóm vẫn cần nghiên cứu riêng việc bộ nhớ cá nhân có được sử dụng giữa các Workspace hay không.</p>
+</div>
+</section>
+<section id="device" class="part">
+<h2><span>2.3</span>Một tài khoản có thể sử dụng trên nhiều thiết bị không?</h2><a class="jump" href="#compare-device">Đến bảng so sánh ↓</a>
+<div class="block story"><h3>Bối cảnh</h3><p>Buổi sáng, Vỹ sử dụng Ultron trên laptop để chuẩn bị tài liệu.</p>
+<p>Buổi chiều, Vỹ ra ngoài và muốn sử dụng Ultron trên điện thoại.</p>
+<p>Buổi tối, Vỹ trở về nhà và tiếp tục làm việc trên máy tính bàn.</p>
+<p>Trong thời gian đó, các thành viên khác vẫn có thể gửi yêu cầu phối hợp công việc đến Vỹ thông qua Ultron.</p>
+<p><strong>Ultron sẽ nhận diện và phục vụ Vỹ trên các thiết bị này như thế nào?</strong></p>
+</div>
+<div class="block option"><h3><span>Phương án A</span> Một Account chỉ sử dụng trên một thiết bị tại một thời điểm</h3><figure aria-label="Một phiên đăng nhập"><div class="stack"><div class="node id"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="8.5" cy="10" r="2"/><path d="M5 16c0-4 7-4 7 0m3-6h4m-4 4h3"/></svg><div><b>Account Vỹ</b></div></div><div class="node laptop"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="13" rx="1"/><path d="M2 20h20"/></svg><div><b>Laptop</b></div></div><div class="node phone"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg><div><b>Đăng nhập điện thoại</b></div></div><div class="node laptop"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="13" rx="1"/><path d="M2 20h20"/></svg><div><b>Laptop bị đăng xuất</b></div></div></div></figure>
+<p>Vỹ có thể chuyển đổi thiết bị nhưng chỉ được duy trì một phiên đăng nhập tại một thời điểm.</p>
+<p>Khi đăng nhập trên thiết bị mới, phiên đăng nhập trên thiết bị trước đó sẽ kết thúc.</p>
+</div>
+<div class="block option"><h3><span>Phương án B</span> Một Account có thể sử dụng đồng thời trên nhiều thiết bị</h3><figure aria-label="Ba thiết bị cùng đăng nhập"><div class="stack"><div class="node id"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="8.5" cy="10" r="2"/><path d="M5 16c0-4 7-4 7 0m3-6h4m-4 4h3"/></svg><div><b>Account Vỹ</b></div></div><div class="fork n3"><div class="twig"><div class="node laptop"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="13" rx="1"/><path d="M2 20h20"/></svg><div><b>Laptop</b></div></div></div><div class="twig"><div class="node phone"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg><div><b>Điện thoại</b></div></div></div><div class="twig"><div class="node pc"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4M7 21h10"/></svg><div><b>Máy bàn</b></div></div></div></div></div></figure>
+<p>Vỹ có thể đăng nhập và sử dụng Ultron trên nhiều thiết bị cùng lúc.</p>
+<p>Ultron nhận diện đây là cùng một người dùng, bất kể yêu cầu được gửi từ thiết bị nào.</p>
+</div>
+<div class="block option"><h3><span>Phương án C</span> Nhiều thiết bị, có phân biệt thiết bị chính và thiết bị phụ</h3><figure aria-label="Một thiết bị chính và hai thiết bị phụ"><div class="stack"><div class="node id"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="8.5" cy="10" r="2"/><path d="M5 16c0-4 7-4 7 0m3-6h4m-4 4h3"/></svg><div><b>Account Vỹ</b></div></div><div class="fork n3"><div class="twig"><div class="node laptop"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="13" rx="1"/><path d="M2 20h20"/></svg><div><b>Laptop</b><small>Thiết bị chính</small></div></div></div><div class="twig"><div class="node phone"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg><div><b>Điện thoại</b><small>Thiết bị phụ</small></div></div></div><div class="twig"><div class="node pc"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4M7 21h10"/></svg><div><b>Máy bàn</b><small>Thiết bị phụ</small></div></div></div></div></div></figure>
+<p>Vỹ có thể sử dụng nhiều thiết bị nhưng một số quyền hạn chỉ được cấp cho thiết bị chính.</p>
+<p>Ví dụ, Vỹ có thể phân quyền cho từng thiết bị như sau.</p>
+<ul>
+<li>Điện thoại có thể nhận thông báo và phản hồi yêu cầu.</li>
+<li>Laptop có thể được phép truy cập tài liệu và thực thi một số công cụ.</li>
+<li>Việc thêm thiết bị mới có thể cần xác nhận từ thiết bị chính.</li>
+</ul>
+<p>Những quyền hạn trên chỉ là ví dụ minh họa cho phương án này.</p>
+</div>
+<div class="block plain" id="compare-device"><h3>So sánh và trade-off</h3><div class="matrix"><table class="cols4">
+<thead>
+<tr>
+<th scope="col">Tiêu chí</th>
+<th scope="col">A — Một thiết bị</th>
+<th scope="col">B — Nhiều thiết bị</th>
+<th scope="col">C — Thiết bị chính và phụ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Trải nghiệm sử dụng</th>
+<td data-title="A — Một thiết bị">Hạn chế</td>
+<td data-title="B — Nhiều thiết bị">Thuận tiện</td>
+<td data-title="C — Thiết bị chính và phụ">Tương đối thuận tiện</td>
+</tr>
+<tr>
+<th scope="row">Quản lý phiên đăng nhập</th>
+<td data-title="A — Một thiết bị">Đơn giản</td>
+<td data-title="B — Nhiều thiết bị">Phức tạp hơn</td>
+<td data-title="C — Thiết bị chính và phụ">Phức tạp hơn</td>
+</tr>
+<tr>
+<th scope="row">Đồng bộ dữ liệu</th>
+<td data-title="A — Một thiết bị">Ít trường hợp phát sinh hơn</td>
+<td data-title="B — Nhiều thiết bị">Cần nghiên cứu</td>
+<td data-title="C — Thiết bị chính và phụ">Cần nghiên cứu</td>
+</tr>
+<tr>
+<th scope="row">Quản lý quyền theo thiết bị</th>
+<td data-title="A — Một thiết bị">Ít yêu cầu hơn</td>
+<td data-title="B — Nhiều thiết bị">Cần thiết kế thêm</td>
+<td data-title="C — Thiết bị chính và phụ">Có cơ chế phân cấp</td>
+</tr>
+<tr>
+<th scope="row">Khi mất thiết bị</th>
+<td data-title="A — Một thiết bị">Cần khôi phục quyền truy cập</td>
+<td data-title="B — Nhiều thiết bị">Cần hỗ trợ thu hồi từng phiên</td>
+<td data-title="C — Thiết bị chính và phụ">Cần xử lý thêm trường hợp mất thiết bị chính</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="block plain"><h3>Một vấn đề cần phân biệt</h3><p>Việc một tài khoản có thể đăng nhập trên nhiều thiết bị chưa trả lời được những câu hỏi sau.</p>
+<ul>
+<li>Lịch sử trò chuyện có được đồng bộ giữa các thiết bị không?</li>
+<li>Bộ nhớ cá nhân được lưu ở đâu?</li>
+<li>Ultron có thể truy cập tài liệu trên laptop khi người dùng đang sử dụng điện thoại không?</li>
+<li>Một yêu cầu cần phê duyệt sẽ được gửi đến thiết bị nào?</li>
+<li>Nếu người dùng đã xác nhận trên điện thoại, yêu cầu trên laptop sẽ được xử lý như thế nào?</li>
+</ul>
+<p>Những vấn đề này còn phụ thuộc vào hai hình thức triển khai mà nhóm đã thống nhất ở <a href="https://github.com/Ultron-HCMUS/project-docs/issues/3#issuecomment-8143624335">Issue #3</a>.</p>
+<div class="matrix"><table class="cols2">
+<thead>
+<tr>
+<th scope="col">Hình thức</th>
+<th scope="col">Nội dung đã thống nhất</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row"><strong>Hình thức 1</strong></th>
+<td data-title="Nội dung đã thống nhất">Một máy host chứa toàn bộ công cụ. Thành viên sử dụng Ultron thông qua web hoặc Telegram.</td>
+</tr>
+<tr>
+<th scope="row"><strong>Hình thức 2</strong></th>
+<td data-title="Nội dung đã thống nhất">Backend được triển khai trên máy cá nhân hoặc VPS. Mỗi thành viên cài đặt ứng dụng để gửi yêu cầu đến backend.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Đối với hình thức 2, nơi thực thi công cụ vẫn là <a href="https://github.com/Ultron-HCMUS/project-docs/pull/6#issuecomment-8179861711">câu hỏi mở</a>.</p>
+</div>
+<div class="block advice"><h3>Codex gợi ý — Phương án B</h3><p>Một tài khoản có thể đăng nhập và sử dụng Ultron trên nhiều thiết bị cùng lúc.</p>
+<p>Đây là nhu cầu tương đối tự nhiên đối với một trợ lý AI được sử dụng trong công việc và sinh hoạt hằng ngày.</p>
+<p>Trước mắt, nhóm chỉ cần giả định Ultron có khả năng nhận diện cùng một người dùng trên nhiều thiết bị.</p>
+<p>Chưa cần mặc định toàn bộ dữ liệu, lịch sử trò chuyện và công cụ đều được đồng bộ hoặc có thể truy cập từ mọi thiết bị.</p>
+</div>
+<div class="block plain"><h3>Quyết định tại mục 02 ảnh hưởng như thế nào đến từng thành viên?</h3><div class="matrix"><table class="cols2">
+<thead>
+<tr>
+<th scope="col">Thành viên</th>
+<th scope="col">Ảnh hưởng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row"><strong>Vỹ</strong></th>
+<td data-title="Ảnh hưởng">Cách đăng ký, đăng nhập, tham gia nhóm, chuyển Workspace và sử dụng Ultron trên nhiều thiết bị.</td>
+</tr>
+<tr>
+<th scope="row"><strong>Quân</strong></th>
+<td data-title="Ảnh hưởng">Cách nhận diện người dùng, xác định quyền hạn, gửi yêu cầu xác nhận và bảo vệ thông tin cá nhân.</td>
+</tr>
+<tr>
+<th scope="row"><strong>Phú</strong></th>
+<td data-title="Ảnh hưởng">Cách xác định người nhận công việc, người thực hiện hành động và cách tiếp tục một công việc khi người dùng thay đổi thiết bị.</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="block plain"><h3>Tổng hợp đề xuất của Codex tại mục 02</h3><div class="matrix"><table class="cols2">
+<thead>
+<tr>
+<th scope="col">Vấn đề</th>
+<th scope="col">Đề xuất</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Quản lý tài khoản</th>
+<td data-title="Đề xuất">Local Account</td>
+</tr>
+<tr>
+<th scope="row">Số lượng tài khoản</th>
+<td data-title="Đề xuất">Giả định mỗi người sử dụng một Account trong mỗi Instance</td>
+</tr>
+<tr>
+<th scope="row">Tham gia Workspace</th>
+<td data-title="Đề xuất">Một Account có thể tham gia nhiều Workspace</td>
+</tr>
+<tr>
+<th scope="row">Vai trò và quyền hạn</th>
+<td data-title="Đề xuất">Có thể khác nhau giữa các Workspace</td>
+</tr>
+<tr>
+<th scope="row">Sử dụng thiết bị</th>
+<td data-title="Đề xuất">Một Account có thể sử dụng đồng thời trên nhiều thiết bị</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="block questions"><h3>Câu hỏi dành cho thành viên</h3><ul>
+<li>Ultron có cần xây dựng hệ thống tài khoản toàn cục ngay từ đầu không?</li>
+<li>Local Account có phù hợp với định hướng phát triển Ultron của nhóm không?</li>
+<li>Một người có cần nhiều tài khoản trong cùng một Instance không?</li>
+<li>Một tài khoản có nên tham gia nhiều Workspace không?</li>
+<li>Việc sử dụng nhiều thiết bị có phải là một giả định cần thiết cho lần nghiên cứu này không?</li>
+<li>Có vấn đề nào trong mục 02 chưa cần giải quyết ở thời điểm hiện tại không?</li>
+</ul>
+</div>
+</section>
+<section id="summary" class="chapter">
+<h2><span>Tổng kết</span>Thống nhất giả định chung</h2>
+<div class="block plain"><h3>Sơ đồ tổng hợp mô hình Codex đề xuất</h3><figure aria-label="A tham gia cả hai nhóm"><div class="stack"><div class="node server"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h1m-1 11h1"/></svg><div><b>Ultron Instance</b></div></div><div class="fork n2"><div class="twig"><div class="stack"><div class="node id"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="8.5" cy="10" r="2"/><path d="M5 16c0-4 7-4 7 0m3-6h4m-4 4h3"/></svg><div><b>Accounts</b></div></div><div class="node user"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></svg><div><b>Account A</b><small>Laptop, điện thoại</small></div></div><div class="node user"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></svg><div><b>Account B</b><small>Laptop</small></div></div><div class="node user"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></svg><div><b>Account C</b><small>Điện thoại</small></div></div></div></div><div class="twig"><div class="stack"><div class="node team"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 6 0 0 1 14 0M16 5a3 3 0 1 1 0 6m2 3q4 1 4 6"/></svg><div><b>Workspace Gia đình</b><small>A, C</small></div></div><div class="node team"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 6 0 0 1 14 0M16 5a3 3 0 1 1 0 6m2 3q4 1 4 6"/></svg><div><b>Workspace Đồ án</b><small>A, B</small></div></div></div></div></div></div></figure>
+<p>Trong ví dụ này, A chỉ có một tài khoản và tham gia cả hai nhóm. B chỉ tham gia nhóm đồ án. C chỉ tham gia nhóm gia đình.</p>
+</div>
+<div class="block plain"><h3>Bảng tổng hợp ý kiến thành viên</h3><div class="matrix"><table class="cols6">
+<thead>
+<tr>
+<th scope="col">Nội dung</th>
+<th scope="col">Codex gợi ý</th>
+<th scope="col">Vỹ</th>
+<th scope="col">Quân</th>
+<th scope="col">Phú</th>
+<th scope="col">Thống nhất</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row"><a href="#instance">01. Instance và Workspace</a></th>
+<td data-title="Codex gợi ý">B — Nhiều Workspace</td>
+<td data-title="Vỹ">—</td>
+<td data-title="Quân">—</td>
+<td data-title="Phú">—</td>
+<td data-title="Thống nhất">—</td>
+</tr>
+<tr>
+<th scope="row"><a href="#account">2.1. Quản lý Account</a></th>
+<td data-title="Codex gợi ý">A — Local Account</td>
+<td data-title="Vỹ">—</td>
+<td data-title="Quân">—</td>
+<td data-title="Phú">—</td>
+<td data-title="Thống nhất">—</td>
+</tr>
+<tr>
+<th scope="row"><a href="#membership">2.2. Account và Workspace</a></th>
+<td data-title="Codex gợi ý">B — Nhiều Workspace</td>
+<td data-title="Vỹ">—</td>
+<td data-title="Quân">—</td>
+<td data-title="Phú">—</td>
+<td data-title="Thống nhất">—</td>
+</tr>
+<tr>
+<th scope="row"><a href="#device">2.3. Account và Device</a></th>
+<td data-title="Codex gợi ý">B — Nhiều thiết bị</td>
+<td data-title="Vỹ">—</td>
+<td data-title="Quân">—</td>
+<td data-title="Phú">—</td>
+<td data-title="Thống nhất">—</td>
+</tr>
+</tbody>
+</table></div>
+<p>Dấu <strong>—</strong> nghĩa là chưa có ý kiến được ghi nhận hoặc chưa thống nhất. Nếu chọn phương án A ở mục 01, có thể ghi “Không áp dụng” ở mục 2.2.</p>
+</div>
+<div class="block questions"><h3>Hướng dẫn thảo luận</h3><p>Mỗi thành viên đọc toàn bộ tài liệu và đưa ra ý kiến cá nhân trên <a href="https://github.com/Ultron-HCMUS/project-docs/pull/8">PR #8</a>.</p>
+<ul>
+<li>Bạn lựa chọn phương án nào ở từng mục? Vì sao?</li>
+<li>Có phương án nào khác chưa được đề cập không?</li>
+<li>Có vấn đề nào đang bị phức tạp hóa quá mức không?</li>
+<li>Những giả định trên đã đủ để bạn bắt đầu nghiên cứu phần cá nhân chưa? Nếu chưa thì còn thiếu gì?</li>
+</ul>
+<p>Sau khi cả ba thống nhất, Vỹ sẽ cập nhật lại bảng tổng hợp và sơ đồ tương ứng với kết quả thảo luận.</p>
+</div>
+</section>
+<footer><a href="#start">↑ Về đầu trang</a><a href="https://github.com/Ultron-HCMUS/project-docs/pull/8">Thảo luận trên PR #8 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a></footer>
 </main>
+</div>
+<script>
+const side=document.getElementById('side'),menu=document.getElementById('menu');
+const anchors=[...side.querySelectorAll('nav a')];
+const parts=anchors.map(a=>document.querySelector(a.hash));
+const meter=document.querySelector('.meter');
+function update(){
+  const end=document.documentElement.scrollHeight-innerHeight;
+  const pos=scrollY>=end-3?parts.length-1:Math.max(0,parts.findLastIndex(p=>p.getBoundingClientRect().top<=125));
+  anchors.forEach((a,i)=>{if(pos===i)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+  meter.style.transform='scaleX('+Math.min(1,Math.max(0,scrollY/(end||1)))+')';
+}
+function toggle(open){
+  side.classList.toggle('open',open);
+  menu.setAttribute('aria-expanded',String(open));
+}
+menu.addEventListener('click',()=>toggle(!side.classList.contains('open')));
+document.addEventListener('click',e=>{if(!menu.contains(e.target)&&(!side.contains(e.target)||e.target.closest('a')))toggle(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&side.classList.contains('open')){toggle(false);menu.focus()}});
+document.getElementById('print').onclick=()=>window.print();
+addEventListener('scroll',update,{passive:true});
+addEventListener('resize',update);
+update();
+</script>
 </body>
 </html>
