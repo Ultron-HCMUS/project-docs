@@ -51,5 +51,5 @@ A hoặc B → Gateway → Nhận diện ai? (05)
 ## Bàn giao
 
 1. Mỗi kết luận ghi mã lượt, điều kiện, căn cứ và giới hạn. Gắn nhãn tài liệu, mã nguồn, chạy thử hoặc chưa kiểm chứng. Một dòng có thể có nhiều nhãn. Dẫn tới đoạn cụ thể trên GitHub bằng đường dẫn cố định theo SHA.
-2. Trước 20h ngày 01/01/2027, gửi phần nghiên cứu vào PR kỹ thuật hoặc bình luận kèm link. Phúc và Phát đối chiếu danh tính với khóa phiên. Vượng và Phúc đối chiếu nơi kiểm quyền với lúc gọi công cụ.
+2. Trước 20h thứ Bảy 02/01/2027 (giờ Việt Nam), nhóm kỹ thuật gửi kết quả mục 04–06 trên PR #10 hoặc bình luận kèm link. Phúc và Phát đối chiếu danh tính với khóa phiên. Vượng và Phúc đối chiếu nơi kiểm quyền với lúc gọi công cụ.
 3. Vượng tổng hợp mục 07, dẫn phần cần bàn về PR #6. Cả nhóm review trước 20h ngày 02/01/2027, giờ Việt Nam. Nếu kết quả khác nhau, giữ cả hai cấu hình và nêu một phép thử phân biệt.
