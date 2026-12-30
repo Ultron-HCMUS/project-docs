@@ -60,7 +60,7 @@ A dùng laptop và điện thoại
 - **[03 · Phú](https://github.com/Ultron-HCMUS/project-docs/blob/docs/issue-5-agent-authority/docs/meetings/issue-5/agenda/references/03-core-workflows.md)** — Đối chiếu ba luồng xếp lịch và phân công, theo dõi tiến độ, bàn giao với phần 01 và 02. Làm rõ ai xác nhận ở từng bước và khi nào B chính thức nhận việc.
 - **Cả nhóm** — Cân nhắc cách quản lý tài khoản, mức độ tự vận hành và phạm vi demo. Hỗ trợ nhiều Workspace vẫn cho phép thử nghiệm với một nhóm. Đăng nhập nhiều thiết bị chưa quyết định cách đồng bộ lịch sử, thông báo hay quyền dùng công cụ.
 
-Theo [phân công tại Issue #5](https://github.com/Ultron-HCMUS/project-docs/issues/5#issuecomment-8179870246), nhóm sản phẩm gửi kết quả trước **20h ngày 01/01/2027**. Các câu hỏi dài hạn về lưu trữ, quyền riêng tư và phối hợp giữa nhiều Instance được [lưu riêng tại Issue #5](https://github.com/Ultron-HCMUS/project-docs/issues/5#issuecomment-8191853011).
+Theo [phân công tại Issue #5](https://github.com/Ultron-HCMUS/project-docs/issues/5#issuecomment-8179870246), nhóm sản phẩm gửi kết quả trước **20h ngày 01/01/2027**. Xem thêm [46 câu hỏi còn bỏ ngỏ trong phụ lục](#appendix).
 
 ## Các phương án đã cân nhắc
 
@@ -556,3 +556,99 @@ Chưa cần mặc định toàn bộ dữ liệu, lịch sử trò chuyện và 
 - Một tài khoản có nên tham gia nhiều Workspace không?
 - Việc sử dụng nhiều thiết bị có phải là một giả định cần thiết cho lần nghiên cứu này không?
 - Có vấn đề nào trong mục 02 chưa cần giải quyết ở thời điểm hiện tại không?
+
+<a name="appendix"></a>
+
+## Phụ lục — Những câu hỏi còn bỏ ngỏ
+
+Vỹ ghi lại 46 câu hỏi này khi tìm hiểu về tài khoản, Workspace và bộ nhớ cá nhân của Ultron. Nhóm có thể mở từng chủ đề để tham khảo khi cần. Buổi họp này chưa cần trả lời các câu hỏi trong phụ lục.
+
+[Bản gốc trên Issue #5](https://github.com/Ultron-HCMUS/project-docs/issues/5#issuecomment-8191853011)
+
+<details>
+<summary><b>01. Danh tính và xác thực</b> · 6 câu hỏi</summary>
+
+- Hai Instance độc lập xác thực danh tính của cùng một người dùng bằng cách nào?
+- Làm thế nào để thiết lập sự tin cậy giữa hai Instance?
+- Một Instance có thể xác thực người dùng khi mất kết nối Internet không?
+- Nếu dịch vụ quản lý tài khoản gốc ngừng hoạt động thì các Instance còn hoạt động được không?
+- Người dùng có thể chuyển từ Local Account sang Global Account mà vẫn giữ nguyên dữ liệu không?
+- Làm thế nào để liên kết danh tính người dùng giữa Telegram, Google, web và ứng dụng cá nhân?
+
+</details>
+
+<details>
+<summary><b>02. Lưu trữ và đồng bộ bộ nhớ cá nhân</b> · 7 câu hỏi</summary>
+
+- Personal Memory được lưu trên server, thiết bị cá nhân hay Home Instance?
+- Nếu người dùng sử dụng nhiều thiết bị thì đâu là nơi lưu trữ bộ nhớ chính?
+- Khi hai thiết bị đồng thời cập nhật cùng một thông tin thì xử lý xung đột như thế nào?
+- Nếu thiết bị lưu trữ Personal Memory đang offline thì Ultron có thể tiếp tục điều phối công việc không?
+- Khi người dùng mất hoặc thay đổi thiết bị thì khôi phục Personal Memory bằng cách nào?
+- Nếu người dùng chỉ sử dụng Telegram hoặc web thì thành phần nào chịu trách nhiệm quản lý Personal Memory?
+- Personal Memory có thể được xuất, sao lưu và di chuyển sang Instance khác không?
+
+</details>
+
+<details>
+<summary><b>03. Phân loại và sử dụng bộ nhớ</b> · 8 câu hỏi</summary>
+
+- Làm thế nào để Ultron phân biệt Global Personal Memory, Instance-specific Personal Memory và Shared Memory?
+- Ai quyết định một thông tin thuộc phạm vi bộ nhớ nào?
+- Người dùng chủ động chỉ định, LLM tự phân loại, hệ thống sử dụng rule hay kết hợp các cách trên?
+- Khi Ultron không chắc chắn về phạm vi của một thông tin thì xử lý như thế nào?
+- Một thông tin có thể đồng thời thuộc nhiều phạm vi bộ nhớ không?
+- Làm thế nào để tránh đưa nhầm thông tin của Workspace này vào context của Workspace khác?
+- Làm thế nào để phân biệt một ghi chú nháp cá nhân với một quyết định chính thức của tập thể?
+- Khi người dùng cung cấp thông tin mới mâu thuẫn với thông tin đã được ghi nhớ trước đó thì Ultron xử lý như thế nào?
+
+</details>
+
+<details>
+<summary><b>04. Quyền riêng tư và quyền sở hữu dữ liệu</b> · 7 câu hỏi</summary>
+
+- Làm thế nào để bảo vệ dữ liệu cá nhân trước chính người quản trị máy chủ?
+- Nếu dữ liệu được mã hóa thì Ultron sẽ truy xuất và sử dụng dữ liệu đó để suy luận như thế nào?
+- Ai quản lý khóa mã hóa và người dùng khôi phục quyền truy cập bằng cách nào?
+- Người dùng có thể kiểm tra Ultron đang ghi nhớ những thông tin nào về mình không?
+- Người dùng có thể biết thông tin cá nhân nào đã được sử dụng để trả lời người khác không?
+- Làm thế nào để phân biệt quyền sử dụng thông tin và quyền tiết lộ thông tin?
+- Làm thế nào để tránh việc thành viên khác suy ra những thông tin riêng tư thông qua nhiều yêu cầu liên tiếp?
+
+</details>
+
+<details>
+<summary><b>05. Cấp quyền và thu hồi quyền</b> · 6 câu hỏi</summary>
+
+- Personal Memory có mặc định được sử dụng trong mọi Workspace không?
+- Người dùng cấp quyền theo Instance, Workspace, thành viên, loại dữ liệu hay từng mục đích sử dụng?
+- Quyền được cấp có thời hạn hay tồn tại đến khi bị thu hồi?
+- Khi người dùng thu hồi quyền thì dữ liệu đã được đồng bộ trước đó sẽ được xử lý như thế nào?
+- Những thông tin Ultron đã tổng hợp hoặc suy luận từ dữ liệu bị thu hồi có còn được sử dụng không?
+- Nếu một tác vụ đang được thực hiện mà người dùng thu hồi quyền giữa chừng thì sao?
+
+</details>
+
+<details>
+<summary><b>06. Vòng đời tài khoản và dữ liệu</b> · 6 câu hỏi</summary>
+
+- Khi người dùng rời một Workspace thì những dữ liệu nào được giữ lại?
+- Khi người dùng rời một Instance thì Personal Memory của họ sẽ đi đâu?
+- Những đóng góp của thành viên đã rời nhóm có tiếp tục tồn tại trong Shared Memory không?
+- Khi một Instance bị xóa hoặc ngừng hoạt động thì người dùng có thể lấy lại dữ liệu cá nhân không?
+- Người dùng có thể thay đổi Home Instance mà vẫn duy trì danh tính và bộ nhớ cá nhân của mình không?
+- Khi người dùng yêu cầu xóa tài khoản, những thông tin liên quan đến công việc chung được xử lý như thế nào?
+
+</details>
+
+<details>
+<summary><b>07. Phối hợp giữa nhiều Instance</b> · 6 câu hỏi</summary>
+
+- Các Instance giao tiếp trực tiếp với nhau hay thông qua một dịch vụ trung gian?
+- Một Instance có thể yêu cầu Instance khác cung cấp thông tin hoặc thực hiện hành động không?
+- Làm thế nào để kiểm tra quyền hạn của một yêu cầu xuất phát từ Instance khác?
+- Khi hai Instance có chính sách bảo mật khác nhau thì chính sách nào được ưu tiên?
+- Khi một hành động ảnh hưởng đến nhiều Instance thì ai có thẩm quyền phê duyệt?
+- Nếu một Instance mất kết nối giữa quá trình phối hợp thì xử lý như thế nào?
+
+</details>

@@ -265,6 +265,16 @@ a{color:inherit}
  #summary .depth2{margin-left:21px}
 }
 @media print{#summary h2{font-size:16pt}#summary .example{break-inside:avoid}#summary .branch{font-size:10pt;padding:4px}#summary .depth0{color:#163631}}
+#appendix h2{margin-bottom:18px}
+#appendix details{border-top:1px solid var(--line)}
+#appendix summary{cursor:pointer;color:var(--green);font-weight:650;padding:14px 6px}
+#appendix summary:hover,#appendix details[open] summary{background:#e3f1e9}
+#appendix small{font-weight:400;color:var(--soft);white-space:nowrap}
+#appendix ul{margin:14px 0 22px;padding-left:28px}
+@media print{
+ #appendix summary{break-after:avoid;padding:6px 0}
+ #appendix details::details-content{content-visibility:visible}
+}
 </style>
 </head>
 <body>
@@ -286,6 +296,7 @@ a{color:inherit}
 <a href="#account" class="sub"><b>2.1</b>Quản lý tài khoản</a>
 <a href="#membership" class="sub"><b>2.2</b>Tham gia nhiều nhóm</a>
 <a href="#device" class="sub"><b>2.3</b>Dùng nhiều thiết bị</a>
+<a href="#appendix">Phụ lục · 46 câu hỏi</a>
 </nav>
 <div class="siderefs">
 <a href="https://github.com/Ultron-HCMUS/project-docs/issues/7">Issue #7 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
@@ -401,7 +412,7 @@ a{color:inherit}
 <li><strong><a href="https://github.com/Ultron-HCMUS/project-docs/blob/docs/issue-5-agent-authority/docs/meetings/issue-5/agenda/references/03-core-workflows.md">03 · Phú</a></strong> — Đối chiếu ba luồng xếp lịch và phân công, theo dõi tiến độ, bàn giao với phần 01 và 02. Làm rõ ai xác nhận ở từng bước và khi nào B chính thức nhận việc.</li>
 <li><strong>Cả nhóm</strong> — Cân nhắc cách quản lý tài khoản, mức độ tự vận hành và phạm vi demo. Hỗ trợ nhiều Workspace vẫn cho phép thử nghiệm với một nhóm. Đăng nhập nhiều thiết bị chưa quyết định cách đồng bộ lịch sử, thông báo hay quyền dùng công cụ.</li>
 </ul>
-<p>Theo <a href="https://github.com/Ultron-HCMUS/project-docs/issues/5#issuecomment-8179870246">phân công tại Issue #5</a>, nhóm sản phẩm gửi kết quả trước <strong>20h ngày 01/01/2027</strong>. Các câu hỏi dài hạn về lưu trữ, quyền riêng tư và phối hợp giữa nhiều Instance được <a href="https://github.com/Ultron-HCMUS/project-docs/issues/5#issuecomment-8191853011">lưu riêng tại Issue #5</a>.</p>
+<p>Theo <a href="https://github.com/Ultron-HCMUS/project-docs/issues/5#issuecomment-8179870246">phân công tại Issue #5</a>, nhóm sản phẩm gửi kết quả trước <strong>20h ngày 01/01/2027</strong>. Xem thêm <a href="#appendix">46 câu hỏi còn bỏ ngỏ trong phụ lục</a>.</p>
 <h2 id="options">Các phương án đã cân nhắc</h2>
 <p>Các phần dưới đây giữ lại phân tích ban đầu của Codex để tra cứu. Khi viết phần riêng, dùng bảng giả định ở đầu trang. Riêng mục 2.1, đề xuất Local Account của Codex vẫn chỉ là một phương án.</p>
 </section>
@@ -954,6 +965,92 @@ a{color:inherit}
 <li>Có vấn đề nào trong mục 02 chưa cần giải quyết ở thời điểm hiện tại không?</li>
 </ul>
 </div>
+</section>
+<section id="appendix" class="chapter">
+<h2><span>Phụ lục</span>Những câu hỏi còn bỏ ngỏ</h2>
+<p>Vỹ ghi lại 46 câu hỏi này khi tìm hiểu về tài khoản, Workspace và bộ nhớ cá nhân của Ultron. Nhóm có thể mở từng chủ đề để tham khảo khi cần. Buổi họp này chưa cần trả lời các câu hỏi trong phụ lục.</p>
+<p><a href="https://github.com/Ultron-HCMUS/project-docs/issues/5#issuecomment-8191853011">Bản gốc trên Issue #5</a></p>
+<details>
+<summary>01. Danh tính và xác thực <small>· 6 câu hỏi</small></summary>
+<ul>
+<li>Hai Instance độc lập xác thực danh tính của cùng một người dùng bằng cách nào?</li>
+<li>Làm thế nào để thiết lập sự tin cậy giữa hai Instance?</li>
+<li>Một Instance có thể xác thực người dùng khi mất kết nối Internet không?</li>
+<li>Nếu dịch vụ quản lý tài khoản gốc ngừng hoạt động thì các Instance còn hoạt động được không?</li>
+<li>Người dùng có thể chuyển từ Local Account sang Global Account mà vẫn giữ nguyên dữ liệu không?</li>
+<li>Làm thế nào để liên kết danh tính người dùng giữa Telegram, Google, web và ứng dụng cá nhân?</li>
+</ul>
+</details>
+<details>
+<summary>02. Lưu trữ và đồng bộ bộ nhớ cá nhân <small>· 7 câu hỏi</small></summary>
+<ul>
+<li>Personal Memory được lưu trên server, thiết bị cá nhân hay Home Instance?</li>
+<li>Nếu người dùng sử dụng nhiều thiết bị thì đâu là nơi lưu trữ bộ nhớ chính?</li>
+<li>Khi hai thiết bị đồng thời cập nhật cùng một thông tin thì xử lý xung đột như thế nào?</li>
+<li>Nếu thiết bị lưu trữ Personal Memory đang offline thì Ultron có thể tiếp tục điều phối công việc không?</li>
+<li>Khi người dùng mất hoặc thay đổi thiết bị thì khôi phục Personal Memory bằng cách nào?</li>
+<li>Nếu người dùng chỉ sử dụng Telegram hoặc web thì thành phần nào chịu trách nhiệm quản lý Personal Memory?</li>
+<li>Personal Memory có thể được xuất, sao lưu và di chuyển sang Instance khác không?</li>
+</ul>
+</details>
+<details>
+<summary>03. Phân loại và sử dụng bộ nhớ <small>· 8 câu hỏi</small></summary>
+<ul>
+<li>Làm thế nào để Ultron phân biệt Global Personal Memory, Instance-specific Personal Memory và Shared Memory?</li>
+<li>Ai quyết định một thông tin thuộc phạm vi bộ nhớ nào?</li>
+<li>Người dùng chủ động chỉ định, LLM tự phân loại, hệ thống sử dụng rule hay kết hợp các cách trên?</li>
+<li>Khi Ultron không chắc chắn về phạm vi của một thông tin thì xử lý như thế nào?</li>
+<li>Một thông tin có thể đồng thời thuộc nhiều phạm vi bộ nhớ không?</li>
+<li>Làm thế nào để tránh đưa nhầm thông tin của Workspace này vào context của Workspace khác?</li>
+<li>Làm thế nào để phân biệt một ghi chú nháp cá nhân với một quyết định chính thức của tập thể?</li>
+<li>Khi người dùng cung cấp thông tin mới mâu thuẫn với thông tin đã được ghi nhớ trước đó thì Ultron xử lý như thế nào?</li>
+</ul>
+</details>
+<details>
+<summary>04. Quyền riêng tư và quyền sở hữu dữ liệu <small>· 7 câu hỏi</small></summary>
+<ul>
+<li>Làm thế nào để bảo vệ dữ liệu cá nhân trước chính người quản trị máy chủ?</li>
+<li>Nếu dữ liệu được mã hóa thì Ultron sẽ truy xuất và sử dụng dữ liệu đó để suy luận như thế nào?</li>
+<li>Ai quản lý khóa mã hóa và người dùng khôi phục quyền truy cập bằng cách nào?</li>
+<li>Người dùng có thể kiểm tra Ultron đang ghi nhớ những thông tin nào về mình không?</li>
+<li>Người dùng có thể biết thông tin cá nhân nào đã được sử dụng để trả lời người khác không?</li>
+<li>Làm thế nào để phân biệt quyền sử dụng thông tin và quyền tiết lộ thông tin?</li>
+<li>Làm thế nào để tránh việc thành viên khác suy ra những thông tin riêng tư thông qua nhiều yêu cầu liên tiếp?</li>
+</ul>
+</details>
+<details>
+<summary>05. Cấp quyền và thu hồi quyền <small>· 6 câu hỏi</small></summary>
+<ul>
+<li>Personal Memory có mặc định được sử dụng trong mọi Workspace không?</li>
+<li>Người dùng cấp quyền theo Instance, Workspace, thành viên, loại dữ liệu hay từng mục đích sử dụng?</li>
+<li>Quyền được cấp có thời hạn hay tồn tại đến khi bị thu hồi?</li>
+<li>Khi người dùng thu hồi quyền thì dữ liệu đã được đồng bộ trước đó sẽ được xử lý như thế nào?</li>
+<li>Những thông tin Ultron đã tổng hợp hoặc suy luận từ dữ liệu bị thu hồi có còn được sử dụng không?</li>
+<li>Nếu một tác vụ đang được thực hiện mà người dùng thu hồi quyền giữa chừng thì sao?</li>
+</ul>
+</details>
+<details>
+<summary>06. Vòng đời tài khoản và dữ liệu <small>· 6 câu hỏi</small></summary>
+<ul>
+<li>Khi người dùng rời một Workspace thì những dữ liệu nào được giữ lại?</li>
+<li>Khi người dùng rời một Instance thì Personal Memory của họ sẽ đi đâu?</li>
+<li>Những đóng góp của thành viên đã rời nhóm có tiếp tục tồn tại trong Shared Memory không?</li>
+<li>Khi một Instance bị xóa hoặc ngừng hoạt động thì người dùng có thể lấy lại dữ liệu cá nhân không?</li>
+<li>Người dùng có thể thay đổi Home Instance mà vẫn duy trì danh tính và bộ nhớ cá nhân của mình không?</li>
+<li>Khi người dùng yêu cầu xóa tài khoản, những thông tin liên quan đến công việc chung được xử lý như thế nào?</li>
+</ul>
+</details>
+<details>
+<summary>07. Phối hợp giữa nhiều Instance <small>· 6 câu hỏi</small></summary>
+<ul>
+<li>Các Instance giao tiếp trực tiếp với nhau hay thông qua một dịch vụ trung gian?</li>
+<li>Một Instance có thể yêu cầu Instance khác cung cấp thông tin hoặc thực hiện hành động không?</li>
+<li>Làm thế nào để kiểm tra quyền hạn của một yêu cầu xuất phát từ Instance khác?</li>
+<li>Khi hai Instance có chính sách bảo mật khác nhau thì chính sách nào được ưu tiên?</li>
+<li>Khi một hành động ảnh hưởng đến nhiều Instance thì ai có thẩm quyền phê duyệt?</li>
+<li>Nếu một Instance mất kết nối giữa quá trình phối hợp thì xử lý như thế nào?</li>
+</ul>
+</details>
 </section>
 <footer><a href="#start">↑ Về đầu trang</a><a href="https://github.com/Ultron-HCMUS/project-docs/pull/8">Thảo luận trên PR #8 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a></footer>
 </main>
