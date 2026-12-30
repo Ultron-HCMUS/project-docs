@@ -1,39 +1,76 @@
-# Ultron — Thống nhất giả định chung trước khi nghiên cứu
+# Ultron — Giả định chung cho nghiên cứu sản phẩm
 
-[Issue #7](https://github.com/Ultron-HCMUS/project-docs/issues/7) · [Phân công ở Issue #5](https://github.com/Ultron-HCMUS/project-docs/issues/5#issuecomment-8179870246) · [Thảo luận trên PR #8](https://github.com/Ultron-HCMUS/project-docs/pull/8)
+[Issue #7](https://github.com/Ultron-HCMUS/project-docs/issues/7) · [Phân công ở Issue #5](https://github.com/Ultron-HCMUS/project-docs/issues/5#issuecomment-8179870246) · [Thảo luận trên PR #8](https://github.com/Ultron-HCMUS/project-docs/pull/8) · [Bản HTML](index.html)
 
-**Thành viên phụ trách** · Vỹ, Quân, Phú
+Vỹ, Quân và Phú đã thống nhất **9 giả định để viết các phần 01–03 ở [PR #6](https://github.com/Ultron-HCMUS/project-docs/pull/6)**. Cả ba chọn 01B, 2.2B và 2.3B. **Mục 2.1 vẫn để mở.** Cả nhóm sẽ bàn cách đăng nhập và phạm vi MVP trong buổi họp ngày 03/01/2027.
 
-Đọc trực tiếp trên GitHub hoặc tải [index.html](index.html) về và mở bằng trình duyệt để xem sơ đồ.
+[Đề xuất tổng hợp của Vỹ](https://github.com/Ultron-HCMUS/project-docs/pull/8#issuecomment-8194063426) · [Phú xác nhận](https://github.com/Ultron-HCMUS/project-docs/pull/8#issuecomment-8210250936) · [Quân xác nhận](https://github.com/Ultron-HCMUS/project-docs/pull/8#pullrequestreview-6556810961)
 
-## Mục đích của tài liệu
+<a name="summary"></a>
 
-Trước khi bắt đầu nghiên cứu phần cá nhân, cả ba thành viên cần có một cách hình dung tương đối thống nhất về Ultron.
+## 9 giả định dùng chung
 
-Ví dụ, nếu Vỹ đang nghiên cứu theo hướng một Ultron phục vụ nhiều tập thể, trong khi Quân và Phú lại hình dung mỗi tập thể sử dụng một Ultron độc lập, kết quả nghiên cứu có thể thiếu nhất quán khi tổng hợp.
+| Mục | Điều cả ba dùng để nghiên cứu |
+| --- | --- |
+| 01 · Instance | Một bản Ultron chạy độc lập (Instance) có thể phục vụ nhiều nhóm (Workspace). |
+| 02 · Người dùng | Một người có thể tham gia nhiều Instance độc lập. |
+| 03 · Hồ sơ | Mỗi người có hồ sơ thành viên riêng tại từng Instance. |
+| 04 · Tài khoản | Trong cùng một Instance, một tài khoản có thể tham gia nhiều Workspace. |
+| 05 · Vai trò | Cùng một người có thể là trưởng nhóm ở Workspace này và là thành viên ở Workspace khác. Quyền hạn tùy từng Workspace. |
+| 06 · Bộ nhớ cá nhân | Mỗi người có Personal Memory riêng tại từng Instance. Tuần này chưa xét đồng bộ bộ nhớ giữa các Instance. |
+| 07 · Bộ nhớ chung | Mỗi Workspace có Shared Memory riêng. |
+| 08 · Thiết bị | Một tài khoản có thể đăng nhập đồng thời trên nhiều thiết bị. |
+| 09 · Quyền riêng tư | Ultron chỉ được dùng thông tin cá nhân trong phạm vi người dùng cho phép. |
 
-Tài liệu này được xây dựng nhằm giải quyết vấn đề đó.
+### A dùng Ultron ở nhà rồi được B mời vào nhóm đồ án
 
-> **Lưu ý về nội dung**
->
-> Các khái niệm, phương án, phân tích và đề xuất dưới đây do Codex gợi ý trong quá trình brainstorm cùng Vỹ.
->
-> Vỹ cũng chưa mặc định đồng ý với các đề xuất này.
->
-> Cả ba thành viên cần trực tiếp đọc, đánh giá và đưa ra quan điểm cá nhân. Nếu đồng ý, hãy giải thích lý do. Nếu chưa đồng ý, hãy chỉ ra vấn đề hoặc đề xuất phương án khác.
->
-> Mọi người hoàn toàn có thể phản biện ngay cả câu hỏi được đặt ra nếu cảm thấy chưa cần thiết hoặc đang phức tạp hóa bài toán.
+Nếu cả hai nhóm cùng dùng Instance 1, A có thể dùng một tài khoản để tham gia cả hai Workspace. Nếu B tự triển khai Instance 2, A có thêm một hồ sơ tại đó. Việc A dùng lại thông tin đăng nhập hay tạo tài khoản mới ở Instance 2 vẫn đang được nghiên cứu.
 
-Những đề xuất dưới đây đều là **giả định tạm phục vụ việc nghiên cứu tuần này**. Các quyết định chính thức sẽ được thảo luận trong buổi họp Chủ nhật.
+```text
+Cách 1 · B tạo thêm nhóm trên hệ thống A đang dùng
+Instance 1 · A dùng một hồ sơ trên laptop và điện thoại
+├── Workspace Gia đình · A và C
+└── Workspace Đồ án · A và B
 
-## Mục lục
+Cách 2 · B tự triển khai Ultron
+A dùng laptop và điện thoại
+├── Instance 1 · Hồ sơ A và bộ nhớ cá nhân tại nhà
+│   └── Workspace Gia đình · A và C
+└── Instance 2 · Hồ sơ A và bộ nhớ cá nhân tại dự án
+    └── Workspace Đồ án · A và B
+```
+
+Đây là hai cách đặt nhóm Đồ án. Khi B nhờ tìm giờ họp, Ultron có thể dùng giờ bận mà A cho phép sử dụng cho nhóm Đồ án. Việc này không cho phép Ultron kể cho B lý do A bận hoặc tự đọc lịch từ Instance khác.
+
+### Bốn câu hỏi trên PR #8
+
+| Nội dung | Vỹ | Quân | Phú | Kết quả tạm |
+| --- | --- | --- | --- | --- |
+| [01 · Instance](#instance) | B | B | B | Một Instance có thể phục vụ nhiều Workspace. |
+| [2.1 · Đăng nhập](#account) | Để mở | A trước, có thể mở rộng sang C | B | Để mở. Các luồng của Quân và Phú bắt đầu sau khi người dùng đăng nhập và tham gia nhóm thành công. |
+| [2.2 · Tài khoản và nhóm](#membership) | B | B | B | Một tài khoản có thể tham gia nhiều Workspace trong một Instance. |
+| [2.3 · Thiết bị](#device) | B | B | B | Có thể đăng nhập nhiều thiết bị cùng lúc. |
+
+**Vì sao để mở mục 2.1?** [Quân](https://github.com/Ultron-HCMUS/project-docs/pull/8#issuecomment-8193404044) muốn mỗi Instance tự quản lý đăng nhập để có thể hoạt động độc lập (Local Account), sau này có thể hỗ trợ thêm dịch vụ đăng nhập bên ngoài (Hybrid). [Phú](https://github.com/Ultron-HCMUS/project-docs/pull/8#issuecomment-8192313132) muốn người dùng chỉ đăng nhập bằng một tài khoản chung (Global Account) để đỡ phải tạo tài khoản ở từng nơi. Cả hai cách đều cho phép mỗi Instance giữ hồ sơ và bộ nhớ cá nhân riêng.
+
+## Những việc còn lại ở PR #6
+
+- **[01 · Vỹ](https://github.com/Ultron-HCMUS/project-docs/blob/docs/issue-5-agent-authority/docs/meetings/issue-5/agenda/references/01-user-workspace.md)** — So sánh bước đăng nhập khi A nhận lời mời. Mô tả cách A chọn đúng nhóm khi nhắn riêng, đổi thiết bị và rời nhóm. Đối chiếu trường hợp dùng web hoặc Telegram với trường hợp cài ứng dụng kết nối backend.
+- **[02 · Quân](https://github.com/Ultron-HCMUS/project-docs/blob/docs/issue-5-agent-authority/docs/meetings/issue-5/agenda/references/02-interaction.md)** — Xác định ai được xem gì, lúc nào cần hỏi lại và thông tin nào được phép gửi cho nhóm. Ví dụ, A nói riêng rằng có thể giao trễ. Khi nào Ultron được báo cho B?
+- **[03 · Phú](https://github.com/Ultron-HCMUS/project-docs/blob/docs/issue-5-agent-authority/docs/meetings/issue-5/agenda/references/03-core-workflows.md)** — Đối chiếu ba luồng xếp lịch và phân công, theo dõi tiến độ, bàn giao với phần 01 và 02. Làm rõ ai xác nhận ở từng bước và khi nào B chính thức nhận việc.
+- **Cả nhóm** — Cân nhắc cách quản lý tài khoản, mức độ tự vận hành và phạm vi demo. Hỗ trợ nhiều Workspace vẫn cho phép thử nghiệm với một nhóm. Đăng nhập nhiều thiết bị chưa quyết định cách đồng bộ lịch sử, thông báo hay quyền dùng công cụ.
+
+Theo [phân công tại Issue #5](https://github.com/Ultron-HCMUS/project-docs/issues/5#issuecomment-8179870246), nhóm sản phẩm gửi kết quả trước **20h ngày 01/01/2027**. Các câu hỏi dài hạn về lưu trữ, quyền riêng tư và phối hợp giữa nhiều Instance được [lưu riêng tại Issue #5](https://github.com/Ultron-HCMUS/project-docs/issues/5#issuecomment-8191853011).
+
+## Các phương án đã cân nhắc
+
+Các phần dưới đây giữ lại phân tích ban đầu của Codex để tra cứu. Khi viết phần riêng, dùng bảng giả định ở đầu trang. Riêng mục 2.1, đề xuất Local Account của Codex vẫn chỉ là một phương án.
 
 - [01. Một Ultron Instance có thể phục vụ bao nhiêu Workspace?](#instance)
 - [02. Người dùng, tài khoản và thiết bị được tổ chức như thế nào?](#user)
   - [2.1. Tài khoản người dùng được quản lý ở đâu?](#account)
   - [2.2. Một tài khoản có thể tham gia nhiều Workspace không?](#membership)
   - [2.3. Một tài khoản có thể sử dụng trên nhiều thiết bị không?](#device)
-- [Tổng kết và xác nhận ý kiến](#summary)
 
 <a name="instance"></a>
 
@@ -519,48 +556,3 @@ Chưa cần mặc định toàn bộ dữ liệu, lịch sử trò chuyện và 
 - Một tài khoản có nên tham gia nhiều Workspace không?
 - Việc sử dụng nhiều thiết bị có phải là một giả định cần thiết cho lần nghiên cứu này không?
 - Có vấn đề nào trong mục 02 chưa cần giải quyết ở thời điểm hiện tại không?
-
-<a name="summary"></a>
-
-## Tổng kết — Thống nhất giả định chung
-
-### Sơ đồ tổng hợp mô hình Codex đề xuất
-
-```text
-Ultron Instance
-│
-├── Accounts
-│   ├── Account A ── Laptop, điện thoại
-│   ├── Account B ── Laptop
-│   └── Account C ── Điện thoại
-│
-├── Workspace Gia đình
-│   └── A, C
-│
-└── Workspace Đồ án
-    └── A, B
-```
-
-Trong ví dụ này, A chỉ có một tài khoản và tham gia cả hai nhóm. B chỉ tham gia nhóm đồ án. C chỉ tham gia nhóm gia đình.
-
-### Bảng tổng hợp ý kiến thành viên
-
-| Nội dung | Codex gợi ý | Vỹ | Quân | Phú | Thống nhất |
-| --- | --- | --- | --- | --- | --- |
-| [01. Instance và Workspace](#instance) | B — Nhiều Workspace | — | — | — | — |
-| [2.1. Quản lý Account](#account) | A — Local Account | — | — | — | — |
-| [2.2. Account và Workspace](#membership) | B — Nhiều Workspace | — | — | — | — |
-| [2.3. Account và Device](#device) | B — Nhiều thiết bị | — | — | — | — |
-
-Dấu **—** nghĩa là chưa có ý kiến được ghi nhận hoặc chưa thống nhất. Nếu chọn phương án A ở mục 01, có thể ghi “Không áp dụng” ở mục 2.2.
-
-### Hướng dẫn thảo luận
-
-Mỗi thành viên đọc toàn bộ tài liệu và đưa ra ý kiến cá nhân trên [PR #8](https://github.com/Ultron-HCMUS/project-docs/pull/8).
-
-- Bạn lựa chọn phương án nào ở từng mục? Vì sao?
-- Có phương án nào khác chưa được đề cập không?
-- Có vấn đề nào đang bị phức tạp hóa quá mức không?
-- Những giả định trên đã đủ để bạn bắt đầu nghiên cứu phần cá nhân chưa? Nếu chưa thì còn thiếu gì?
-
-Sau khi cả ba thống nhất, Vỹ sẽ cập nhật lại bảng tổng hợp và sơ đồ tương ứng với kết quả thảo luận.
