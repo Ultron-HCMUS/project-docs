@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ultron · 03 · Phú — Ba luồng nghiệp vụ chính</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-padding: 2rem; }
+    body { margin: 0; color: #172e31; background: #faf8f2; font: 16px/1.65 'Be Vietnam Pro', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; }
+    main, nav { max-width: 1100px; margin: auto; padding: 0 5%; }
+    header { background: #143939; color: #fff; }
+    nav { display: flex; flex-wrap: wrap; gap: 12px 24px; padding-block: 20px; align-items: center; }
+    nav, small { font: 14px/1.5 'Be Vietnam Pro', 'Segoe UI', Roboto, sans-serif; font-weight: 500; }
+    nav a { color: #ddf3e6; text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+    a { color: #006455; text-underline-offset: 3px; overflow-wrap: anywhere; }
+    article { padding: 44px 0; border-bottom: 1px solid #b9c7bd; }
+    article:last-of-type { border-bottom: none; }
+    h1, h2, h3 { font-family: 'Be Vietnam Pro', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; font-weight: 700; line-height: 1.25; }
+    h1 { font-size: clamp(28px, 4.2vw, 46px); letter-spacing: -.02em; margin: 14px 0 18px; }
+    h2 { font-size: 26px; margin-top: 0; color: #143939; }
+    small { color: #935524; letter-spacing: .08em; display: block; }
+    li { margin: 10px 0; }
+    section { overflow-x: auto; margin-top: 16px; }
+    table { border-collapse: collapse; width: 100%; font-size: 15px; }
+    th, td { text-align: left; padding: 12px; vertical-align: top; border-bottom: 1px solid #c8d2c8; }
+    th { background: #204848; color: #fff; }
+    tr:nth-child(even) { background: #ecf1ea; }
+    .callout { background: #e2ece6; border-left: 4px solid #31695a; padding: 16px 20px; margin: 20px 0; }
+    .highlight { background: #f6e8cc; border-left: 4px solid #ab682b; padding: 16px 20px; margin: 20px 0; color: #4d2c10; }
+    code { background: #e8ece6; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; overflow-wrap: anywhere; }
+    footer { padding: 24px 0 48px; color: #54686a; font-size: 14px; }
+    @media (max-width: 700px) {
+      table { min-width: 620px; }
+      article { padding: 28px 0; }
+    }
+    @media print {
+      header, footer { display: none; }
+      body { font-size: 11px; background: #fff; }
+      h1 { font-size: 22px; }
+      article { break-inside: avoid; }
+      table { font-size: 10px; min-width: 0; }
+      th { color: #000; background: #e5ebe7; }
+    }
+  </style>
+</head>
+<body>
+  <header id="top">
+    <nav>
+      <strong>ULTRON / 03 · PHÚ</strong>
+      <a href="#preconditions">Tiền điều kiện</a>
+      <a href="#u1">U1 · Lịch &amp; Phân công</a>
+      <a href="#u2">U2 · Tiến độ &amp; Phụ thuộc</a>
+      <a href="#u3">U3 · Hỏi đáp &amp; Bàn giao</a>
+      <a href="#summary">Tổng hợp</a>
+      <a href="#demo">Demo &amp; Câu hỏi mở</a>
+    </nav>
+  </header>
+
+  <main>
+    <article>
+      <small>ISSUE #5 · PR #6 · BẢN ĐỌC WEB / <a href="03-core-workflows.md">MỞ MARKDOWN</a></small>
+      <h1>03 · Phú — Ba luồng nghiệp vụ chính</h1>
+      <p><a href="../README.md">Đề cương #6</a> · Đã có bản nháp ban đầu theo 9 giả định tạm ở <a href="https://github.com/Ultron-HCMUS/project-docs/pull/8">PR #8</a>, chờ nhóm đối chiếu thêm với mục 01, 02 và nhóm kỹ thuật.</p>
+      <div class="callout">
+        <strong>Câu hỏi xuyên suốt:</strong> A phụ trách <em>Authentication</em>, B phụ trách <em>Payment</em>. Hai người cùng dùng Ultron sẽ bớt được thao tác nào so với dùng lịch chung, bảng việc và trợ lý riêng?
+      </div>
+      <p>Dùng <a href="01-user-workspace.md">giả định 01</a> và <a href="02-interaction.md">nguyên tắc 02</a>. Các luồng dưới đây mô tả trường hợp bình thường trước khi xét ngoại lệ ở <a href="../validation-scenarios.md">phụ lục</a>.</p>
+    </article>
+
+    <article id="preconditions">
+      <h2>Tiền điều kiện đã thống nhất (theo PR #8)</h2>
+      <ul>
+        <li><strong>Người dùng và quyền trong Workspace:</strong> A và B đã xác thực và có hồ sơ thành viên riêng trong cùng một Workspace dự án (<code>workspace_id</code>), với vai trò và quyền hạn gắn theo từng Workspace.</li>
+        <li><strong>Một người dùng nhiều Workspace và thiết bị:</strong> Mỗi tài khoản có thể tham gia nhiều Workspace khác nhau trên cùng Instance và đăng nhập đồng thời trên nhiều thiết bị (laptop, điện thoại).</li>
+        <li><strong>Tách biệt bộ nhớ:</strong> <strong>Personal Memory</strong> gắn riêng theo từng Instance (tạm chưa đồng bộ xuyên Instance), chỉ dùng cho Workspace khi được cho phép; <strong>Shared Memory</strong> được cô lập chặt theo từng <code>workspace_id</code>.</li>
+        <li><strong>Nguyên tắc riêng tư:</strong> Dữ liệu cá nhân chỉ dùng đúng phạm vi đã đồng ý, không tự động tiết lộ lý do cá nhân ra nhóm hay sang Workspace khác.</li>
+      </ul>
+    </article>
+
+    <article id="u1">
+      <h2>U1 · Điều phối lịch và phân công</h2>
+      <p>B nhờ tìm giờ review mà cả hai đều tham gia được và nhờ A chuẩn bị tài khoản thử.</p>
+      <section>
+        <table>
+          <thead>
+            <tr>
+              <th>Bước</th>
+              <th>Người và kênh</th>
+              <th>Ultron làm gì</th>
+              <th>Ai xác nhận</th>
+              <th>Kết quả, người nhận</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Điều kiện ban đầu và yêu cầu</strong></td>
+              <td>B nhắn trên kênh chung của Workspace (hoặc chat riêng có gắn ngữ cảnh Workspace dự án).</td>
+              <td>Xác định đúng <code>workspace_id</code>, kiểm tra B là thành viên hợp lệ; nhận diện hai ý: (1) tìm giờ review chung A–B, (2) đề nghị A tạo tài khoản thử.</td>
+              <td>Chưa cần xác nhận (mới là yêu cầu khởi tạo).</td>
+              <td>Hệ thống ghi nhận yêu cầu đang chờ thu thập dữ liệu.</td>
+            </tr>
+            <tr>
+              <td><strong>Thu thập dữ liệu được phép</strong></td>
+              <td>Ultron gửi hỏi riêng cho A (trên thiết bị A đang online) nếu A chưa bật quyền đọc trạng thái bận sẵn cho Workspace này.</td>
+              <td>Đọc lịch/trạng thái bận trong Personal Memory tại Instance của A và B (chỉ lấy khung giờ bận/rảnh, <strong>không đọc lý do cá nhân</strong>); kiểm tra tải việc hiện tại của A trong Shared Memory của Workspace.</td>
+              <td>A đồng ý dùng trạng thái bận để tìm giờ họp và xác nhận có nhận làm tài khoản thử hay không.</td>
+              <td>Ultron tổng hợp được các khung giờ trống chung và trạng thái sẵn sàng của A.</td>
+            </tr>
+            <tr>
+              <td><strong>Đề xuất và xác nhận</strong></td>
+              <td>Ultron trả đề xuất vào kênh chung (hoặc gửi riêng cho A và B duyệt trên laptop/điện thoại).</td>
+              <td>Gợi ý 2–3 khung giờ review trống chung (ví dụ 15:00 thứ Năm) và đề xuất gán task &ldquo;Chuẩn bị tài khoản thử&rdquo; cho A với mốc hạn trước giờ review. <strong>Đây mới là đề xuất, chưa ghi lịch/task chính thức.</strong></td>
+              <td>Cả A và B xác nhận khung giờ; riêng A xác nhận nhận đầu việc tài khoản thử.</td>
+              <td>Chốt được khung giờ và người nhận việc.</td>
+            </tr>
+            <tr>
+              <td><strong>Thực thi và trả kết quả</strong></td>
+              <td>Ultron phản hồi trên kênh chung của Workspace và gửi nhắc nhẹ cho A, B.</td>
+              <td>Ghi lịch review vào lịch chung của Workspace, tạo/cập nhật đầu việc cho A trong Shared Memory (<code>workspace_id</code>), gắn liên kết phụ thuộc tới việc kiểm thử của B.</td>
+              <td>Không cần xác nhận thêm (đã duyệt ở bước 3).</td>
+              <td>A và B nhận xác nhận lịch + task; <strong>lý do bận riêng tư của A và B hoàn toàn không bị lộ</strong> ra kênh chung.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </article>
+
+    <article id="u2">
+      <h2>U2 · Tiến độ và phụ thuộc</h2>
+      <p>B cần tài khoản thử trước khi kiểm thử Payment. A báo dự kiến giao muộn một ngày.</p>
+      <section>
+        <table>
+          <thead>
+            <tr>
+              <th>Bước</th>
+              <th>Người và kênh</th>
+              <th>Ultron làm gì</th>
+              <th>Ai xác nhận</th>
+              <th>Kết quả, người nhận</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Điều kiện ban đầu và yêu cầu</strong></td>
+              <td>A nhắn trên chat riêng với Ultron (hoặc cập nhật trên kênh chung): <em>&ldquo;Phần tài khoản thử chắc mai mình mới xong, trễ một ngày.&rdquo;</em></td>
+              <td>Xác định <code>workspace_id</code> liên quan đến đầu việc của A; nếu A nhắn ở chat riêng và tham gia nhiều Workspace thì hỏi xác nhận đúng Workspace dự án.</td>
+              <td>A xác nhận cập nhật tiến độ cho đúng đầu việc thuộc Workspace dự án.</td>
+              <td>Ghi nhận thông tin thay đổi dự kiến từ A.</td>
+            </tr>
+            <tr>
+              <td><strong>Thu thập dữ liệu được phép</strong></td>
+              <td>Ultron tự đối chiếu trong bộ nhớ hệ thống (không hỏi thêm người ngoài).</td>
+              <td>Đọc <strong>Shared Memory</strong> của <code>workspace_id</code> để tìm các đầu việc đang phụ thuộc vào &ldquo;tài khoản thử&rdquo; của A &rarr; phát hiện task &ldquo;Kiểm thử Payment&rdquo; của B bị ảnh hưởng trực tiếp và lịch review ở U1 có nguy cơ trễ.</td>
+              <td>Chưa cần xác nhận (mới là bước phát hiện phụ thuộc).</td>
+              <td>Xác định chính xác người bị ảnh hưởng là B (và người chủ trì lịch review nếu có).</td>
+            </tr>
+            <tr>
+              <td><strong>Đề xuất và xác nhận</strong></td>
+              <td>Ultron báo riêng cho B (trên thiết bị B đang dùng) và gợi ý phương án điều chỉnh cho A và B.</td>
+              <td>Tóm tắt mức độ ảnh hưởng (<em>&ldquo;Tài khoản thử giao trễ 1 ngày, mốc kiểm thử Payment của B có thể cần dời tương ứng&rdquo;</em>), chỉ dùng thông tin công việc chung, <strong>không nêu lý do riêng khiến A trễ</strong> nếu A chỉ chia sẻ riêng. Đề xuất dời mốc kiểm thử/review.</td>
+              <td><strong>A và B</strong> cùng đồng ý phương án dời kế hoạch (nếu mốc đó ảnh hưởng cả nhóm thì cần người chủ trì/nhóm xác nhận).</td>
+              <td>Thống nhất được mốc thời gian mới hoặc quyết định giữ nguyên để tìm giải pháp khác.</td>
+            </tr>
+            <tr>
+              <td><strong>Thực thi và trả kết quả</strong></td>
+              <td>Ultron cập nhật trên kênh chung của Workspace (theo mức thông tin được phép công khai).</td>
+              <td>Cập nhật hạn mới của task trong Shared Memory (<code>workspace_id</code>), dời lịch review nếu đã được duyệt và lưu lịch sử thay đổi để tiện tra lại.</td>
+              <td>Đã được các bên liên quan duyệt ở bước 3.</td>
+              <td>A và B (cùng nhóm nếu cần) nắm trạng thái mới đồng bộ, không ai bị bất ngờ khi sát giờ kiểm thử.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </article>
+
+    <article id="u3">
+      <h2>U3 · Hỏi đáp và bàn giao</h2>
+      <p>A bàn giao kiểm thử đăng nhập cho B. B hỏi bước tiếp theo và tài liệu liên quan.</p>
+      <section>
+        <table>
+          <thead>
+            <tr>
+              <th>Bước</th>
+              <th>Người và kênh</th>
+              <th>Ultron làm gì</th>
+              <th>Ai xác nhận</th>
+              <th>Kết quả, người nhận</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Điều kiện ban đầu và yêu cầu</strong></td>
+              <td>A thông báo bàn giao trên kênh chung (hoặc giao việc trên Workspace); sau đó B hỏi Ultron: <em>&ldquo;Mình nhận phần kiểm thử đăng nhập từ A, giờ cần làm tiếp gì và xem tài liệu ở đâu?&rdquo;</em></td>
+              <td>Kiểm tra hồ sơ thành viên của B tại <code>workspace_id</code> để xác nhận B có vai trò/quyền tiếp nhận công việc này; xác định phạm vi câu hỏi thuộc công việc chung của Workspace.</td>
+              <td>A xác nhận bàn giao đầu việc kiểm thử đăng nhập cho B.</td>
+              <td>Hệ thống ghi nhận B là người phụ trách mới của đầu việc này.</td>
+            </tr>
+            <tr>
+              <td><strong>Thu thập dữ liệu được phép</strong></td>
+              <td>Ultron truy xuất dữ liệu trong <code>workspace_id</code>.</td>
+              <td>Đọc <strong>Shared Memory</strong> của Workspace (biên bản chốt phương án, tài liệu thiết kế, danh sách test case đã chạy, đầu việc còn mở của A). <strong>Tuyệt đối tách rời và loại bỏ Personal Memory</strong> của A (như ghi chú nháp, hội thoại riêng A chưa đồng ý chia sẻ).</td>
+              <td>Không cần hỏi lại cho các tài liệu đã thuộc Shared Memory; nếu có phần A mới ghi nháp riêng nhưng cần dùng để bàn giao thì hỏi A đồng ý chuyển sang Shared Memory.</td>
+              <td>Tập hợp đủ ngữ cảnh chung hợp lệ để B tiếp tục công việc.</td>
+            </tr>
+            <tr>
+              <td><strong>Đề xuất và xác nhận</strong></td>
+              <td>Ultron trả lời trực tiếp cho B (trên kênh chung hoặc chat riêng của B).</td>
+              <td>Tổng hợp bản bàn giao ngắn gọn gồm: (1) những gì A đã làm xong, (2) bước tiếp theo B cần làm, (3) link tài liệu/nguồn liên quan trong Workspace, kèm trích dẫn nguồn.</td>
+              <td>B xác nhận đã nắm được bước tiếp theo (hoặc hỏi lại đúng chỗ còn thiếu để Ultron chuyển cho A bổ sung).</td>
+              <td>B sẵn sàng tiếp quản công việc mà không phải đọc lại toàn bộ lịch sử chat dài của A.</td>
+            </tr>
+            <tr>
+              <td><strong>Thực thi và trả kết quả</strong></td>
+              <td>Ultron cập nhật trạng thái bàn giao trong Workspace.</td>
+              <td>Chuyển quyền phụ trách task sang hồ sơ của B trong <code>workspace_id</code>; cập nhật Shared Memory về người giữ việc hiện tại. <em>(Nếu A rời Workspace sau này, quyền đọc Shared Memory của A bị thu hồi nhưng Personal Memory của A không bị ảnh hưởng.)</em></td>
+              <td>Đã xác nhận bàn giao.</td>
+              <td>B tiếp tục được công việc ngay; ranh giới giữa tài liệu chung của nhóm và ghi chú riêng của A vẫn được giữ sạch.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </article>
+
+    <article id="summary">
+      <h2>Tổng hợp giá trị và đối chiếu kỹ thuật</h2>
+      <section>
+        <table>
+          <thead>
+            <tr>
+              <th>Luồng</th>
+              <th>Trạng thái sau khi xong</th>
+              <th>Bước giảm được so với cách hiện tại</th>
+              <th>Bằng chứng cần từ Hermes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>U1</strong></td>
+              <td>Lịch review đã ghi vào lịch chung; task tạo tài khoản thử đã gán cho A; không lộ lý do bận riêng.</td>
+              <td>B không cần nhắn hỏi từng người giờ rảnh rồi tự đối chiếu thủ công với lịch cá nhân và bảng việc; tránh việc trợ lý riêng của A và B không tự nhìn thấy tải việc của nhau.</td>
+              <td>Cách lưu trạng thái đồng thuận theo từng Workspace và tách lý do riêng khỏi trạng thái bận (đối chiếu S1–S2).</td>
+            </tr>
+            <tr>
+              <td><strong>U2</strong></td>
+              <td>Mốc hạn mới được cập nhật đồng bộ trong Shared Memory; B nắm kịp thay đổi trước khi bắt đầu kiểm thử.</td>
+              <td>A không phải tự rà xem việc của mình chậm có ảnh hưởng ai; giảm độ trễ phát hiện nghẽn cổ chai so với việc chờ tới buổi họp mới báo.</td>
+              <td>Khả năng đọc Shared Memory để suy ra phụ thuộc chéo khi cập nhật tiến độ, thay vì chỉ ghi tệp thành công (đối chiếu S3).</td>
+            </tr>
+            <tr>
+              <td><strong>U3</strong></td>
+              <td>B nắm được bước tiếp theo + link nguồn chuẩn; quyền phụ trách task chuyển sang B.</td>
+              <td>B không cần tự lục lại hàng chục tin nhắn/file rời rạc hay hỏi lại A từng bước; trợ lý riêng của A không tự chuyển được ngữ cảnh chung sang cho B mà vẫn giữ sạch ghi chú riêng.</td>
+              <td>Cơ chế phân tách dữ liệu phiên, Personal Memory riêng và Shared Memory theo <code>workspace_id</code> khi đọc/bàn giao (đối chiếu S2 và S3b).</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </article>
+
+    <article id="demo">
+      <h2>Đề xuất luồng demo và điểm cần nhóm chốt thêm</h2>
+      <div class="highlight">
+        <strong>Đề xuất chọn U3 (hoặc chuỗi U2 &rarr; U3) để demo:</strong> Dễ trình diễn trực quan trên một kịch bản thực tế của nhóm (chuyển giao công việc khi thành viên bận/đổi vai trò), thấy rõ ngay hai giá trị cốt lõi của Ultron là <strong>duy trì bộ nhớ chung xuyên suốt</strong> và <strong>tách sạch ghi chú riêng khỏi tài liệu bàn giao</strong> — điều mà 6 trợ lý cá nhân rời rạc khó làm gọn được.
+      </div>
+      <p>Điểm cần đối chiếu thêm với <a href="02-interaction.md">mục 02 của Quân</a> và chuyển sang <a href="https://github.com/Ultron-HCMUS/project-docs/blob/docs/issue-9-hermes-research/docs/meetings/issue-5/hermes-research/07-gap-analysis.md">bảng 07</a>:</p>
+      <ol>
+        <li>Ở U1 và U2, khi một thành viên nhắn ở chat riêng (và tham gia nhiều Workspace), cách nào ít phiền nhất để Ultron xác định đúng <code>workspace_id</code>?</li>
+        <li>Ở U2, khi A báo trễ trên chat riêng, Ultron cần A xác nhận ở mức nào trước khi gửi cảnh báo sang cho B?</li>
+        <li>Xung đột giữa hai lệnh ngang quyền ở U1–U2 (ví dụ hai người cùng yêu cầu dời/hủy lịch) được tách riêng sang <a href="../validation-scenarios.md">phụ lục B</a>.</li>
+      </ol>
+    </article>
+
+    <footer>
+      Ultron-HCMUS · Nhánh <code>docs/issue-5-agent-authority</code> · <a href="#top">Lên đầu trang ↑</a>
+    </footer>
+  </main>
+</body>
+</html>
