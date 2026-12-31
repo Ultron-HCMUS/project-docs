@@ -17,7 +17,7 @@ Cả sáu đọc hết các tệp dưới đây. Cột kết luận được b�
 | 2 | [Mức hỗ trợ](references/02-assistance-level.md) | Vỹ | chưa có |
 | 3 | [Hệ thống có sẵn và bảo mật](references/03-existing-systems.md) | Vượng | chưa có |
 | 4 | [Bộ nhớ](references/04-memory.md) | Phát | chưa có |
-| 5 | [Multi-tenant, multi-user và phân quyền](references/05-access-control.md) | Phúc | chưa có |
+| 5 | [Multi-tenant, multi-user và phân quyền](references/05-access-control.md) · [HTML trình chiếu](references/05-access-control.html) | Phúc | Đề xuất demo phân quyền trong một Workspace. |
 | 6 | [Riêng tư](references/06-privacy.md) | Quân | chưa có |
 
 ## Trong buổi họp
