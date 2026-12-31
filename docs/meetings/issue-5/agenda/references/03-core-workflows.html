@@ -100,7 +100,7 @@
             <tr>
               <td><strong>Điều kiện ban đầu và yêu cầu</strong></td>
               <td>B nhắn trên kênh chung của Workspace (hoặc chat riêng có gắn ngữ cảnh Workspace dự án).</td>
-              <td>Xác định đúng <code>workspace_id</code>, kiểm tra B là thành viên hợp lệ; nhận diện hai ý: (1) tìm giờ review chung A–B, (2) đề nghị A tạo tài khoản thử.</td>
+              <td>Xác định đúng <code>workspace_id</code>, kiểm tra B là thành viên hợp lệ; nếu B nhắn riêng mà chưa rõ Workspace thì hỏi lại trước khi dùng hoặc gửi thông tin; nhận diện hai ý: (1) tìm giờ review chung A–B, (2) đề nghị A tạo tài khoản thử.</td>
               <td>Chưa cần xác nhận (mới là yêu cầu khởi tạo).</td>
               <td>Hệ thống ghi nhận yêu cầu đang chờ thu thập dữ liệu.</td>
             </tr>
@@ -108,13 +108,13 @@
               <td><strong>Thu thập dữ liệu được phép</strong></td>
               <td>Ultron gửi hỏi riêng cho A (trên thiết bị A đang online) nếu A chưa bật quyền đọc trạng thái bận sẵn cho Workspace này.</td>
               <td>Đọc lịch/trạng thái bận trong Personal Memory tại Instance của A và B (chỉ lấy khung giờ bận/rảnh, <strong>không đọc lý do cá nhân</strong>); kiểm tra tải việc hiện tại của A trong Shared Memory của Workspace.</td>
-              <td>A đồng ý dùng trạng thái bận để tìm giờ họp và xác nhận có nhận làm tài khoản thử hay không.</td>
+              <td>A chọn mức quyền dùng trạng thái bận (ví dụ Mức 1: chỉ dùng để xếp lịch, không nói ra) và xác nhận có nhận làm tài khoản thử hay không.</td>
               <td>Ultron tổng hợp được các khung giờ trống chung và trạng thái sẵn sàng của A.</td>
             </tr>
             <tr>
               <td><strong>Đề xuất và xác nhận</strong></td>
               <td>Ultron trả đề xuất vào kênh chung (hoặc gửi riêng cho A và B duyệt trên laptop/điện thoại).</td>
-              <td>Gợi ý 2–3 khung giờ review trống chung (ví dụ 15:00 thứ Năm) và đề xuất gán task &ldquo;Chuẩn bị tài khoản thử&rdquo; cho A với mốc hạn trước giờ review. <strong>Đây mới là đề xuất, chưa ghi lịch/task chính thức.</strong></td>
+              <td>Gợi ý 2–3 khung giờ phù hợp chung (ví dụ 15:00 thứ Năm; nếu A mới cho Mức 1 thì <strong>không nêu đích danh ai bận giờ nào</strong>) và đề xuất gán task &ldquo;Chuẩn bị tài khoản thử&rdquo; cho A với mốc hạn trước giờ review. <strong>Đây mới là đề xuất, chưa ghi lịch/task chính thức.</strong></td>
               <td>Cả A và B xác nhận khung giờ; riêng A xác nhận nhận đầu việc tài khoản thử.</td>
               <td>Chốt được khung giờ và người nhận việc.</td>
             </tr>
@@ -148,7 +148,7 @@
             <tr>
               <td><strong>Điều kiện ban đầu và yêu cầu</strong></td>
               <td>A nhắn trên chat riêng với Ultron (hoặc cập nhật trên kênh chung): <em>&ldquo;Phần tài khoản thử chắc mai mình mới xong, trễ một ngày.&rdquo;</em></td>
-              <td>Xác định <code>workspace_id</code> liên quan đến đầu việc của A; nếu A nhắn ở chat riêng và tham gia nhiều Workspace thì hỏi xác nhận đúng Workspace dự án.</td>
+              <td>Xác định <code>workspace_id</code> liên quan đến đầu việc của A; nếu A nhắn ở chat riêng và chưa rõ Workspace thì hỏi lại trước khi dùng hoặc gửi thông tin.</td>
               <td>A xác nhận cập nhật tiến độ cho đúng đầu việc thuộc Workspace dự án.</td>
               <td>Ghi nhận thông tin thay đổi dự kiến từ A.</td>
             </tr>
@@ -161,10 +161,10 @@
             </tr>
             <tr>
               <td><strong>Đề xuất và xác nhận</strong></td>
-              <td>Ultron báo riêng cho B (trên thiết bị B đang dùng) và gợi ý phương án điều chỉnh cho A và B.</td>
-              <td>Tóm tắt mức độ ảnh hưởng (<em>&ldquo;Tài khoản thử giao trễ 1 ngày, mốc kiểm thử Payment của B có thể cần dời tương ứng&rdquo;</em>), chỉ dùng thông tin công việc chung, <strong>không nêu lý do riêng khiến A trễ</strong> nếu A chỉ chia sẻ riêng. Đề xuất dời mốc kiểm thử/review.</td>
-              <td><strong>A và B</strong> cùng đồng ý phương án dời kế hoạch (nếu mốc đó ảnh hưởng cả nhóm thì cần người chủ trì/nhóm xác nhận).</td>
-              <td>Thống nhất được mốc thời gian mới hoặc quyết định giữ nguyên để tìm giải pháp khác.</td>
+              <td>Trước tiên Ultron nhắn riêng cho A; chỉ sau khi A duyệt mới gửi bản rút gọn sang cho B (trên thiết bị B đang dùng).</td>
+              <td>Nếu A chỉ báo trễ trong chat riêng (Mức 0), Ultron soạn sẵn bản rút gọn (<em>&ldquo;Tài khoản thử giao trễ 1 ngày, mốc kiểm thử Payment có thể cần dời tương ứng&rdquo;</em>, <strong>không nêu lý do riêng</strong>) để A duyệt trước <strong>đúng câu sẽ gửi và người nhận (B)</strong>. Nếu A từ chối hoặc chưa trả lời, Ultron <strong>không gửi sang B</strong>, chỉ nhắc riêng A về ảnh hưởng tới B (xem thêm câu hỏi mở ở <a href="02-interaction.md">mục 02</a>). Sau khi A duyệt, gửi cho B để đề xuất dời mốc kiểm thử/review.</td>
+              <td><strong>Bước 1:</strong> A duyệt đúng câu sẽ gửi và người nhận B. <strong>Bước 2:</strong> A và B cùng đồng ý phương án dời kế hoạch (nếu ảnh hưởng cả nhóm thì cần người chủ trì/nhóm xác nhận).</td>
+              <td>Thống nhất được mốc thời gian mới hoặc giữ nguyên; nếu A không duyệt gửi thì giữ trạng thái chờ và tiếp tục nhắc riêng A.</td>
             </tr>
             <tr>
               <td><strong>Thực thi và trả kết quả</strong></td>
