@@ -13,7 +13,7 @@
 | [06 · Execution](06-execution.md) | Vượng | Lời gọi thực tế, thời điểm hỏi duyệt và kết quả sau thực thi |
 | [07 · Gap Analysis](07-gap-analysis.md) | Vượng tổng hợp | Nối bằng chứng kỹ thuật với từng yêu cầu của nhóm sản phẩm |
 
-Các tệp là khung gợi ý, chưa ghi nhận kết quả. Có thể đổi bố cục, thêm sơ đồ hoặc dẫn tới báo cáo riêng. Giữ mã lượt và link bằng chứng để ghép ba phần. HTML là bản đọc nhanh của đề cương ban đầu. Cập nhật kết quả ở Markdown.
+Mục 06 đã đọc mã và chạy S3c qua cổng phê duyệt trong chat và qua API, ghi tệp thật với dữ liệu giả. Chưa có kết quả chạy toàn bộ luồng A/B qua gateway. Mục 07 đã có hướng đề xuất cho bảy điều cần đối chiếu, các dòng có dấu * chờ mục 04 và 05. [Bản HTML chuyên sâu](06-execution.html) gộp cả hai mục. `index.html` là bản đọc nhanh của đề cương ban đầu. Cập nhật kết quả ở Markdown, giữ mã lượt và link bằng chứng để ghép ba phần.
 
 ## Mốc khảo sát
 

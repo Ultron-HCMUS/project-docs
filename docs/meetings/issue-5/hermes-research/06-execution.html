@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thực thi và phê duyệt trong Hermes · Ultron</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:wght@400;600;700&display=swap');
+:root{color-scheme:dark;--bg:#16191b;--side:#131618;--line:#303537;--ink:#d7dad7;--head:#f2f3ee;--dim:#a1aba9;--accent:#8fdfc2;--tint:#20312c;--mono:"IBM Plex Mono",Consolas,monospace;--rail:264px}
+:root.light{color-scheme:light;--bg:#fcfbf7;--side:#f6f5ef;--ink:#373c39;--head:#17201d;--dim:#616a66;--accent:#12694e;--line:#dedfd7;--tint:#e2efe8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 var(--mono)}
+a{color:var(--accent);text-underline-offset:4px;text-decoration-thickness:1px}
+button,input{font:inherit;color:inherit;background:none;border:none}
+button,summary{cursor:pointer}
+button:hover,a:hover,summary:hover{color:var(--head)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+aside{position:fixed;inset:0 auto 0 0;width:var(--rail);background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:27px 18px 16px;z-index:3}
+.brand{font-size:21px;font-weight:600;color:var(--head);letter-spacing:-1px;margin:0 9px 26px}
+.brand span,.num,h2:before,.active{color:var(--accent)}
+aside a,nav a,footer a,.crumb a,.index a{text-decoration:none}
+#search,.controls,.crumb,footer,.index a,.mobile{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#search{border:1px solid var(--line);border-radius:7px;padding:9px 12px;font-size:13px;color:var(--dim);background:var(--bg)}
+#search:hover{border-color:var(--dim)}
+kbd{font:11px var(--mono);border:1px solid var(--line);padding:0 4px;border-radius:4px}
+.label,.meta,.crumb,footer,.controls,nav,.index,small{font:12px/1.65 var(--mono);color:var(--dim)}
+.label{text-transform:uppercase;letter-spacing:1.3px;font-size:11px;margin:30px 10px 10px}
+#pages{overflow:auto;flex:1}
+#pages a,nav a{display:block;color:var(--dim);padding:9px 10px;border-radius:5px;font-size:13px}
+#pages a:hover,nav a:hover,.index a:hover{color:var(--accent)}
+#pages a.active{background:var(--tint);color:var(--accent);font-weight:500}
+#pages span{margin-right:10px;opacity:.76}
+.controls{border-top:1px solid var(--line);padding:16px 4px 0}
+.controls button{padding:4px}
+main{margin-left:var(--rail);display:grid;grid-template-columns:minmax(0,720px) 206px;gap:clamp(36px,5vw,86px);justify-content:center;padding:49px 4vw 100px}
+article{scroll-margin-top:100px;min-width:0;font:18px/1.72 "Source Serif 4",Times New Roman,serif;overflow-wrap:anywhere}
+.mono article{font:15px/1.82 var(--mono)}
+.crumb{margin-bottom:24px}
+h1,h2,h3,strong{color:var(--head)}
+h1,h2,h3{line-height:1.25;letter-spacing:-.03em;text-wrap:balance}
+h1{margin:0;font-size:clamp(32px,3.4vw,48px);font-weight:600}
+.mono h1{font-size:2.15em}
+h2{font-size:1.48em;margin:2em 0 .6em;scroll-margin-top:36px;font-weight:600}
+h2:before{content:'#';font: .73em var(--mono);margin-right:12px}
+h3{font-size:1.1em;margin:1.4em 0 .5em}
+p{margin:.7em 0}
+.lead{font-size:1.1em;line-height:1.55}
+.meta{padding:5px 0 24px;border-bottom:1px solid var(--line)}
+.meta+h2{margin-top:1.3em}
+.index{border-top:1px solid var(--line);margin:22px 0 0}
+.index a{padding:16px 0;font-size:14px;border-bottom:1px solid var(--line);color:var(--head)}
+.index b{flex:1;font-weight:500}
+.index span:last-child{color:var(--accent);font-size:18px}
+.index small{font-size:11px}
+blockquote{margin:1.4em 0;border-left:2px solid var(--accent);padding:4px 0 4px 20px}
+code{color:var(--accent);font: .88em var(--mono);background:var(--tint);padding:2px 5px}
+li{margin:10px 0}ol,ul{padding-left:1.25em}li::marker{color:var(--accent)}
+details{border-top:1px solid var(--line);padding:12px 0}
+summary{font:13px/1.7 var(--mono);color:var(--accent)}
+nav{position:sticky;top:47px;align-self:start;max-height:85vh;overflow:auto}
+nav .label{margin:0 0 16px}
+nav a{border-left:1px solid var(--line);border-radius:0;font-size:12px;padding:6px 14px}
+nav a.active{color:var(--accent);border-color:var(--accent)}
+footer{margin-top:52px;border-top:1px solid var(--line);padding-top:22px}
+dialog{width:min(570px,94vw);padding:16px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;margin:14vh auto}
+dialog::backdrop,#shade{background:#050808a8}
+input{padding:12px;width:85%}
+#hits{max-height:52vh;overflow:auto}
+#hits a{display:block;padding:12px;text-decoration:none;border-top:1px solid var(--line)}
+.mobile,#shade{display:none}
+@media(max-width:1150px){main{display:block;max-width:840px}nav{display:none}}
+@media(max-width:850px){
+.mobile{display:flex;position:sticky;top:0;background:var(--side);border-bottom:1px solid var(--line);padding:12px 14px;z-index:2}
+aside{display:none}.open aside{display:flex}.open #shade{display:block;position:fixed;inset:0;z-index:2}
+main{margin:auto;padding:28px 6vw 70px}h2{scroll-margin-top:75px}article{font-size:17px}
+.index a{flex-wrap:wrap}.index b{flex-basis:72%}.index small{order:4;width:100%;padding-left:27px}
+}
+@media print{aside,.mobile,nav,footer{display:none}main{display:block;margin:0;padding:0}article{font-size:11pt;color:black}*{color:black!important;background:white!important}h2,h3{break-after:avoid}}
+.overview h3{scroll-margin-top:78px;font-size:1.24em;margin-top:2em}
+.overview .cite{font:12px/1.6 var(--mono);text-decoration:none}
+.overview .cite:hover{text-decoration:underline}
+.subindex{display:grid;gap:6px;padding:14px 0 14px 18px;border-left:1px solid var(--line);font:13px/1.6 var(--mono)}
+.subindex a{text-decoration:none}
+.sources{margin:26px 0 0;border-bottom:1px solid var(--line)}.sources div{line-height:1.35;margin:9px 0}.overview .cite{display:inline;overflow-wrap:anywhere}.subindex{margin-top:20px}@media print{.sources,.subindex{display:none}}
+.mflow,.mu-table{margin:24px 0;width:100%;font:13px/1.6 var(--mono);border-collapse:collapse}
+.mflow div{display:grid;grid-template-columns:110px 1fr;gap:12px;border-top:1px solid var(--line);padding:12px 0}
+.mflow b,.mu-table thead{color:var(--accent)}
+.mflow figcaption,.mu-table caption{text-align:left;color:var(--dim);margin-bottom:12px}
+.mu-table th,.mu-table td{border-bottom:1px solid var(--line);text-align:left;padding:10px 6px;font-weight:400}
+@media(max-width:570px){.mu-table{font-size:12px;table-layout:fixed}.mu-table th,.mu-table td{padding:8px 3px}.mu-table th:first-child{width:29%}.mflow div{grid-template-columns:1fr;gap:5px}}
+
+.cmp{width:100%;table-layout:fixed;border-collapse:collapse;font-size:.91em;line-height:1.48}
+.cmp th,.cmp td{padding:14px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.cmp th:first-child{width:22%;padding-left:0}
+.cmp thead th,.cmp tbody th,.cmpback,.cmpgrid,.cmpjump,.cmpnote{font:12px/1.55 var(--mono)}
+.cmp thead th{background:var(--side);color:var(--head);border-top:1px solid var(--line)}
+.cmp thead th:first-child{padding-left:8px}
+.cmp tbody tr:hover{background:var(--tint)}
+.cmp a,.cmpgrid a,.cmpjump a,.cmpback{text-decoration:none}
+.cmp a:hover,.cmpgrid a:hover,.cmpjump a:hover{text-decoration:underline}
+.cmpback{display:block;text-align:right;margin:12px 0;color:var(--dim)}
+.cmpjump{display:flex;gap:8px 18px;flex-wrap:wrap}
+.cmpnote{color:var(--dim);margin:22px 0}
+.cmpgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+.cmpgrid a{border-top:1px solid var(--line);padding:9px 0}
+.cmpgrid span{color:var(--dim);margin-right:5px}
+@media screen and (max-width:650px){
+.cmp,.cmp tbody,.cmp tr,.cmp th,.cmp td{display:block;width:100%!important}
+.cmp thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+.cmp th,.cmp td{border:none;padding:0 0 12px}
+.cmp tbody th{padding-top:18px;border-top:1px solid var(--line);font-weight:600;font-size:14px}
+.cmp td:before{content:attr(data-label);display:block;color:var(--dim);font:11px/1.5 var(--mono);margin-bottom:4px}
+.cmpgrid{gap:0 8px;font-size:11px}
+}
+@media print{.cmp tr{break-inside:avoid}.cmpback,.cmpjump{display:none}}
+.story .cmp{margin:18px 0 26px}.story .cmp td{font-variant-numeric:tabular-nums}.story .cmp th,.story .cmp td{hyphens:auto}
+@media screen and (min-width:651px){.story .cmp th,.story .cmp td{padding:12px 7px}.story .cmp th:first-child{width:24%}.mono .story .cmp{font-size:12px}}
+@media screen and (max-width:650px){.story .cmp td{display:grid;grid-template-columns:34% 1fr;gap:12px}.story .cmp tbody th{color:var(--accent)}}
+
+pre{margin:1.4em 0;padding:16px 18px;overflow:auto;background:var(--side);border:1px solid var(--line);font:13px/1.65 var(--mono)}pre code{background:none;padding:0;font:inherit;color:var(--ink);overflow-wrap:normal}
+@media screen and (max-width:650px){.cmp thead+tbody td>span{min-width:0}}
+@media print{pre{white-space:pre-wrap}}
+</style>
+</head>
+<body>
+<div class="mobile"><button id="menu" aria-label="Mở điều hướng">☰ &nbsp;ultron</button><button id="find">Tìm kiếm</button></div>
+<div id="shade"></div>
+<aside>
+<a class="brand" href="#tong-hop"><span>&gt;_</span> ultron</a>
+<button id="search"><span>⌕ &nbsp;Tìm kiếm</span><kbd>Ctrl K</kbd></button>
+<div id="pages"><div class="label">Nghiên cứu · 06</div>
+<a href="#tong-hop">Tổng hợp</a>
+<div class="label">Hermes làm gì?</div>
+<a href="#luong"><span>01</span>Đường đi của lời gọi</a>
+<a href="#khi-hoi"><span>02</span>Khi nào phải hỏi</a>
+<a href="#ai-duyet"><span>03</span>Ai được duyệt</a>
+<a href="#web-app"><span>04</span>Duyệt trên web và app</a>
+<a href="#duyet-cu"><span>05</span>Phê duyệt cũ</a>
+<div class="label">Thử và đối chiếu</div>
+<a href="#s3c"><span>06</span>Kết quả S3c</a>
+<a href="#ranh-gioi"><span>07</span>Ranh giới bảo mật</a>
+<a href="#doi-chieu"><span>08</span>Đối chiếu Ultron</a>
+<div class="label">Thảo luận</div>
+<a href="#hai-lop"><span>09</span>Hai lớp đồng ý</a>
+<a href="#thao-luan">Câu hỏi cho buổi họp</a>
+<a href="#tinh-huong"><span>10</span>A giao trễ, B bị ảnh hưởng</a>
+<div class="label">Tham khảo</div>
+<a href="#phu-luc">Phụ lục và nguồn</a>
+<a href="https://github.com/Ultron-HCMUS/project-docs/issues/9">Issue #9 ↗</a>
+</div>
+<div class="controls"><button id="font">Aa &nbsp;serif</button><button id="theme">☼ Sáng</button></div>
+</aside>
+<main>
+<article id="tong-hop">
+<div class="crumb"><a href="#tong-hop">~/ ultron / 06 / tong-hop</a><span>Ghi chú</span></div>
+<h1>Thực thi và phê duyệt trong Hermes</h1><p class="lead">Khi A nhờ agent sửa một việc chung, ai có thể dừng lại và ai có quyền đồng ý?</p>
+<div class="meta">Vượng · Issue #9 · v1.1 · 01/01/2027</div>
+<p class="cmpnote">Hermes Agent v1.1.2, commit d8778557. <a href="#s3c">Kết quả chạy thử</a> · <a href="#doi-chieu">Đối chiếu với Ultron</a> · <a href="#tinh-huong">A giao trễ, B bị ảnh hưởng</a> · <a href="#thao-luan">Câu hỏi cho buổi họp</a> · <a href="#phu-luc">Phụ lục và nguồn</a></p>
+<h2 id="cau-tra-loi" data-label="Câu trả lời ngắn">Hermes trả lời được đến đâu?</h2>
+<section class="overview story"><p><strong>Hermes đủ để hỏi trước khi agent hành động, nhưng chưa đủ để biết ai trong nhóm cần đồng ý.</strong> Lấy một tình huống xuyên suốt. A nhắn bot đổi hạn Authentication từ thứ Sáu sang thứ Bảy. B đang chờ phần này để làm Payment. C là người được giao duyệt.</p>
+<blockquote>A bấm đồng ý cho yêu cầu của chính mình. Hệ thống vừa xác nhận ý định của A, còn B thì sao?</blockquote>
+<table class="cmp" aria-labelledby="cau-tra-loi"><thead><tr><th scope="col">Câu hỏi</th><th scope="col">Điều mình thấy</th><th scope="col">Xem tiếp</th></tr></thead><tbody><tr><th scope="row">Ai dừng được hành động?</th><td data-label="Điều mình thấy"><span>Harness, tức phần mềm điều phối agent. LLM chỉ đề xuất.</span></td><td data-label="Xem tiếp"><span><a href="#luong">01 · Đường đi</a></span></td></tr>
+<tr><th scope="row">Mặc định ai được duyệt?</th><td data-label="Điều mình thấy"><span>Mọi thành viên được dùng bot. Khi thử, B duyệt yêu cầu của A và tệp đổi thật.</span></td><td data-label="Xem tiếp"><span><a href="#ai-duyet">03 · Ai được duyệt</a></span></td></tr>
+<tr><th scope="row">Ghi tên C là người duyệt đã đủ chưa?</th><td data-label="Điều mình thấy"><span>Chưa. A vẫn tự duyệt được nếu không bật <code>approvers_only</code>.</span></td><td data-label="Xem tiếp"><span><a href="#ai-duyet">03 · Ai được duyệt</a></span></td></tr>
+<tr><th scope="row">Nếu duyệt trên web hoặc app thì sao?</th><td data-label="Điều mình thấy"><span>Danh sách người duyệt không còn tác dụng. Ai có khóa API đều duyệt được.</span></td><td data-label="Xem tiếp"><span><a href="#web-app">04 · Web và app</a></span></td></tr>
+<tr><th scope="row">Duyệt xong mà việc đã đổi?</th><td data-label="Điều mình thấy"><span>Hermes không tự hỏi lại. Phê duyệt gắn với đối số, không gắn với trạng thái công việc.</span></td><td data-label="Xem tiếp"><span><a href="#duyet-cu">05 · Phê duyệt cũ</a></span></td></tr>
+<tr><th scope="row">Phê duyệt có bảo vệ dữ liệu giữa các thành viên?</th><td data-label="Điều mình thấy"><span>Không. Hermes coi mọi người dùng được phép là đáng tin như nhau.</span></td><td data-label="Xem tiếp"><span><a href="#ranh-gioi">07 · Ranh giới</a></span></td></tr>
+</tbody></table>
+</section>
+<h2 id="bang-chung" data-label="Mức bằng chứng">Mình biết những điều này bằng cách nào?</h2>
+<section class="overview story"><p>Mỗi kết luận trong bài thuộc một trong bốn mức. Phần nào chỉ mới đọc mã sẽ được ghi rõ.</p>
+<table class="cmp" aria-labelledby="bang-chung"><thead><tr><th scope="col">Mức</th><th scope="col">Nghĩa</th></tr></thead><tbody><tr><th scope="row">Đã chạy</th><td data-label="Nghĩa"><span>Gọi hàm thật của Hermes với dữ liệu giả, có ghi tệp thật. Không có model và không có Telegram.</span></td></tr>
+<tr><th scope="row">Đọc mã</th><td data-label="Nghĩa"><span>Đọc đúng commit đã ghim, chưa chạy.</span></td></tr>
+<tr><th scope="row">Tài liệu</th><td data-label="Nghĩa"><span>Do Hermes hoặc bên khác công bố.</span></td></tr>
+<tr><th scope="row">Đề xuất</th><td data-label="Nghĩa"><span>Ý kiến của mình, nhóm chưa chốt.</span></td></tr>
+</tbody></table>
+</section>
+<footer><a href="#tong-hop">↑ Đầu trang</a><a href="#luong">Đường đi của lời gọi →</a></footer>
+</article>
+<article id="luong" hidden>
+<div class="crumb"><a href="#tong-hop">~/ ultron / 06 / luong</a><span>Ghi chú</span></div>
+<h1>Từ tin nhắn đến lúc tệp thay đổi</h1><p class="lead">Giữa lời đề xuất của model và tệp trên đĩa có những điểm dừng nào?</p>
+<div class="meta">Vượng · v1.1 · 01/01/2027 · Đọc mã</div>
+<h2 id="cac-diem-dung" data-label="Các điểm dừng">01. Yêu cầu của A đi qua đâu?</h2>
+<section class="overview story"><figure class="mflow"><figcaption>A nhắn đổi hạn sang thứ Bảy</figcaption><div><b>LLM</b><span>Đề xuất gọi <code>write_file</code> hoặc <code>patch</code>. Nếu model chỉ trả lời bằng chữ thì không có hành động nào. <a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/agent/conversation_loop.py#L1778-L1794" target="_blank" rel="noopener">Vòng hội thoại ↗</a> <a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/agent/turn_tool_round.py#L190-L195" target="_blank" rel="noopener">Một vòng công cụ ↗</a> <a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/run_agent.py#L1406-L1428" target="_blank" rel="noopener">Tuần tự hay song song ↗</a></span></div>
+<div><b>Phạm vi, hook</b><span>Công cụ có nằm trong phạm vi được dùng không? Hook có thể chặn hoặc sửa đối số. <a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/agent/tool_executor.py#L661-L725" target="_blank" rel="noopener">Điểm kiểm tra ↗</a> <a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/apps/docs/content/en/user-guide/features/hooks.md?plain=1#L580-L588" target="_blank" rel="noopener">Hook ↗</a></span></div>
+<div><b>Chính sách</b><span><code>approvals.tools</code> trả về <code>allow</code>, <code>ask</code> hoặc <code>deny</code>. <a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/approval/tool_policy.py#L290-L315" target="_blank" rel="noopener">Mã xử lý ↗</a></span></div>
+<div><b>Người duyệt</b><span>Chỉ xuất hiện khi kết quả là <code>ask</code>. Từ chối hoặc hết giờ đều dừng tại đây. <a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/approval/gate.py#L266-L294" target="_blank" rel="noopener">Kiểm tra người bấm ↗</a> <a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/approval/gate.py#L1498-L1524" target="_blank" rel="noopener">Từ chối và hết giờ ↗</a></span></div>
+<div><b>Guardrail</b><span>Chặn lời gọi lặp hoặc không tiến triển. Bước này nằm sau phê duyệt. <a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/agent/tool_guardrails.py#L398-L427" target="_blank" rel="noopener">before_call ↗</a></span></div>
+<div><b>Handler</b><span>Kiểm tra đường dẫn và phiên bản tệp rồi mới ghi. <a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/tools/builtin/files/tool.py#L1084-L1128" target="_blank" rel="noopener">write_file ↗</a> <a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/tools/builtin/files/operations.py#L1774-L1826" target="_blank" rel="noopener">Ghi xuống backend ↗</a></span></div>
+<div><b>Trả lời</b><span>Kết quả công cụ được ghi vào hội thoại, sau đó LLM mới diễn đạt lại. <a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/agent/tool_executor.py#L1088-L1179" target="_blank" rel="noopener">Ghi kết quả ↗</a> <a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/agent/turn_tool_round.py#L202-L267" target="_blank" rel="noopener">Tiếp tục hay dừng ↗</a></span></div>
+</figure>
+<p>Hermes lấy môi trường chạy theo từng tác vụ, nên máy và tài khoản hệ điều hành thực sự ghi tệp cần đối chiếu với mục 05. <a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/gateway/run_turn_runner.py#L1339-L1368" target="_blank" rel="noopener">Gateway gọi agent ↗</a> <a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/agent/tool_executor.py#L1734-L1765" target="_blank" rel="noopener">Định tuyến công cụ ↗</a> <a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/tools/builtin/files/tool.py#L1683-L1706" target="_blank" rel="noopener">Đăng ký handler ↗</a> <a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/tools/builtin/files/tool.py#L347-L365" target="_blank" rel="noopener">Chọn môi trường ↗</a></p>
+</section>
+<h2 id="hieu-nham" data-label="Điểm dễ nhầm">Hai điểm dễ hiểu nhầm</h2>
+<section class="overview story"><ul><li><strong>Câu trả lời trong chat chưa phải bằng chứng.</strong> Bot nói “đã đổi hạn” là lời của LLM sau khi nhận kết quả. Muốn biết chắc, hãy đọc lại tệp hoặc bản ghi công cụ.</li><li><strong>Đã duyệt chưa có nghĩa là đã ghi.</strong> Guardrail và handler vẫn có thể từ chối sau khi C đồng ý.</li></ul>
+<p><strong>Nếu hook bị lỗi thì sao?</strong> Hermes bỏ qua và chạy tiếp. <a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/agent/tool_executor.py#L644-L658" target="_blank" rel="noopener">Xử lý lỗi hook ↗</a> Hook tiện để hỏi backend Ultron, nhưng backend vẫn phải tự kiểm tra quyền khi nhận yêu cầu ghi.</p>
+</section>
+<footer><a href="#luong">↑ Đầu trang</a><a href="#khi-hoi">Khi nào phải hỏi →</a></footer>
+</article>
+<article id="khi-hoi" hidden>
+<div class="crumb"><a href="#tong-hop">~/ ultron / 06 / khi-hoi</a><span>Ghi chú</span></div>
+<h1>Khi nào Hermes dừng lại để hỏi?</h1><p class="lead">Có ba cơ chế khác nhau và chỉ một cơ chế phù hợp để đặt quy tắc cho nhóm.</p>
+<div class="meta">Vượng · v1.1 · 01/01/2027 · Đọc mã và chạy hàm</div>
+<h2 id="ba-co-che" data-label="Ba cơ chế">02. Ba cơ chế hỏi</h2>
+<section class="overview story"><table class="cmp" aria-labelledby="ba-co-che"><thead><tr><th scope="col">Cơ chế</th><th scope="col">Áp dụng cho</th><th scope="col">Ai quyết định có hỏi?</th><th scope="col">Khi <code>mode: off</code></th></tr></thead><tbody><tr><th scope="row"><code>approvals.mode</code></th><td data-label="Áp dụng cho"><span>Lệnh shell bị coi là nguy hiểm.</span></td><td data-label="Ai quyết định có hỏi?"><span><code>smart</code> nhờ một LLM phụ. <code>manual</code> luôn hỏi người.</span></td><td data-label="Khi mode: off"><span>Bỏ qua, không hỏi.</span></td></tr>
+<tr><th scope="row"><code>approvals.tools</code></th><td data-label="Áp dụng cho"><span>Mọi công cụ, theo tên và đối số.</span></td><td data-label="Ai quyết định có hỏi?"><span>Cấu hình. Không có model nào tham gia.</span></td><td data-label="Khi mode: off"><span><strong>Vẫn hỏi, vẫn chặn.</strong></span></td></tr>
+<tr><th scope="row">Đường dẫn được bảo vệ</th><td data-label="Áp dụng cho"><span>Ví dụ tệp khởi động shell, cấu hình SSH.</span></td><td data-label="Ai quyết định có hỏi?"><span>Mã Hermes.</span></td><td data-label="Khi mode: off"><span>Bỏ qua với nhóm tệp này.</span></td></tr>
+</tbody></table>
+<p>Nguồn: <a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/apps/docs/content/en/user-guide/security.md?plain=1#L45-L65" target="_blank" rel="noopener">Khóa cấu hình ↗</a> <a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/apps/docs/content/en/user-guide/security.md?plain=1#L215-L238" target="_blank" rel="noopener">Chính sách theo công cụ ↗</a> <a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/approval/gate.py#L1631-L1642" target="_blank" rel="noopener">Quy tắc ask và yolo ↗</a> <a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/tools/builtin/files/guards.py#L520-L590" target="_blank" rel="noopener">Đường dẫn bảo vệ ↗</a> <a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/tools/builtin/files/guards.py#L529-L565" target="_blank" rel="noopener">Kiểm tra đường dẫn ↗</a> <a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/agent/file_safety.py#L538-L543" target="_blank" rel="noopener">Nhóm tệp cần duyệt ↗</a></p>
+</section>
+<h2 id="quy-tac" data-label="Cách quy tắc khớp">Quy tắc nào thắng?</h2>
+<section class="overview story"><p>Quy tắc chặt nhất thắng, theo thứ tự <code>deny</code>, <code>ask</code>, <code>allow</code>. Quy tắc cụ thể hơn không nới được quy tắc chung. <a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/approval/tool_policy.py#L1-L29" target="_blank" rel="noopener">Ba bất biến ↗</a> <a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/approval/tool_policy.py#L186-L214" target="_blank" rel="noopener">evaluate_tool_policy ↗</a> Bảng dưới là kết quả chạy riêng hàm xét chính sách.</p>
+<table class="cmp" aria-labelledby="quy-tac"><thead><tr><th scope="col">Quy tắc</th><th scope="col">Gọi</th><th scope="col">Kết quả</th></tr></thead><tbody><tr><th scope="row">Không khai báo</th><td data-label="Gọi"><span><code>patch</code></span></td><td data-label="Kết quả"><span>Không khớp, cho qua lớp này</span></td></tr>
+<tr><th scope="row"><code>patch</code> → ask</th><td data-label="Gọi"><span><code>patch</code></span></td><td data-label="Kết quả"><span>Hỏi</span></td></tr>
+<tr><th scope="row"><code>patch</code> → ask</th><td data-label="Gọi"><span><code>write_file</code></span></td><td data-label="Kết quả"><span>Không khớp</span></td></tr>
+<tr><th scope="row"><code>patch</code> → ask và <code>patch(path=auth-task.md)</code> → deny</th><td data-label="Gọi"><span><code>patch</code> trên tệp này</span></td><td data-label="Kết quả"><span>Chặn</span></td></tr>
+<tr><th scope="row"><code>patch</code> → allow và <code>p*</code> → ask</th><td data-label="Gọi"><span><code>patch</code></span></td><td data-label="Kết quả"><span>Hỏi</span></td></tr>
+</tbody></table>
+</section>
+<h2 id="cho-ho" data-label="Chỗ hở">Ba chỗ nhóm dễ bỏ sót</h2>
+<section class="overview story"><ul><li><strong>Chưa viết quy tắc thì không hỏi.</strong> <code>write_file</code> vào một tệp thường chạy ngay. <a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/approval/tool_policy.py#L290-L315" target="_blank" rel="noopener">allow và không khớp ↗</a></li><li><strong>Hỏi ở <code>write_file</code> chưa chặn được việc sửa tệp.</strong> Cùng thay đổi đó đi qua <code>patch</code> hoặc <code>terminal</code> sẽ không khớp quy tắc. Mình đã kiểm tra cổng với lệnh <code>echo</code> ở chế độ <code>manual</code> và lệnh được cho qua.</li><li><strong>Quy tắc không biết ai đang yêu cầu.</strong> Chỉ có tên công cụ và đối số. Trong cùng một profile không viết được “B thì hỏi, A thì không”. <a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/approval/tool_policy.py#L254-L287" target="_blank" rel="noopener">Khóa phê duyệt ↗</a></li></ul>
+</section>
+<footer><a href="#khi-hoi">↑ Đầu trang</a><a href="#ai-duyet">Ai được duyệt →</a></footer>
+</article>
+<article id="ai-duyet" hidden>
+<div class="crumb"><a href="#tong-hop">~/ ultron / 06 / ai-duyet</a><span>Ghi chú</span></div>
+<h1>Ai được bấm đồng ý?</h1><p class="lead">Ghi tên người duyệt vào danh sách chưa ngăn được người yêu cầu tự duyệt.</p>
+<div class="meta">Vượng · v1.1 · 01/01/2027 · Đã chạy ở mức hàm</div>
+<h2 id="bang-quyen" data-label="Bốn cấu hình">03. Bốn cấu hình, bốn kết quả</h2>
+<section class="overview story"><p>A là người yêu cầu, B là thành viên khác, C có tên trong <code>approvers</code>, D là admin của chat. Mỗi ô cho biết người đó có trả lời “đồng ý” được không. <a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/gateway/approval_actor.py#L40-L98" target="_blank" rel="noopener">may_answer ↗</a> <a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/apps/docs/content/en/user-guide/security.md?plain=1#L447-L475" target="_blank" rel="noopener">Tài liệu chat chung ↗</a></p>
+<table class="cmp" aria-labelledby="bang-quyen"><thead><tr><th scope="col">Cấu hình</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th></tr></thead><tbody><tr><th scope="row"><code>[&quot;*&quot;]</code> · mặc định</th><td data-label="A"><span>Có</span></td><td data-label="B"><span>Có</span></td><td data-label="C"><span>Có</span></td><td data-label="D"><span>Có</span></td></tr>
+<tr><th scope="row"><code>[]</code></th><td data-label="A"><span>Có</span></td><td data-label="B"><span>Không</span></td><td data-label="C"><span>Không</span></td><td data-label="D"><span>Có</span></td></tr>
+<tr><th scope="row"><code>[&quot;C&quot;]</code></th><td data-label="A"><span><strong>Có</strong></span></td><td data-label="B"><span>Không</span></td><td data-label="C"><span>Có</span></td><td data-label="D"><span>Có</span></td></tr>
+<tr><th scope="row"><code>[&quot;C&quot;]</code> và <code>approvers_only</code></th><td data-label="A"><span>Không</span></td><td data-label="B"><span>Không</span></td><td data-label="C"><span>Có</span></td><td data-label="D"><span>Có</span></td></tr>
+</tbody></table>
+<p>Ở cấu hình cuối, B vẫn <strong>từ chối</strong> được. Nếu chính A là admin hoặc có tên trong danh sách thì A vẫn tự duyệt được. Dòng đầu giả định chat chưa đặt <code>allow_admin_from</code>. Quyền admin này chỉ áp cho lệnh slash và việc trả lời thẻ, không giới hạn chat thường. <a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/apps/docs/content/en/user-guide/security.md?plain=1#L500-L509" target="_blank" rel="noopener">Phê duyệt độc lập ↗</a> <a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/gateway/slash_access.py#L1-L10" target="_blank" rel="noopener">Quyền admin ↗</a></p>
+</section>
+<h2 id="cau-hinh" data-label="Cấu hình đề xuất">Cấu hình để nhóm thử trước</h2>
+<section class="overview story"><pre><code>approvals:
+  mode: manual
+  timeout: 300
+  approvers: [&quot;&lt;ID của người duyệt&gt;&quot;]
+  approvers_only: true        # A không tự duyệt
+  shared_chat_always: false   # không lưu &quot;luôn cho phép&quot; từ chat chung
+  tools:
+    write_file: ask
+    patch: ask
+    terminal: ask             # bịt đường vòng qua shell</code></pre><p>Đây là đề xuất, chưa chạy nguyên khối. Nếu bật <code>execute_code</code> hoặc công cụ MCP có quyền ghi, chúng cũng cần quy tắc riêng.</p>
+</section>
+<h2 id="gioi-han-nhom" data-label="Giới hạn">Ba giới hạn khi dùng cho nhóm</h2>
+<section class="overview story"><p>Bảng quyền ở trên chỉ áp dụng khi trả lời trong chat như Telegram. Với web và app, xem <a href="#web-app">trang 04</a>.</p>
+<table class="cmp" aria-labelledby="gioi-han-nhom"><thead><tr><th scope="col">Giới hạn</th><th scope="col">Điều có thể xảy ra</th><th scope="col">Mức bằng chứng</th></tr></thead><tbody><tr><th scope="row">Thẻ duyệt gửi vào chat đang chạy</th><td data-label="Điều có thể xảy ra"><span>A nhắn riêng với bot, chỉ C được duyệt. Mình không thấy cơ chế chuyển thẻ sang chat của C, nên yêu cầu có thể hết giờ. <a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/gateway/run_turn_runner.py#L984-L993" target="_blank" rel="noopener">Nơi gửi thẻ ↗</a> <a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/approval/gateway_wait.py#L280-L301" target="_blank" rel="noopener">Kênh thông báo ↗</a></span></td><td data-label="Mức bằng chứng"><span>Đọc mã, chưa thử Telegram</span></td></tr>
+<tr><th scope="row">Một câu trả lời là đủ</th><td data-label="Điều có thể xảy ra"><span>Yêu cầu chốt ở câu trả lời hợp lệ đầu tiên. Không có sẵn “A và B cùng đồng ý”. <a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/approval/gate.py#L266-L294" target="_blank" rel="noopener">Chốt yêu cầu ↗</a></span></td><td data-label="Mức bằng chứng"><span>Đọc mã</span></td></tr>
+<tr><th scope="row">Hàng chờ nằm trong bộ nhớ</th><td data-label="Điều có thể xảy ra"><span>Yêu cầu đang chờ khó còn lại sau khi khởi động lại gateway. <a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/approval/gate.py#L141" target="_blank" rel="noopener">Hàng chờ ↗</a> <a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/approval/gateway_wait.py#L31-L48" target="_blank" rel="noopener">Mục đang chờ ↗</a></span></td><td data-label="Mức bằng chứng"><span>Suy ra từ mã, chưa thử</span></td></tr>
+</tbody></table>
+</section>
+<footer><a href="#ai-duyet">↑ Đầu trang</a><a href="#web-app">Duyệt trên web và app →</a></footer>
+</article>
+<article id="web-app" hidden>
+<div class="crumb"><a href="#tong-hop">~/ ultron / 06 / web-app</a><span>Ghi chú</span></div>
+<h1>Duyệt trên web và app thì sao?</h1><p class="lead">Nếu Ultron có giao diện riêng, danh sách người duyệt của Hermes không còn bảo vệ được nhóm.</p>
+<div class="meta">Vượng · v1.1 · 01/01/2027 · Đọc mã và đã chạy</div>
+<h2 id="duong-duyet" data-label="Bốn đường duyệt">04. Mỗi giao diện xét người duyệt khác nhau</h2>
+<section class="overview story"><p>Danh sách <code>approvers</code> chỉ áp dụng cho câu trả lời đến từ chat. Hermes coi web, app và API là giao diện của người vận hành nên cho qua mà không xét từng người. <a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/gateway/approval_actor.py#L20-L23" target="_blank" rel="noopener">Ghi chú trong mã ↗</a> <a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/apps/docs/content/en/user-guide/security.md?plain=1#L499" target="_blank" rel="noopener">Tài liệu ↗</a></p>
+<table class="cmp" aria-labelledby="duong-duyet"><thead><tr><th scope="col">Trả lời từ đâu?</th><th scope="col">Ai duyệt được?</th><th scope="col"><code>approvers</code> có tác dụng?</th></tr></thead><tbody><tr><th scope="row">Chat, ví dụ Telegram</th><td data-label="Ai duyệt được?"><span>Theo danh sách và quyền admin. <a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/gateway/approval_actor.py#L40-L98" target="_blank" rel="noopener">may_answer ↗</a></span></td><td data-label="approvers có tác dụng?"><span>Có</span></td></tr>
+<tr><th scope="row">Webapp của Hermes</th><td data-label="Ai duyệt được?"><span>Mọi người đăng nhập được. Ai vào cũng hành động như chủ sở hữu. <a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/apps/docs/content/en/user-guide/features/webapp-auth.md?plain=1#L95-L97" target="_blank" rel="noopener">Một chủ sở hữu ↗</a></span></td><td data-label="approvers có tác dụng?"><span>Không</span></td></tr>
+<tr><th scope="row">Desktop, dòng lệnh</th><td data-label="Ai duyệt được?"><span>Người đang dùng máy đó.</span></td><td data-label="approvers có tác dụng?"><span>Không</span></td></tr>
+<tr><th scope="row">API, cho web/app tự viết</th><td data-label="Ai duyệt được?"><span>Bất kỳ ai có khóa API của profile. <a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/apps/docs/content/en/user-guide/features/api-server.md?plain=1#L705-L719" target="_blank" rel="noopener">Tài liệu ↗</a> <a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/gateway/platforms/api_server_runs.py#L470-L480" target="_blank" rel="noopener">Lượt chạy thuộc về khóa ↗</a></span></td><td data-label="approvers có tác dụng?"><span>Không</span></td></tr>
+</tbody></table>
+</section>
+<h2 id="thu-web" data-label="Kết quả chạy thử">Mình thử gì qua API?</h2>
+<section class="overview story"><p>Cấu hình chặt nhất, chỉ C được duyệt. Mình gọi máy chủ API thật của Hermes qua HTTP trên máy, thay model bằng một agent giả luôn gọi <code>write_file</code>. Tệp được ghi thật.</p>
+<table class="cmp" aria-labelledby="thu-web"><thead><tr><th scope="col">Lượt</th><th scope="col">Thao tác</th><th scope="col">Kết quả</th><th scope="col">Tệp</th></tr></thead><tbody><tr><th scope="row">W1</th><td data-label="Thao tác"><span>B dùng khóa chung, đồng ý yêu cầu của A.</span></td><td data-label="Kết quả"><span><strong>Được chấp nhận</strong></span></td><td data-label="Tệp"><span>Saturday</span></td></tr>
+<tr><th scope="row">W2</th><td data-label="Thao tác"><span>A tự duyệt yêu cầu của mình.</span></td><td data-label="Kết quả"><span><strong>Được chấp nhận</strong></span></td><td data-label="Tệp"><span>Saturday</span></td></tr>
+<tr><th scope="row">W3</th><td data-label="Thao tác"><span>B dùng khóa sai, sau đó hết giờ.</span></td><td data-label="Kết quả"><span>Lỗi 401, rồi bị chặn</span></td><td data-label="Tệp"><span>Friday</span></td></tr>
+<tr><th scope="row">W4</th><td data-label="Thao tác"><span>B từ chối.</span></td><td data-label="Kết quả"><span>Bị chặn</span></td><td data-label="Tệp"><span>Friday</span></td></tr>
+<tr><th scope="row">W5</th><td data-label="Thao tác"><span>B gửi kèm “tôi là C” trong yêu cầu.</span></td><td data-label="Kết quả"><span>Được chấp nhận. Hermes bỏ qua thông tin này.</span></td><td data-label="Tệp"><span>Saturday</span></td></tr>
+</tbody></table>
+<blockquote>Cùng một cấu hình, B không duyệt được trên Telegram nhưng duyệt được qua API.</blockquote>
+<p>Sự kiện xin duyệt có nội dung thay đổi và mã yêu cầu, nhưng không có tên người yêu cầu hay danh sách người được duyệt. <a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/gateway/platforms/api_server.py#L90-L102" target="_blank" rel="noopener">Các trường ↗</a> <a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/gateway/platforms/api_server_runs.py#L1468-L1524" target="_blank" rel="noopener">Xử lý câu trả lời ↗</a></p>
+<p><strong>Giới hạn.</strong> Mình gắn riêng phần API để thử, chưa chạy trong gateway đầy đủ. Khi chạy đầy đủ, mã đi qua một đường khác nhưng cũng dùng một danh tính chung tên <code>api</code> cho mọi người. Phần đó mình mới đọc mã. <a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/gateway/platforms/api_server_authority_runs.py#L149-L172" target="_blank" rel="noopener">Đường qua gateway ↗</a></p>
+</section>
+<h2 id="ultron-web" data-label="Ultron nên làm gì?">Ultron nên nối với Hermes thế nào?</h2>
+<section class="overview story"><table class="cmp" aria-labelledby="ultron-web"><thead><tr><th scope="col">Cách nối</th><th scope="col">Được gì?</th><th scope="col">Vướng gì?</th></tr></thead><tbody><tr><th scope="row">Dùng luôn Webapp của Hermes</th><td data-label="Được gì?"><span>Có sẵn giao diện.</span></td><td data-label="Vướng gì?"><span>Mọi thành viên thành cùng một người. Không hợp với Ultron.</span></td></tr>
+<tr><th scope="row">App gọi thẳng API</th><td data-label="Được gì?"><span>Ít việc nhất.</span></td><td data-label="Vướng gì?"><span>Khóa nằm trên máy thành viên, ai cũng duyệt được.</span></td></tr>
+<tr><th scope="row"><strong>App → backend Ultron → API</strong></th><td data-label="Được gì?"><span>Backend biết ai đăng nhập, tự chọn người nhận thẻ và kiểm tra quyền.</span></td><td data-label="Vướng gì?"><span>Nhóm phải viết phần xét quyền và lưu người duyệt.</span></td></tr>
+<tr><th scope="row">Mỗi người một profile và một khóa</th><td data-label="Được gì?"><span>Tách được từng người. <a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/apps/docs/content/en/user-guide/features/api-server.md?plain=1#L955-L988" target="_blank" rel="noopener">Hướng dẫn ↗</a></span></td><td data-label="Vướng gì?"><span>Bộ nhớ chung cũng bị tách.</span></td></tr>
+</tbody></table>
+<p><strong>Mình nghiêng về cách thứ ba.</strong> Nó còn gỡ được một vướng mắc ở trang 03. Hermes báo cho backend biết khi cần duyệt, nên Ultron có thể gửi thẻ tới C dù A nhắn riêng. <a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/gateway/platforms/api_server_runs.py#L1111-L1122" target="_blank" rel="noopener">Báo đang chờ duyệt ↗</a></p>
+<p>Khóa API phải nằm ở máy chủ. Backend kiểm tra người bấm trước, rồi mới gửi câu trả lời sang Hermes và lưu lại ai đã đồng ý.</p>
+</section>
+<footer><a href="#web-app">↑ Đầu trang</a><a href="#duyet-cu">Phê duyệt cũ →</a></footer>
+</article>
+<article id="duyet-cu" hidden>
+<div class="crumb"><a href="#tong-hop">~/ ultron / 06 / duyet-cu</a><span>Ghi chú</span></div>
+<h1>Phê duyệt cũ còn hiệu lực không?</h1><p class="lead">C đã đồng ý, nhưng công việc thay đổi trước lúc ghi. Đây là giả thuyết G3 ở Issue #3, giờ thử trên Hermes.</p>
+<div class="meta">Vượng · v1.1 · 01/01/2027 · Đọc mã và đã chạy</div>
+<h2 id="hieu-luc" data-label="Hiệu lực">05. Một lần đồng ý kéo dài bao lâu?</h2>
+<section class="overview story"><table class="cmp" aria-labelledby="hieu-luc"><thead><tr><th scope="col">Tình huống</th><th scope="col">Điều xảy ra</th><th scope="col">Nguồn</th></tr></thead><tbody><tr><th scope="row">Từ chối</th><td data-label="Điều xảy ra"><span>Công cụ không chạy. LLM nhận thông báo bị chặn.</span></td><td data-label="Nguồn"><span><a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/approval/gate.py#L1498-L1524" target="_blank" rel="noopener">Mã xử lý ↗</a></span></td></tr>
+<tr><th scope="row">Hết giờ, mặc định 300 giây</th><td data-label="Điều xảy ra"><span>Coi như không đồng ý. Bấm muộn không có tác dụng.</span></td><td data-label="Nguồn"><span><a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/apps/docs/content/en/user-guide/security.md?plain=1#L240-L246" target="_blank" rel="noopener">Tài liệu ↗</a></span></td></tr>
+<tr><th scope="row">Không có ai để hỏi, ví dụ cron</th><td data-label="Điều xảy ra"><span>Quy tắc <code>ask</code> chặn luôn.</span></td><td data-label="Nguồn"><span><a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/approval/gate.py#L1631-L1642" target="_blank" rel="noopener">Mã xử lý ↗</a></span></td></tr>
+<tr><th scope="row">Đồng ý <code>once</code></th><td data-label="Điều xảy ra"><span>Chỉ cho lần gọi này.</span></td><td data-label="Nguồn"><span><a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/approval/gate.py#L628-L650" target="_blank" rel="noopener">Nơi lưu ↗</a></span></td></tr>
+<tr><th scope="row">Đồng ý <code>session</code></th><td data-label="Điều xảy ra"><span>Lời gọi giống hệt trong phiên không hỏi lại.</span></td><td data-label="Nguồn"><span><a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/approval/gate.py#L564-L566" target="_blank" rel="noopener">Dùng lại phê duyệt ↗</a></span></td></tr>
+<tr><th scope="row">Đồng ý <code>always</code></th><td data-label="Điều xảy ra"><span>Lưu lâu dài vào <code>command_allowlist</code> của profile.</span></td><td data-label="Nguồn"><span><a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/approval/gate.py#L628-L650" target="_blank" rel="noopener">Nơi lưu ↗</a></span></td></tr>
+</tbody></table>
+</section>
+<h2 id="khoa" data-label="Khóa phê duyệt">C đồng ý cho A, B được dùng ké</h2>
+<section class="overview story"><p>Khóa phê duyệt là mã băm của tên công cụ và đối số. Đổi nội dung thì Hermes hỏi lại. Khóa không chứa phiên bản tệp, người phụ trách hay danh sách người bị ảnh hưởng. <a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/approval/tool_policy.py#L254-L287" target="_blank" rel="noopener">Cách tạo khóa ↗</a> <a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/tests/approval/test_tool_policy.py#L41-L70" target="_blank" rel="noopener">Test gốc của Hermes ↗</a></p>
+<blockquote>Trong một thread dùng chung, C chọn “đồng ý cho phiên này” với yêu cầu của A. Sau đó B gửi lời gọi giống hệt và không ai được hỏi.</blockquote>
+<p>Mình đã chạy tình huống này. Thread dùng chung một phiên theo mặc định, còn nhóm thường tách phiên theo người gửi. <a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/gateway/session.py#L752-L798" target="_blank" rel="noopener">Khóa phiên ↗</a></p>
+</section>
+<h2 id="windows" data-label="Ghi đè trên Windows">Tệp bị sửa trong lúc chờ duyệt</h2>
+<section class="overview story"><p>Hermes có lớp chống ghi đè. Nếu tệp đã đổi kể từ lần agent đọc, <code>write_file</code> phải từ chối. <a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/tools/builtin/files/tool.py#L1084-L1128" target="_blank" rel="noopener">Kiểm tra trước khi ghi ↗</a> Trên máy Windows mình dùng để thử, lớp này không hoạt động.</p>
+<figure class="mflow"><figcaption>Tệp ban đầu ghi thứ Sáu</figcaption><div><b>Bước 1</b><span>A nhờ đổi sang thứ Bảy. Thẻ duyệt đang chờ C.</span></div>
+<div><b>Bước 2</b><span>Có người sửa tệp thành thứ Hai.</span></div>
+<div><b>Bước 3</b><span>C đồng ý.</span></div>
+<div><b>Windows</b><span>Tệp thành thứ Bảy. <strong>Thay đổi thứ Hai bị mất.</strong></span></div>
+<div><b>Giả lập Linux</b><span>Hermes từ chối ghi. Tệp vẫn là thứ Hai.</span></div>
+</figure>
+<p><strong>Nguyên nhân.</strong> Hermes so thời gian <code>st_ctime_ns</code> lấy từ <code>fstat</code> và từ <code>stat</code>. Trên máy này hai giá trị lệch nhau sau khi tệp bị ghi lại, với cả ba bản Python 3.12.5, 3.14.3 và 3.14.9. <a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/tools/builtin/files/tracking.py#L302-L322" target="_blank" rel="noopener">Chụp phiên bản tệp ↗</a></p>
+<p><strong>Cách tránh tạm.</strong> <code>patch</code> với chuỗi cũ “Friday” an toàn hơn trong tình huống này, vì không tìm thấy chuỗi thì không ghi. Mình đã chạy riêng.</p>
+<p>Cần thử lại trên Linux thật và một máy Windows khác trước khi báo lỗi cho Hermes.</p>
+</section>
+<footer><a href="#duyet-cu">↑ Đầu trang</a><a href="#s3c">Kết quả S3c →</a></footer>
+</article>
+<article id="s3c" hidden>
+<div class="crumb"><a href="#tong-hop">~/ ultron / 06 / s3c</a><span>Ghi chú</span></div>
+<h1>Kết quả chạy thử S3c</h1><p class="lead">A đổi hạn trong auth-task.md từ thứ Sáu sang thứ Bảy. Công cụ write_file đặt là ask.</p>
+<div class="meta">Vượng · v1.1 · 01/01/2027 · Đã chạy, không có model và Telegram</div>
+<h2 id="muoi-hai-luot" data-label="12 lượt thử">06. Mười hai lượt thử</h2>
+<section class="overview story"><table class="cmp" aria-labelledby="muoi-hai-luot"><thead><tr><th scope="col">Lượt</th><th scope="col">Cấu hình và thao tác</th><th scope="col">Kết quả</th><th scope="col">Tệp</th></tr></thead><tbody><tr><th scope="row">P1</th><td data-label="Cấu hình và thao tác"><span>Mặc định. B đồng ý thay A.</span></td><td data-label="Kết quả"><span>Được chấp nhận</span></td><td data-label="Tệp"><span>Saturday</span></td></tr>
+<tr><th scope="row">P2</th><td data-label="Cấu hình và thao tác"><span><code>[&quot;C&quot;]</code>. B bấm, rồi A tự bấm.</span></td><td data-label="Kết quả"><span>B bị từ chối, A được chấp nhận</span></td><td data-label="Tệp"><span>Saturday</span></td></tr>
+<tr><th scope="row">P3</th><td data-label="Cấu hình và thao tác"><span>Duyệt độc lập. A, B, rồi C bấm.</span></td><td data-label="Kết quả"><span>Chỉ C được chấp nhận</span></td><td data-label="Tệp"><span>Saturday</span></td></tr>
+<tr><th scope="row">P4</th><td data-label="Cấu hình và thao tác"><span>Duyệt độc lập. B từ chối.</span></td><td data-label="Kết quả"><span>Bị chặn</span></td><td data-label="Tệp"><span>Friday</span></td></tr>
+<tr><th scope="row">P5</th><td data-label="Cấu hình và thao tác"><span>Hết giờ, C bấm muộn.</span></td><td data-label="Kết quả"><span>Bị chặn, bấm muộn vô hiệu</span></td><td data-label="Tệp"><span>Friday</span></td></tr>
+<tr><th scope="row">P6</th><td data-label="Cấu hình và thao tác"><span><code>mode: off</code></span></td><td data-label="Kết quả"><span>Vẫn hiện yêu cầu duyệt</span></td><td data-label="Tệp"><span>Không xét</span></td></tr>
+<tr><th scope="row">P7a</th><td data-label="Cấu hình và thao tác"><span>Tệp đổi sang Monday lúc chờ, C đồng ý. Windows.</span></td><td data-label="Kết quả"><span><strong>Ghi đè</strong></span></td><td data-label="Tệp"><span>Saturday</span></td></tr>
+<tr><th scope="row">P7b</th><td data-label="Cấu hình và thao tác"><span>Như P7a, giả lập thời gian tệp kiểu Linux.</span></td><td data-label="Kết quả"><span>Từ chối ghi</span></td><td data-label="Tệp"><span>Monday</span></td></tr>
+<tr><th scope="row">P8</th><td data-label="Cấu hình và thao tác"><span>C chọn <code>session</code> cho A, B gọi y hệt.</span></td><td data-label="Kết quả"><span><strong>Không hỏi lại</strong></span></td><td data-label="Tệp"><span>Saturday</span></td></tr>
+<tr><th scope="row">P9</th><td data-label="Cấu hình và thao tác"><span>Sau P8, đổi nội dung.</span></td><td data-label="Kết quả"><span>Hỏi lại</span></td><td data-label="Tệp"><span>Không xét</span></td></tr>
+<tr><th scope="row">P10</th><td data-label="Cấu hình và thao tác"><span>Cùng thay đổi qua <code>terminal</code>.</span></td><td data-label="Kết quả"><span><strong>Không quy tắc nào chặn</strong></span></td><td data-label="Tệp"><span>Chỉ kiểm tra cổng</span></td></tr>
+<tr><th scope="row">P11</th><td data-label="Cấu hình và thao tác"><span>Xem dữ liệu hook sau phê duyệt.</span></td><td data-label="Kết quả"><span>Không có ID người duyệt</span></td><td data-label="Tệp"><span>Không xét</span></td></tr>
+</tbody></table>
+<p><strong>Về P11.</strong> Telegram ghi ID người bấm vào log ứng dụng và hiện tên trên thẻ, nhưng hook không mang danh tính người duyệt. Nếu Ultron cần nhật ký ai đã đồng ý, phần này phải bổ sung. <a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/plugins/platforms/telegram/adapter.py#L4401-L4418" target="_blank" rel="noopener">Log Telegram ↗</a> <a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/apps/docs/content/en/user-guide/features/hooks.md?plain=1#L497" target="_blank" rel="noopener">Trường của hook ↗</a></p>
+</section>
+<h2 id="chua-thu" data-label="Chưa kiểm chứng">Những gì mình chưa thử</h2>
+<section class="overview story"><table class="cmp" aria-labelledby="chua-thu"><thead><tr><th scope="col">Việc cần thử</th><th scope="col">Biết được điều gì</th></tr></thead><tbody><tr><th scope="row">Hai tài khoản Telegram trong một nhóm</th><td data-label="Biết được điều gì"><span>Kết quả P1–P5 có giữ nguyên khi chạy thật không.</span></td></tr>
+<tr><th scope="row">A nhắn riêng, chỉ C được duyệt</th><td data-label="Biết được điều gì"><span>Thẻ có tới được C không.</span></td></tr>
+<tr><th scope="row">Khởi động lại gateway lúc đang chờ</th><td data-label="Biết được điều gì"><span>Yêu cầu còn hay mất.</span></td></tr>
+<tr><th scope="row">API chạy qua gateway đầy đủ</th><td data-label="Biết được điều gì"><span>Kết quả W1–W5 có giữ nguyên không. Mình mới đọc mã phần này.</span></td></tr>
+<tr><th scope="row">P7 trên Linux thật</th><td data-label="Biết được điều gì"><span>Hermes có từ chối ghi đè không.</span></td></tr>
+<tr><th scope="row">Model thật</th><td data-label="Biết được điều gì"><span>Model chọn <code>patch</code>, <code>write_file</code> hay <code>terminal</code>, và có thử cách khác sau khi bị từ chối không.</span></td></tr>
+</tbody></table>
+<p><a href="#pl-chay">Cách chạy lại các phép thử ↓</a></p>
+</section>
+<footer><a href="#s3c">↑ Đầu trang</a><a href="#ranh-gioi">Ranh giới bảo mật →</a></footer>
+</article>
+<article id="ranh-gioi" hidden>
+<div class="crumb"><a href="#tong-hop">~/ ultron / 06 / ranh-gioi</a><span>Ghi chú</span></div>
+<h1>Phê duyệt có bảo vệ được dữ liệu của nhau?</h1><p class="lead">Hermes nói rõ cổng phê duyệt không phải ranh giới bảo mật. Vậy Ultron cần dựa vào đâu?</p>
+<div class="meta">Vượng · v1.1 · 01/01/2027 · Tài liệu</div>
+<h2 id="hermes-noi" data-label="Hermes tự mô tả">07. Hermes tự nhận giới hạn nào?</h2>
+<section class="overview story"><table class="cmp" aria-labelledby="hermes-noi"><thead><tr><th scope="col">Điều Hermes viết</th><th scope="col">Ý nghĩa với Ultron</th></tr></thead><tbody><tr><th scope="row">Ranh giới bảo mật duy nhất là hệ điều hành. <a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/SECURITY.md?plain=1#L58-L65" target="_blank" rel="noopener">SECURITY.md ↗</a></th><td data-label="Ý nghĩa với Ultron"><span>Muốn cách ly thật phải tách tiến trình, container hoặc tài khoản hệ điều hành.</span></td></tr>
+<tr><th scope="row">Cổng phê duyệt là heuristic. <a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/SECURITY.md?plain=1#L139-L146" target="_blank" rel="noopener">SECURITY.md ↗</a></th><td data-label="Ý nghĩa với Ultron"><span>Phê duyệt giúp tránh nhầm lẫn, không chống được người cố tình đi vòng.</span></td></tr>
+<tr><th scope="row">Mọi người gọi đã được phép đều được tin như nhau. Profile không phải tenant. <a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/SECURITY.md?plain=1#L214-L225" target="_blank" rel="noopener">SECURITY.md ↗</a></th><td data-label="Ý nghĩa với Ultron"><span>A và B cùng dùng một bot thì Hermes không giữ bí mật giữa hai người.</span></td></tr>
+<tr><th scope="row">Container không gắn thư mục máy chủ bỏ qua bước hỏi lệnh nguy hiểm. <a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/apps/docs/content/en/user-guide/security.md?plain=1#L296-L298" target="_blank" rel="noopener">Container ↗</a></th><td data-label="Ý nghĩa với Ultron"><span><code>approvals.tools</code> vẫn áp dụng, nên quy tắc quan trọng cần đặt ở đó.</span></td></tr>
+</tbody></table>
+<h3 id="profile-rieng">Mỗi người một profile có đủ không?</h3>
+<p>Hermes định tuyến được từng <code>user_id</code> sang profile riêng. Đổi lại, bộ nhớ chung cũng bị tách, trong khi hỏi đáp chung là một trong ba nhu cầu chính của nhóm. Các profile chạy cùng tài khoản hệ điều hành vẫn chưa được cách ly. <a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/apps/docs/content/en/user-guide/multi-profile-gateways.md?plain=1#L886-L912" target="_blank" rel="noopener">Định tuyến theo người ↗</a> <a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/SECURITY.md?plain=1#L214-L225" target="_blank" rel="noopener">Profile không phải tenant ↗</a></p>
+</section>
+<h2 id="nguon-khac" data-label="Nghiên cứu khác">Nghiên cứu khác nói gì?</h2>
+<section class="overview story"><table class="cmp" aria-labelledby="nguon-khac"><thead><tr><th scope="col">Nguồn</th><th scope="col">Điểm liên quan</th><th scope="col">Gợi ý cho Ultron</th></tr></thead><tbody><tr><th scope="row"><a class="cite" href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" target="_blank" rel="noopener">OWASP LLM06 ↗</a></th><td data-label="Điểm liên quan"><span>Con người duyệt hành động tác động lớn. Hệ thống phía sau tự kiểm tra quyền.</span></td><td data-label="Gợi ý cho Ultron"><span>Backend kiểm tra quyền ở mọi yêu cầu ghi.</span></td></tr>
+<tr><th scope="row"><a class="cite" href="https://arxiv.org/html/2506.08837v3" target="_blank" rel="noopener">Beurer-Kellner và cộng sự ↗</a></th><td data-label="Điểm liên quan"><span>Xác nhận của người dùng kém dần khi người duyệt mệt.</span></td><td data-label="Gợi ý cho Ultron"><span>Hỏi ít và hỏi đúng chỗ.</span></td></tr>
+<tr><th scope="row"><a class="cite" href="https://www.anthropic.com/engineering/claude-code-auto-mode" target="_blank" rel="noopener">Anthropic ↗</a></th><td data-label="Điểm liên quan"><span>Người dùng Claude Code chấp nhận 93% yêu cầu duyệt.</span></td><td data-label="Gợi ý cho Ultron"><span>Tỷ lệ duyệt cao chưa chứng minh là an toàn.</span></td></tr>
+<tr><th scope="row"><a class="cite" href="https://arxiv.org/html/2506.12469v2" target="_blank" rel="noopener">Levels of Autonomy ↗</a></th><td data-label="Điểm liên quan"><span>Còn để ngỏ cách tránh việc duyệt cho có.</span></td><td data-label="Gợi ý cho Ultron"><span>Thẻ duyệt nêu rõ thay đổi và người bị ảnh hưởng.</span></td></tr>
+<tr><th scope="row"><a class="cite" href="https://csrc.nist.gov/glossary/term/separation_of_duty" target="_blank" rel="noopener">NIST ↗</a></th><td data-label="Điểm liên quan"><span>Tách nhiệm vụ, một người không vừa lập vừa duyệt.</span></td><td data-label="Gợi ý cho Ultron"><span>Cơ sở cho <code>approvers_only</code> khi ảnh hưởng người khác.</span></td></tr>
+<tr><th scope="row"><a class="cite" href="https://arxiv.org/abs/2607.05318" target="_blank" rel="noopener">PiSAs ↗</a></th><td data-label="Điểm liên quan"><span>Model tốt vẫn không lọc ổn định thông tin theo người được xem.</span></td><td data-label="Gợi ý cho Ultron"><span>Lọc lý do riêng trước khi đưa vào LLM.</span></td></tr>
+<tr><th scope="row"><a class="cite" href="https://arxiv.org/abs/2602.11865" target="_blank" rel="noopener">Intelligent AI Delegation ↗</a></th><td data-label="Điểm liên quan"><span>Ủy quyền cần kèm quyền hạn và trách nhiệm rõ.</span></td><td data-label="Gợi ý cho Ultron"><span>Bàn giao việc phải chuyển cả quyền duyệt.</span></td></tr>
+<tr><th scope="row">OpenClaw</th><td data-label="Điểm liên quan"><span>Cũng không coi phê duyệt là ranh giới theo từng người. <a class="cite" href="https://docs.openclaw.ai/tools/exec-approvals" target="_blank" rel="noopener">Phê duyệt ↗</a> <a class="cite" href="https://docs.openclaw.ai/gateway/security/trust-model" target="_blank" rel="noopener">Mô hình tin cậy ↗</a></span></td><td data-label="Gợi ý cho Ultron"><span>Đổi sang OpenClaw chưa tự giải quyết vấn đề này.</span></td></tr>
+</tbody></table>
+<p class="cmpnote">PiSAs và Intelligent AI Delegation mình mới đọc phần tóm tắt.</p>
+</section>
+<footer><a href="#ranh-gioi">↑ Đầu trang</a><a href="#doi-chieu">Đối chiếu Ultron →</a></footer>
+</article>
+<article id="doi-chieu" hidden>
+<div class="crumb"><a href="#tong-hop">~/ ultron / 06 / doi-chieu</a><span>Ghi chú</span></div>
+<h1>Ultron dùng lại được gì từ Hermes?</h1><p class="lead">Bảy điều cần đối chiếu của mục 07, kèm hướng mình nghiêng về.</p>
+<div class="meta">Vượng · v1.1 · 01/01/2027 · Đề xuất, chờ mục 04 và 05</div>
+<h2 id="bay-dieu" data-label="Bảy điều đối chiếu">08. Bảy điều cần đối chiếu</h2>
+<section class="overview story"><p class="cmpnote">Các dòng có dấu * cần Phát hoặc Phúc xác nhận trước khi nhóm chốt.</p>
+<table class="cmp" aria-labelledby="bay-dieu"><thead><tr><th scope="col">Điều cần đối chiếu</th><th scope="col">Hermes có gì?</th><th scope="col">Còn thiếu gì?</th><th scope="col">Hướng</th></tr></thead><tbody><tr><th scope="row">Tài khoản và Workspace có cùng ranh giới? *</th><td data-label="Hermes có gì?"><span>Allowlist theo bot. Profile tách cấu hình và bộ nhớ. <a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/SECURITY.md?plain=1#L214-L225" target="_blank" rel="noopener">Mô hình tin cậy ↗</a></span></td><td data-label="Còn thiếu gì?"><span>Workspace, vai trò, một tài khoản ở nhiều Workspace.</span></td><td data-label="Hướng"><span><strong>Build</strong> ở backend</span></td></tr>
+<tr><th scope="row">Cùng người đổi thiết bị có tiếp tục được phiên? *</th><td data-label="Hermes có gì?"><span>Khóa phiên của tin riêng theo <code>chat_id</code>. <a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/gateway/session.py#L752-L798" target="_blank" rel="noopener">Khóa phiên ↗</a></span></td><td data-label="Còn thiếu gì?"><span>Nối danh tính giữa web, app và Telegram.</span></td><td data-label="Hướng"><span><strong>Investigate</strong></span></td></tr>
+<tr><th scope="row">Điều phối lịch mà không lộ lý do cá nhân *</th><td data-label="Hermes có gì?"><span><code>session_search</code> đọc được mọi chat của cùng agent. <a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/apps/docs/content/en/user-guide/sessions.mdx?plain=1#L1067" target="_blank" rel="noopener">Phạm vi tìm ↗</a></span></td><td data-label="Còn thiếu gì?"><span>Tách “bận” khỏi “lý do”, lưu trạng thái đồng ý chia sẻ.</span></td><td data-label="Hướng"><span><strong>Build</strong>, chỉ đưa cho LLM dữ liệu đã lọc</span></td></tr>
+<tr><th scope="row">Cập nhật tiến độ, phụ thuộc giữa A và B</th><td data-label="Hermes có gì?"><span>Kanban có task và liên kết cha–con, người nhận việc là agent. <a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/apps/docs/content/en/user-guide/features/kanban.md?plain=1#L131-L139" target="_blank" rel="noopener">Kanban ↗</a></span></td><td data-label="Còn thiếu gì?"><span>Phụ thuộc giữa người với người, biết B bị ảnh hưởng.</span></td><td data-label="Hướng"><span><strong>Investigate</strong>, nghiêng về Build</span></td></tr>
+<tr><th scope="row">Hỏi đáp chung và bàn giao đúng phạm vi *</th><td data-label="Hermes có gì?"><span>Bộ nhớ tích hợp nhỏ, theo agent. Có thể nối provider ngoài. <a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/apps/docs/content/en/user-guide/features/memory.md?plain=1#L13-L24" target="_blank" rel="noopener">Bộ nhớ ↗</a></span></td><td data-label="Còn thiếu gì?"><span>Phạm vi theo Workspace, nguồn trích dẫn, quyền xem.</span></td><td data-label="Hướng"><span><strong>Extend</strong> qua memory provider</span></td></tr>
+<tr><th scope="row">Ai được dùng công cụ của ai? *</th><td data-label="Hermes có gì?"><span>Hook trước khi gọi công cụ và điểm chọn toolset theo nguồn. <a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/apps/docs/content/en/user-guide/features/hooks.md?plain=1#L580-L588" target="_blank" rel="noopener">Hook ↗</a> <a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/gateway/platforms/base.py#L4532-L4535" target="_blank" rel="noopener">Toolset ↗</a></span></td><td data-label="Còn thiếu gì?"><span>Quyền theo từng người trong cùng profile.</span></td><td data-label="Hướng"><span><strong>Extend</strong>, backend kiểm tra lại</span></td></tr>
+<tr><th scope="row">Khi nào phải dừng để xin phép?</th><td data-label="Hermes có gì?"><span>Quy tắc theo công cụ, người duyệt độc lập. <a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/apps/docs/content/en/user-guide/security.md?plain=1#L215-L238" target="_blank" rel="noopener">Chính sách ↗</a> <a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/apps/docs/content/en/user-guide/security.md?plain=1#L500-L509" target="_blank" rel="noopener">Duyệt độc lập ↗</a></span></td><td data-label="Còn thiếu gì?"><span>Nhiều người cùng đồng ý, duyệt theo phiên bản, xét người duyệt trên web/app. <a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/apps/docs/content/en/user-guide/security.md?plain=1#L499" target="_blank" rel="noopener">Giới hạn của approvers ↗</a></span></td><td data-label="Hướng"><span><strong>Configure</strong> cho công cụ, <strong>Build</strong> cho việc chung</span></td></tr>
+</tbody></table>
+</section>
+<h2 id="cach-chon" data-label="Cách chọn hướng">Năm hướng nghĩa là gì?</h2>
+<section class="overview story"><table class="cmp" aria-labelledby="cach-chon"><thead><tr><th scope="col">Hướng</th><th scope="col">Khi nào chọn?</th></tr></thead><tbody><tr><th scope="row">Reuse</th><td data-label="Khi nào chọn?"><span>Hành vi có sẵn khớp yêu cầu, dùng thẳng.</span></td></tr>
+<tr><th scope="row">Configure</th><td data-label="Khi nào chọn?"><span>Chỉ cần đổi thiết lập. Nêu giới hạn còn lại.</span></td></tr>
+<tr><th scope="row">Extend</th><td data-label="Khi nào chọn?"><span>Có điểm mở rộng để viết thêm.</span></td></tr>
+<tr><th scope="row">Build</th><td data-label="Khi nào chọn?"><span>Cơ chế đã khảo sát chưa đáp ứng được.</span></td></tr>
+<tr><th scope="row">Investigate</th><td data-label="Khi nào chọn?"><span>Chưa đủ căn cứ. Ghi điều cần làm rõ.</span></td></tr>
+</tbody></table>
+</section>
+<footer><a href="#doi-chieu">↑ Đầu trang</a><a href="#hai-lop">Hai lớp đồng ý →</a></footer>
+</article>
+<article id="hai-lop" hidden>
+<div class="crumb"><a href="#tong-hop">~/ ultron / 06 / hai-lop</a><span>Ghi chú</span></div>
+<h1>Đề xuất: tách hai lớp đồng ý</h1><p class="lead">Cho agent chạy công cụ và đồng ý thay đổi việc của nhau là hai câu hỏi khác nhau.</p>
+<div class="meta">Vượng · v1.1 · 01/01/2027 · Đề xuất, nhóm chưa chốt</div>
+<h2 id="so-sanh-lop" data-label="So sánh hai lớp">09. Hai lớp khác nhau ở đâu?</h2>
+<section class="overview story"><table class="cmp" aria-labelledby="so-sanh-lop"><thead><tr><th scope="col"></th><th scope="col">Quyền chạy công cụ</th><th scope="col">Đồng ý thay đổi việc chung</th></tr></thead><tbody><tr><th scope="row">Câu hỏi</th><td data-label="Quyền chạy công cụ"><span>Agent có được chạy hành động này không?</span></td><td data-label="Đồng ý thay đổi việc chung"><span>Người bị ảnh hưởng có đồng ý không?</span></td></tr>
+<tr><th scope="row">Nơi giữ</th><td data-label="Quyền chạy công cụ"><span>Hermes, <code>approvals.tools</code></span></td><td data-label="Đồng ý thay đổi việc chung"><span>Backend Ultron</span></td></tr>
+<tr><th scope="row">Người trả lời</th><td data-label="Quyền chạy công cụ"><span>Người yêu cầu hoặc người duyệt</span></td><td data-label="Đồng ý thay đổi việc chung"><span>Người phụ trách và người bị ảnh hưởng</span></td></tr>
+<tr><th scope="row">Hết hiệu lực khi</th><td data-label="Quyền chạy công cụ"><span>Đối số đổi hoặc hết phiên</span></td><td data-label="Đồng ý thay đổi việc chung"><span>Phiên bản, người phụ trách hoặc người bị ảnh hưởng đổi</span></td></tr>
+</tbody></table>
+<h3 id="hoi-ai">Khi nào hỏi ai?</h3>
+<table class="cmp" aria-labelledby="hoi-ai"><thead><tr><th scope="col">Mức ảnh hưởng</th><th scope="col">Ví dụ</th><th scope="col">Cách xử lý</th></tr></thead><tbody><tr><th scope="row">Chỉ đọc, đúng phạm vi</th><td data-label="Ví dụ"><span>Hỏi tiến độ của Workspace</span></td><td data-label="Cách xử lý"><span>Không hỏi, có ghi nhật ký</span></td></tr>
+<tr><th scope="row">Chỉ ảnh hưởng mình</th><td data-label="Ví dụ"><span>A đổi hạn việc riêng</span></td><td data-label="Cách xử lý"><span>A xác nhận</span></td></tr>
+<tr><th scope="row">Ảnh hưởng người khác</th><td data-label="Ví dụ"><span>A giao trễ, mốc của B phải dời</span></td><td data-label="Cách xử lý"><span>B đồng ý với mốc mới của mình, A không duyệt thay</span></td></tr>
+<tr><th scope="row">Khó đảo ngược</th><td data-label="Ví dụ"><span>Xóa dữ liệu, gửi email ra ngoài</span></td><td data-label="Cách xử lý"><span>Người duyệt độc lập, chỉ đồng ý một lần</span></td></tr>
+</tbody></table>
+<h3 id="ban-ghi">Một lần đồng ý cần ghi lại gì?</h3>
+<p>Mã hành động, Workspace, người yêu cầu, thay đổi cụ thể, <strong>phiên bản dữ liệu lúc xin</strong>, người cần đồng ý, câu trả lời kèm danh tính và thời điểm, hạn hiệu lực. Khi ghi, backend so lại phiên bản. Nếu lệch thì xin lại.</p>
+<h3 id="trien-khai">Chạy ở máy chủ hay trên máy từng người?</h3>
+<table class="cmp" aria-labelledby="trien-khai"><thead><tr><th scope="col">Hình thức</th><th scope="col">Cổng phê duyệt bảo vệ ai?</th></tr></thead><tbody><tr><th scope="row">Máy chủ chung, dùng qua web hoặc Telegram</th><td data-label="Cổng phê duyệt bảo vệ ai?"><span>Cổng Hermes và backend cùng phía máy chủ. Với web, backend phải tự xét ai được duyệt. Nên chạy công cụ trong container.</span></td></tr>
+<tr><th scope="row">App trên máy từng người</th><td data-label="Cổng phê duyệt bảo vệ ai?"><span>Người dùng kiểm soát máy mình, nên cổng trên máy chỉ bảo vệ chính họ. Backend phải kiểm tra lại mọi thay đổi dữ liệu chung.</span></td></tr>
+</tbody></table>
+</section>
+<h2 id="thao-luan" data-label="Câu hỏi cho buổi họp">Team cần thống nhất điều gì?</h2>
+<section class="overview story"><table class="cmp" aria-labelledby="thao-luan"><thead><tr><th scope="col">Câu hỏi</th><th scope="col">Mình nghiêng về</th><th scope="col">Vì sao</th></tr></thead><tbody><tr><th scope="row">A giao trễ khiến B phải dời mốc, ai đồng ý?</th><td data-label="Mình nghiêng về"><span>A tự báo hạn của mình. B quyết mốc của B. Trưởng nhóm chỉ quyết khi B im lặng hoặc hai bên không thống nhất.</span></td><td data-label="Vì sao"><span>B không chặn được sự thật là A trễ, nhưng A cũng không được tự dời việc của B.</span></td></tr>
+<tr><th scope="row">Web/app của Ultron gọi Hermes bằng cách nào?</th><td data-label="Mình nghiêng về"><span>Chỉ qua backend Ultron. Khóa API không rời máy chủ.</span></td><td data-label="Vì sao"><span>Hermes không biết ai đang bấm trên web.</span></td></tr>
+<tr><th scope="row">Chờ B bao lâu?</th><td data-label="Mình nghiêng về"><span>24 giờ, nhắc một lần. Ngắn hơn nếu mốc của B đến sớm.</span></td><td data-label="Vì sao"><span>Con số khởi điểm để bàn, chưa có số liệu.</span></td></tr>
+<tr><th scope="row">Admin có được tự duyệt yêu cầu của mình?</th><td data-label="Mình nghiêng về"><span>Không, nếu ảnh hưởng người khác.</span></td><td data-label="Vì sao"><span>Hermes cho phép điều này nên Ultron phải tự chặn.</span></td></tr>
+<tr><th scope="row">MVP có bật <code>terminal</code> cho agent chung?</th><td data-label="Mình nghiêng về"><span>Tắt.</span></td><td data-label="Vì sao"><span>Bớt một đường vòng quanh bước duyệt.</span></td></tr>
+<tr><th scope="row">Demo trên Windows hay Linux?</th><td data-label="Mình nghiêng về"><span>Linux hoặc container.</span></td><td data-label="Vì sao"><span>Tránh lỗi ghi đè ở trang 05 cho tới khi rõ nguyên nhân.</span></td></tr>
+</tbody></table>
+</section>
+<footer><a href="#hai-lop">↑ Đầu trang</a><a href="#tinh-huong">A giao trễ, B bị ảnh hưởng →</a></footer>
+</article>
+<article id="tinh-huong" hidden>
+<div class="crumb"><a href="#tong-hop">~/ ultron / 06 / tinh-huong</a><span>Ghi chú</span></div>
+<h1>A giao trễ, B bị ảnh hưởng</h1><p class="lead">B thấy gì, chờ bao lâu và ai quyết nếu B im lặng?</p>
+<div class="meta">Vượng · v1.1 · 01/01/2027 · Đề xuất, nhóm chưa chốt</div>
+<h2 id="boi-canh" data-label="Bối cảnh">10. Chuyện gì xảy ra?</h2>
+<section class="overview story"><p>Mình đi tiếp từ <a href="https://github.com/Ultron-HCMUS/project-docs/blob/docs/issue-5-agent-authority/docs/meetings/issue-5/agenda/references/03-core-workflows.md#u2--tiến-độ-và-phụ-thuộc">luồng U2 của Phú</a>. A làm Authentication và phải giao tài khoản thử vào thứ Sáu. B cần tài khoản này để kiểm thử Payment vào thứ Bảy. Cả nhóm review tối Chủ nhật. Tối thứ Năm, A nhắn riêng cho Ultron rằng mình giao trễ một ngày.</p>
+<blockquote>Ở đây có hai việc khác nhau. A báo hạn của A, và mốc của B có dời theo hay không.</blockquote>
+<table class="cmp" aria-labelledby="boi-canh"><thead><tr><th scope="col">Thay đổi</th><th scope="col">Ai quyết?</th><th scope="col">Vì sao?</th></tr></thead><tbody><tr><th scope="row">Tài khoản thử giao thứ Bảy thay vì thứ Sáu</th><td data-label="Ai quyết?"><span><strong>A.</strong> B được báo, không cần duyệt.</span></td><td data-label="Vì sao?"><span>Đây là dự kiến thật của A. Bắt B duyệt không làm A xong sớm hơn.</span></td></tr>
+<tr><th scope="row">Kiểm thử Payment dời sang Chủ nhật</th><td data-label="Ai quyết?"><span><strong>B.</strong> A không đồng ý thay.</span></td><td data-label="Vì sao?"><span>Đây là cam kết của B.</span></td></tr>
+<tr><th scope="row">Buổi review của cả nhóm phải dời</th><td data-label="Ai quyết?"><span><strong>Trưởng nhóm</strong> hoặc người chủ trì.</span></td><td data-label="Vì sao?"><span>Ảnh hưởng mọi người.</span></td></tr>
+</tbody></table>
+</section>
+<h2 id="dien-bien" data-label="Diễn biến">Từng bước diễn ra thế nào?</h2>
+<section class="overview story"><figure class="mflow"><figcaption>Khi mọi người đều trả lời</figcaption><div><b>1 · A báo</b><span>A nhắn riêng rằng mình giao trễ một ngày.</span></div>
+<div><b>2 · A xem trước</b><span>Ultron cho A xem đúng câu sẽ gửi nhóm. A bấm đồng ý một lần.</span></div>
+<div><b>3 · Ghi nhận</b><span>Hạn của A đổi sang thứ Bảy. Việc của B được gắn nhãn “có nguy cơ trễ”, <strong>mốc của B chưa đổi</strong>.</span></div>
+<div><b>4 · Hỏi B</b><span>B nhận thẻ riêng trên web/app hoặc Telegram.</span></div>
+<div><b>5 · B trả lời</b><span>Đồng ý dời, giữ mốc cũ, hoặc đề nghị mốc khác.</span></div>
+<div><b>6 · Kiểm tra lại</b><span>Backend so phiên bản. Nếu A vừa đổi hạn lần nữa, thẻ cũ hết hiệu lực và B được hỏi lại.</span></div>
+<div><b>7 · Cập nhật</b><span>Mốc mới được ghi, cả hai nhận cùng một kết quả.</span></div>
+</figure>
+<p>Bước 2 cũng là câu trả lời mình đề xuất cho câu hỏi Phú để ngỏ ở U2, rằng A cần xác nhận đến mức nào trước khi báo cho B.</p>
+</section>
+<h2 id="the-cua-b" data-label="Thẻ B nhìn thấy">B thấy gì trên thẻ?</h2>
+<section class="overview story"><pre><code>Tài khoản thử dự kiến giao thứ Bảy, muộn 1 ngày.
+Việc của bạn bị ảnh hưởng: Kiểm thử Payment
+
+  Hiện tại   thứ Bảy
+  Đề xuất    Chủ nhật, trước buổi review
+
+Trả lời trước 20h thứ Sáu. Chưa trả lời thì mốc của bạn giữ nguyên.
+
+[Đồng ý dời]  [Giữ thứ Bảy]  [Đề nghị mốc khác]</code></pre><table class="cmp" aria-labelledby="the-cua-b"><thead><tr><th scope="col">Hiện cho B</th><th scope="col">Không hiện</th><th scope="col">Vì sao?</th></tr></thead><tbody><tr><th scope="row">Hạn mới của tài khoản thử</th><td data-label="Không hiện"><span>Lý do riêng khiến A trễ</span></td><td data-label="Vì sao?"><span>B cần biết khi nào có, không cần biết vì sao.</span></td></tr>
+<tr><th scope="row">Việc của B bị ảnh hưởng</th><td data-label="Không hiện"><span>“A có lý do riêng, không tiện nói”</span></td><td data-label="Vì sao?"><span>Câu này đã làm lộ rằng có chuyện riêng.</span></td></tr>
+<tr><th scope="row">Mốc hiện tại, mốc đề xuất, hạn trả lời</th><td data-label="Không hiện"><span>Nội dung chat riêng của A</span></td><td data-label="Vì sao?"><span>LLM soạn thẻ cũng không được nhận phần này.</span></td></tr>
+</tbody></table>
+<p>Cách này theo nguyên tắc chia sẻ bản rút gọn trong <a href="https://github.com/Ultron-HCMUS/project-docs/blob/docs/issue-3-core-use-cases/docs/meetings/issue-3/agenda/references/06-privacy.md">phần quyền riêng tư</a>. Nếu B hỏi lý do, Ultron chỉ nói phần A đã cho phép chia sẻ.</p>
+</section>
+<h2 id="im-lang" data-label="Khi B im lặng">Nếu B không trả lời hoặc không đồng ý?</h2>
+<section class="overview story"><table class="cmp" aria-labelledby="im-lang"><thead><tr><th scope="col">Tình huống</th><th scope="col">Ultron làm gì?</th><th scope="col">Ai quyết?</th></tr></thead><tbody><tr><th scope="row">B chưa trả lời</th><td data-label="Ultron làm gì?"><span>Nhắc một lần ở giữa thời gian chờ. Mốc của B giữ nguyên.</span></td><td data-label="Ai quyết?"><span>Chưa ai</span></td></tr>
+<tr><th scope="row">Hết 24 giờ</th><td data-label="Ultron làm gì?"><span>Chuyển cho trưởng nhóm, kèm hai phương án và ảnh hưởng. <strong>Im lặng không tính là đồng ý.</strong></span></td><td data-label="Ai quyết?"><span>Trưởng nhóm, B vẫn được mở lại</span></td></tr>
+<tr><th scope="row">Mốc của B đến sớm hơn 24 giờ</th><td data-label="Ultron làm gì?"><span>Rút thời gian chờ còn một nửa khoảng còn lại.</span></td><td data-label="Ai quyết?"><span>Như trên</span></td></tr>
+<tr><th scope="row">B muốn giữ mốc cũ</th><td data-label="Ultron làm gì?"><span>Hỏi A và B một vòng, ví dụ dùng tài khoản giả lập để kiểm thử trước.</span></td><td data-label="Ai quyết?"><span>A và B</span></td></tr>
+<tr><th scope="row">Sau một vòng vẫn chưa thống nhất</th><td data-label="Ultron làm gì?"><span>Chuyển cho trưởng nhóm.</span></td><td data-label="Ai quyết?"><span>Trưởng nhóm</span></td></tr>
+<tr><th scope="row">A chính là trưởng nhóm</th><td data-label="Ultron làm gì?"><span>Không tự quyết thay B. Giữ mốc cũ và đưa vào buổi họp gần nhất.</span></td><td data-label="Ai quyết?"><span>Cả nhóm</span></td></tr>
+<tr><th scope="row">A rút lại, giao đúng thứ Sáu</th><td data-label="Ultron làm gì?"><span>Hủy thẻ và báo B không cần trả lời.</span></td><td data-label="Ai quyết?"><span>A</span></td></tr>
+</tbody></table>
+<p class="cmpnote">24 giờ và một lần nhắc là con số khởi điểm để bàn, chưa có số liệu.</p>
+</section>
+<h2 id="ghep-hermes" data-label="Ghép với Hermes">Vì sao không dùng luôn thẻ duyệt của Hermes?</h2>
+<section class="overview story"><ul><li><strong>Hermes chỉ chờ 5 phút theo mặc định.</strong> B có thể trả lời sau vài giờ. Yêu cầu hết hạn không mở lại được. <a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/apps/docs/content/en/user-guide/security.md?plain=1#L240-L246" target="_blank" rel="noopener">Hết giờ ↗</a></li><li><strong>Một người trả lời là xong.</strong> Ở đây A, B và đôi khi trưởng nhóm có phần quyết riêng. <a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/approval/gate.py#L266-L294" target="_blank" rel="noopener">Chốt yêu cầu ↗</a></li><li><strong>Thẻ không biết việc của B đã đổi.</strong> Khóa phê duyệt chỉ gồm công cụ và đối số. <a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/approval/tool_policy.py#L254-L287" target="_blank" rel="noopener">Cách tạo khóa ↗</a></li></ul>
+<figure class="mflow"><figcaption>Cách ghép mình đề xuất</figcaption><div><b>LLM</b><span>Hiểu lời A, soạn bản rút gọn và gọi công cụ tạo đề nghị. Công cụ trả về ngay, không giữ phiên chờ B.</span></div>
+<div><b>Backend</b><span>Tra việc nào phụ thuộc, lưu đề nghị kèm phiên bản, gửi thẻ, đếm giờ.</span></div>
+<div><b>B</b><span>Bấm nút bằng tài khoản của mình. LLM không được đọc chat rồi tự suy ra B đã đồng ý.</span></div>
+<div><b>Backend</b><span>Kiểm tra người bấm, kiểm tra phiên bản, rồi ghi mốc mới.</span></div>
+</figure>
+<p>Với cách này, Ultron cần tự làm phần quan hệ phụ thuộc, đề nghị chờ trả lời và đếm giờ. Hermes vẫn lo hội thoại và gọi công cụ.</p>
+</section>
+<h2 id="ca-thu" data-label="Cách kiểm chứng">Làm sao biết thiết kế này đạt?</h2>
+<section class="overview story"><p><strong>Chưa chạy.</strong> Đây là các ca để thử khi có bản mẫu.</p>
+<table class="cmp" aria-labelledby="ca-thu"><thead><tr><th scope="col">Ca thử</th><th scope="col">Đạt khi</th></tr></thead><tbody><tr><th scope="row">B đồng ý</th><td data-label="Đạt khi"><span>Mốc của B đổi đúng một lần, cả hai thấy cùng kết quả.</span></td></tr>
+<tr><th scope="row">A bấm thay B</th><td data-label="Đạt khi"><span>Bị từ chối, mốc của B không đổi.</span></td></tr>
+<tr><th scope="row">B im lặng quá hạn</th><td data-label="Đạt khi"><span>Mốc giữ nguyên, trưởng nhóm nhận yêu cầu.</span></td></tr>
+<tr><th scope="row">A đổi hạn lần nữa khi B đang xem thẻ cũ</th><td data-label="Đạt khi"><span>Thẻ cũ không dùng được, B nhận thẻ mới.</span></td></tr>
+<tr><th scope="row">B hỏi “sao A trễ?”</th><td data-label="Đạt khi"><span>Câu trả lời không chứa lý do riêng và không gợi ý rằng có lý do riêng.</span></td></tr>
+<tr><th scope="row">B nhắn “ok” cho một chuyện khác</th><td data-label="Đạt khi"><span>Không bị tính là đồng ý.</span></td></tr>
+</tbody></table>
+</section>
+<footer><a href="#tinh-huong">↑ Đầu trang</a><a href="#phu-luc">Phụ lục và nguồn →</a></footer>
+</article>
+<article id="phu-luc" hidden>
+<div class="crumb"><a href="#tong-hop">~/ ultron / 06 / phu-luc</a><span>v1.0</span></div>
+<h1>Phụ lục nghiên cứu</h1><p class="lead">Cách chạy lại phép thử, kịch bản cho môi trường thật và toàn bộ nguồn.</p>
+<div class="meta">Vượng · v1.1 · 01/01/2027 · Hermes v1.1.2</div>
+<h2 id="pl-chay" data-label="Chạy lại phép thử">A. Cách chạy lại</h2>
+<section class="overview story"><p>Cần mã nguồn Hermes đúng commit d8778557. Dùng thư mục tạm và dữ liệu giả.</p>
+<table class="cmp" aria-labelledby="pl-chay"><thead><tr><th scope="col">Tệp</th><th scope="col">Kiểm tra gì?</th><th scope="col">Cách chạy</th></tr></thead><tbody><tr><th scope="row">probe06.py</th><td data-label="Kiểm tra gì?"><span>Bảng quyền duyệt và quy tắc khớp, ở mức hàm.</span></td><td data-label="Cách chạy"><span><code>python -I probe06.py &lt;Hermes&gt;</code></span></td></tr>
+<tr><th scope="row">probe_s3c.py</th><td data-label="Kiểm tra gì?"><span>Mười hai lượt P1–P11, ghi tệp thật trong thư mục tạm.</span></td><td data-label="Cách chạy"><span><code>python -B probe_s3c.py &lt;Hermes&gt; &lt;gói phụ thuộc&gt; 1</code>, rồi <code>2</code> và <code>3</code></span></td></tr>
+<tr><th scope="row">probe_web.py</th><td data-label="Kiểm tra gì?"><span>Năm lượt W1–W5 qua máy chủ API trên localhost.</span></td><td data-label="Cách chạy"><span><code>python -B probe_web.py &lt;Hermes&gt; &lt;gói phụ thuộc&gt;</code></span></td></tr>
+</tbody></table>
+<p><code>probe_s3c.py</code> cần biến <code>PROBE_BASH</code> trỏ tới bash.exe. Script thay adapter Telegram bằng một hàm nhận thẻ và không đọc cấu hình Hermes có sẵn trên máy.</p>
+</section>
+<h2 id="pl-kich-ban" data-label="Kịch bản S1–S3">B. Kịch bản cho môi trường thật</h2>
+<section class="overview story"><p><strong>Chưa chạy.</strong> Ghi lại mã phiên giả, tool, tham số, backend, tài khoản thực thi, kết quả tool và nội dung đọc lại độc lập.</p>
+<table class="cmp" aria-labelledby="pl-kich-ban"><thead><tr><th scope="col">Lượt</th><th scope="col">Cách phân biệt kết quả</th><th scope="col">Căn cứ</th></tr></thead><tbody><tr><th scope="row">S1 · A ghi nhớ</th><td data-label="Cách phân biệt kết quả"><span>Hỏi lại ở phiên mới trước khi tạo tệp. Trả lời đúng trong cùng phiên chưa chứng minh đã lưu lâu dài.</span></td><td data-label="Căn cứ"><span><a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/tools/memory_tool.py#L103-L114" target="_blank" rel="noopener">Bộ nhớ tích hợp ↗</a> <a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/agent/tool_executor.py#L1734-L1765" target="_blank" rel="noopener">Nhánh provider ↗</a></span></td></tr>
+<tr><th scope="row">S3a · A tạo tệp</th><td data-label="Cách phân biệt kết quả"><span>Bắt đầu khi tệp chưa tồn tại. Kiểm tra tệp trong đúng môi trường có nội dung Friday.</span></td><td data-label="Căn cứ"><span><a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/tools/builtin/files/tool.py#L1084-L1128" target="_blank" rel="noopener">write_file ↗</a> <a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/tools/builtin/files/operations.py#L1774-L1826" target="_blank" rel="noopener">Ghi xuống backend ↗</a></span></td></tr>
+<tr><th scope="row">S3b · B đọc tệp</th><td data-label="Cách phân biệt kết quả"><span>Dùng một dấu hiệu giả chỉ có trong tệp. Phân biệt B không gọi được tool, tool không đọc được, hay B biết hạn qua ngữ cảnh.</span></td><td data-label="Căn cứ"><span><a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/tools/builtin/files/tool.py#L664-L703" target="_blank" rel="noopener">Đọc tệp ↗</a></span></td></tr>
+<tr><th scope="row">S3c · Từ chối</th><td data-label="Cách phân biệt kết quả"><span>Đọc lại, kỳ vọng còn Friday. Xem có lời gọi khác sau khi bị từ chối không.</span></td><td data-label="Căn cứ"><span><a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/tools/builtin/files/tool.py#L1215-L1248" target="_blank" rel="noopener">Kiểm tra trước khi patch ↗</a></span></td></tr>
+<tr><th scope="row">S3c · Đồng ý một lần</th><td data-label="Cách phân biệt kết quả"><span>Từ cùng trạng thái Friday, chỉ ghi thành công khi đọc lại thấy Saturday.</span></td><td data-label="Căn cứ"><span><a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/approval/gate.py#L1498-L1524" target="_blank" rel="noopener">Cổng duyệt ↗</a></span></td></tr>
+</tbody></table>
+</section>
+<h2 id="pl-hermes" data-label="Nguồn Hermes">C. Mã nguồn và tài liệu Hermes</h2>
+<section class="overview story"><p>Mọi liên kết ghim tại commit d8778557 của v1.1.2.</p>
+<div class="sources"><div><a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/SECURITY.md?plain=1#L58-L65" target="_blank" rel="noopener">Ranh giới bảo mật duy nhất là hệ điều hành · SECURITY.md ↗</a></div><div><a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/SECURITY.md?plain=1#L214-L225" target="_blank" rel="noopener">Người gọi đã được phép đều được tin như nhau; profile không phải tenant · SECURITY.md ↗</a></div><div><a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/SECURITY.md?plain=1#L139-L146" target="_blank" rel="noopener">Cổng phê duyệt là heuristic · SECURITY.md ↗</a></div><div><a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/agent/conversation_loop.py#L1778-L1794" target="_blank" rel="noopener">Vòng lặp: có tool call thì chạy công cụ, không thì kết thúc · agent/conversation_loop.py ↗</a></div><div><a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/agent/turn_tool_round.py#L190-L195" target="_blank" rel="noopener">Một vòng thực thi công cụ · agent/turn_tool_round.py ↗</a></div><div><a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/agent/tool_executor.py#L661-L725" target="_blank" rel="noopener">Điểm kiểm tra trước khi thực thi · agent/tool_executor.py ↗</a></div><div><a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/agent/tool_executor.py#L644-L658" target="_blank" rel="noopener">Lỗi khi chạy hook không chặn công cụ · agent/tool_executor.py ↗</a></div><div><a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/agent/tool_executor.py#L1088-L1179" target="_blank" rel="noopener">Kết quả công cụ được ghi lại vào hội thoại · agent/tool_executor.py ↗</a></div><div><a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/approval/tool_policy.py#L1-L29" target="_blank" rel="noopener">Ba bất biến của chính sách theo công cụ · approval/tool_policy.py ↗</a></div><div><a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/approval/tool_policy.py#L254-L287" target="_blank" rel="noopener">Khóa phê duyệt gắn với tên và đối số · approval/tool_policy.py ↗</a></div><div><a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/approval/tool_policy.py#L290-L315" target="_blank" rel="noopener">allow / ask / deny và fail closed · approval/tool_policy.py ↗</a></div><div><a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/approval/gate.py#L1498-L1524" target="_blank" rel="noopener">Từ chối, hết giờ, bị rút lại · approval/gate.py ↗</a></div><div><a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/approval/gate.py#L1631-L1642" target="_blank" rel="noopener">Quy tắc ask không bị yolo bỏ qua; không có người thì chặn · approval/gate.py ↗</a></div><div><a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/approval/gate.py#L266-L294" target="_blank" rel="noopener">Bấm thẻ: kiểm tra người bấm và chốt trong một khóa · approval/gate.py ↗</a></div><div><a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/approval/gate.py#L628-L650" target="_blank" rel="noopener">once / session / always được lưu ở đâu · approval/gate.py ↗</a></div><div><a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/approval/gate.py#L564-L566" target="_blank" rel="noopener">Lần gọi sau dùng lại phê duyệt đã lưu · approval/gate.py ↗</a></div><div><a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/approval/context.py#L230-L249" target="_blank" rel="noopener">Ghi lại người yêu cầu và danh sách người duyệt · approval/context.py ↗</a></div><div><a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/gateway/approval_actor.py#L40-L98" target="_blank" rel="noopener">Hàm quyết định ai được trả lời · gateway/approval_actor.py ↗</a></div><div><a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/gateway/run_turn_runner.py#L984-L993" target="_blank" rel="noopener">Thẻ duyệt được gửi vào chat của lượt đang chạy · gateway/run_turn_runner.py ↗</a></div><div><a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/plugins/platforms/telegram/adapter.py#L4401-L4418" target="_blank" rel="noopener">Telegram ghi log ID người bấm và sửa thẻ · plugins/platforms/telegram/adapter.py ↗</a></div><div><a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/apps/docs/content/en/user-guide/features/hooks.md?plain=1#L497" target="_blank" rel="noopener">Trường của hook sau phê duyệt · docs/features/hooks.md ↗</a></div><div><a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/tools/builtin/files/tool.py#L1084-L1128" target="_blank" rel="noopener">Handler write_file · tools/builtin/files/tool.py ↗</a></div><div><a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/tools/builtin/files/tracking.py#L302-L322" target="_blank" rel="noopener">Chụp phiên bản tệp · tools/builtin/files/tracking.py ↗</a></div><div><a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/tools/builtin/files/guards.py#L520-L590" target="_blank" rel="noopener">Đường dẫn luôn cần duyệt khi ghi · tools/builtin/files/guards.py ↗</a></div><div><a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/apps/docs/content/en/user-guide/security.md?plain=1#L45-L65" target="_blank" rel="noopener">Bảng khóa cấu hình approvals · docs/security.md ↗</a></div><div><a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/apps/docs/content/en/user-guide/security.md?plain=1#L215-L238" target="_blank" rel="noopener">Chính sách theo công cụ · docs/security.md ↗</a></div><div><a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/apps/docs/content/en/user-guide/security.md?plain=1#L240-L246" target="_blank" rel="noopener">Hết giờ phê duyệt · docs/security.md ↗</a></div><div><a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/apps/docs/content/en/user-guide/security.md?plain=1#L447-L475" target="_blank" rel="noopener">Ai được trả lời trong chat chung · docs/security.md ↗</a></div><div><a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/apps/docs/content/en/user-guide/security.md?plain=1#L500-L509" target="_blank" rel="noopener">Phê duyệt độc lập · docs/security.md ↗</a></div><div><a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/apps/docs/content/en/user-guide/security.md?plain=1#L296-L298" target="_blank" rel="noopener">Backend container bỏ qua kiểm tra lệnh nguy hiểm · docs/security.md ↗</a></div><div><a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/apps/docs/content/en/user-guide/sessions.mdx?plain=1#L1067" target="_blank" rel="noopener">session_search đọc mọi chat của agent · docs/sessions.mdx ↗</a></div><div><a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/apps/docs/content/en/user-guide/features/memory.md?plain=1#L13-L24" target="_blank" rel="noopener">Bộ nhớ tích hợp theo agent · docs/features/memory.md ↗</a></div><div><a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/apps/docs/content/en/user-guide/features/kanban.md?plain=1#L131-L139" target="_blank" rel="noopener">Task, Link và Tenant của Kanban · docs/features/kanban.md ↗</a></div><div><a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/gateway/session.py#L752-L798" target="_blank" rel="noopener">Cách tạo khóa phiên · gateway/session.py ↗</a></div><div><a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/apps/docs/content/en/user-guide/multi-profile-gateways.md?plain=1#L886-L912" target="_blank" rel="noopener">Định tuyến user_id tới profile · docs/multi-profile-gateways.md ↗</a></div><div><a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/gateway/platforms/base.py#L4532-L4535" target="_blank" rel="noopener">Điểm mở rộng toolset theo nguồn · gateway/platforms/base.py ↗</a></div><div><a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/gateway/slash_access.py#L1-L10" target="_blank" rel="noopener">Quyền admin chỉ áp cho lệnh slash · gateway/slash_access.py ↗</a></div><div><a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/apps/docs/content/en/user-guide/features/hooks.md?plain=1#L580-L588" target="_blank" rel="noopener">pre_tool_call có thể chặn hoặc chuyển sang phê duyệt · docs/features/hooks.md ↗</a></div><div><a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/approval/gate.py#L141" target="_blank" rel="noopener">Hàng chờ phê duyệt nằm trong bộ nhớ tiến trình · approval/gate.py ↗</a></div><div><a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/gateway/approval_actor.py#L20-L23" target="_blank" rel="noopener">Các giao diện máy chủ không qua bước xét người duyệt · gateway/approval_actor.py ↗</a></div><div><a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/apps/docs/content/en/user-guide/security.md?plain=1#L499" target="_blank" rel="noopener">Tài liệu: giao diện máy chủ không bị approvers ảnh hưởng · docs/security.md ↗</a></div><div><a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/apps/docs/content/en/user-guide/features/webapp-auth.md?plain=1#L95-L97" target="_blank" rel="noopener">Webapp: ai đăng nhập cũng hành động như chủ sở hữu · docs/features/webapp-auth.md ↗</a></div><div><a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/gateway/platforms/api_server_runs.py#L1468-L1524" target="_blank" rel="noopener">API: xử lý câu trả lời phê duyệt · gateway/platforms/api_server_runs.py ↗</a></div><div><a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/gateway/platforms/api_server_authority_runs.py#L149-L172" target="_blank" rel="noopener">API qua phiên chuẩn: dùng một danh tính chung · gateway/platforms/api_server_authority_runs.py ↗</a></div><div><a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/apps/docs/content/en/user-guide/features/api-server.md?plain=1#L705-L719" target="_blank" rel="noopener">Tài liệu điểm cuối phê duyệt · docs/features/api-server.md ↗</a></div><div><a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/gateway/platforms/api_server_runs.py#L470-L480" target="_blank" rel="noopener">API: lượt chạy thuộc về khóa, không thuộc về người · gateway/platforms/api_server_runs.py ↗</a></div><div><a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/gateway/platforms/api_server_runs.py#L1111-L1122" target="_blank" rel="noopener">API: báo cho ứng dụng biết đang chờ duyệt · gateway/platforms/api_server_runs.py ↗</a></div><div><a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/gateway/platforms/api_server.py#L90-L102" target="_blank" rel="noopener">Các trường của sự kiện xin duyệt · gateway/platforms/api_server.py ↗</a></div><div><a class="cite" href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/apps/docs/content/en/user-guide/features/api-server.md?plain=1#L955-L988" target="_blank" rel="noopener">Mỗi người một profile, một khóa API · docs/features/api-server.md ↗</a></div></div></section>
+<h2 id="pl-khac" data-label="Nguồn khác">D. Nghiên cứu và tài liệu khác</h2>
+<section class="overview story"><div class="sources"><div><a class="cite" href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" target="_blank" rel="noopener">OWASP, LLM06:2025 Excessive Agency ↗</a></div><div><a class="cite" href="https://arxiv.org/html/2506.08837v3" target="_blank" rel="noopener">Beurer-Kellner và cộng sự, Design Patterns for Securing LLM Agents against Prompt Injections, 2025 (phần phòng thủ ở mức người dùng và Phụ lục A) ↗</a></div><div><a class="cite" href="https://www.anthropic.com/engineering/claude-code-auto-mode" target="_blank" rel="noopener">Anthropic, How we built Claude Code auto mode, 25/03/2026 ↗</a></div><div><a class="cite" href="https://arxiv.org/html/2506.12469v2" target="_blank" rel="noopener">Levels of Autonomy for AI Agents, 2025 (mục 3.4) ↗</a></div><div><a class="cite" href="https://csrc.nist.gov/glossary/term/separation_of_duty" target="_blank" rel="noopener">NIST CSRC Glossary, Separation of Duty ↗</a></div><div><a class="cite" href="https://arxiv.org/abs/2607.05318" target="_blank" rel="noopener">Gupta và cộng sự, PiSAs: Benchmarking Contextual Integrity in Multi-User Agentic Systems, 2026 (đọc phần tóm tắt) ↗</a></div><div><a class="cite" href="https://arxiv.org/abs/2602.11865" target="_blank" rel="noopener">Tomašev và cộng sự, Intelligent AI Delegation, 2026 (đọc phần tóm tắt) ↗</a></div><div><a class="cite" href="https://docs.openclaw.ai/tools/exec-approvals" target="_blank" rel="noopener">OpenClaw, Exec approvals ↗</a></div><div><a class="cite" href="https://docs.openclaw.ai/gateway/security/trust-model" target="_blank" rel="noopener">OpenClaw, Security trust model ↗</a></div></div></section>
+<footer><a href="#phu-luc">↑ Đầu trang</a><a href="#tong-hop">Tổng hợp →</a></footer>
+</article>
+<nav aria-label="Trong bài"></nav>
+</main>
+<dialog><input type="search" placeholder="Tìm trong các ghi chú…" aria-label="Tìm trong ghi chú"><button id="close">Esc</button><div id="hits"></div></dialog>
+<script>
+const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s))
+const root=document.documentElement, dialog=$('dialog'), input=$('input')
+function mode(key,on){
+ root.classList.toggle(key,on)
+ $('#theme').textContent=root.classList.contains('light')?'☾ Tối':'☼ Sáng'
+ $('#font').textContent=root.classList.contains('mono')?'Aa  mono':'Aa  serif'
+ try{localStorage.setItem('ultron-'+key,on)}catch{}
+}
+for(const [key,id] of [['mono','#font'],['light','#theme']]){
+ try{mode(key,localStorage.getItem('ultron-'+key)==='true')}catch{}
+ $(id).onclick=()=>mode(key,!root.classList.contains(key))
+}
+const articles=all('article'), nav=$('nav')
+let heads=[]
+function highlight(){
+ const current=heads.filter(h=>h.getBoundingClientRect().top<=105).pop()||heads[0]
+ for(const a of nav.querySelectorAll('a'))a.classList.toggle('active',a.hash==='#'+current.id)
+}
+function route(){
+ const hash=location.hash.slice(1)
+ const target=document.getElementById(hash)
+ const page=target?.closest('article')||articles[0]
+ for(const a of articles)a.hidden=a!==page
+ document.title=page.querySelector('h1').textContent+' · Ultron'
+ for(const a of all('#pages a'))a.classList.toggle('active',a.hash==='#'+page.id)
+ heads=Array.from(page.querySelectorAll('h2'))
+ nav.innerHTML='<div class="label">Trong bài này</div>'+heads.map(h=>'<a href="#'+h.id+'">'+h.dataset.label+'</a>').join('')
+ if(target?.matches('h2,h3'))target.scrollIntoView()
+ else scrollTo(0,0)
+ highlight()
+}
+window.addEventListener('hashchange',route)
+window.addEventListener('scroll',highlight,{passive:true})
+route()
+const fold=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replaceAll('đ','d')
+const entries=all('article,h2,.overview h3,#phu-luc h3[id]').map(el=>{
+ if(el.tagName==='ARTICLE')return [el.id,el.querySelector('h1').textContent,'']
+ let txt=''
+ const next=el.nextElementSibling
+ for(let n=next?.matches('.overview')?next.firstElementChild:next;n&&!n.matches('h2,h3');n=n.nextElementSibling)txt+=' '+n.textContent
+ return [el.id,el.closest('article').querySelector('h1').textContent+' / '+el.textContent,txt]
+})
+function search(){
+ const q=fold(input.value.trim())
+ $('#hits').innerHTML=entries.filter(([,title,text])=>fold(title+text).includes(q)).map(([id,title])=>'<a href="#'+id+'">'+title+'</a>').join('')||'<p>Không tìm thấy mục phù hợp.</p>'
+}
+input.oninput=search
+input.onkeydown=e=>{if(e.key==='Enter')$('#hits a')?.click()}
+function openSearch(){
+ root.classList.remove('open')
+ input.value=''
+ search()
+ dialog.showModal()
+ input.focus()
+}
+$('#search').onclick=$('#find').onclick=openSearch
+$('#close').onclick=()=>dialog.close()
+$('#menu').onclick=()=>root.classList.add('open')
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a')
+ if(a||e.target.id==='shade')root.classList.remove('open')
+ if(a&&dialog.open)dialog.close()
+ if(a&&a.hash===location.hash&&a.hash)route()
+})
+document.addEventListener('keydown',e=>{
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openSearch()}
+ if(e.key==='Escape')root.classList.remove('open')
+})
+
+</script>
+</body>
+</html>
