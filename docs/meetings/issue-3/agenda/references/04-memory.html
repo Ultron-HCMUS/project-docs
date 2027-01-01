@@ -1,0 +1,1067 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bộ nhớ của Ultron · Phát · Issue #3</title>
+<style>
+:root{
+  color-scheme:light;
+  --ink:#152f30;
+  --muted:#466160;
+  --green:#06695b;
+  --green-dark:#044e44;
+  --amber:#c85a17;
+  --amber-bg:#fdf0e6;
+  --blue:#1d5b8c;
+  --blue-bg:#e8f2fa;
+  --purple:#5e3f92;
+  --purple-bg:#f2ecfa;
+  --red:#a63434;
+  --red-bg:#fbeaea;
+  --rule:#c9d8ce;
+  --tint:#e1f0e7;
+  --card:#ffffff;
+  --paper:#fafaf4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font:17px/1.58 "Segoe UI",system-ui,-apple-system,sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+}
+a{color:var(--green);text-underline-offset:3px}
+code{
+  font:600 .88em Consolas,"Courier New",monospace;
+  color:var(--green-dark);
+  background:rgba(6,105,91,.08);
+  padding:.1em .35em;
+  border-radius:5px;
+  overflow-wrap:anywhere;
+}
+button,summary{cursor:pointer}
+button{
+  border:1px solid var(--rule);
+  background:transparent;
+  border-radius:8px;
+  padding:.48em .82em;
+  font:inherit;
+  font-weight:600;
+  color:inherit;
+}
+button:hover{background:var(--tint)}
+button:disabled{opacity:.4;cursor:auto}
+.dark,.dark:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+button:focus-visible,a:focus-visible{outline:3px solid #df7228;outline-offset:2px}
+
+header,footer{
+  font-size:15px;
+  background:var(--paper);
+  position:sticky;
+  z-index:10;
+}
+header{top:0;border-bottom:1px solid var(--rule)}
+footer{bottom:0;border-top:1px solid var(--rule);display:none}
+.bar,.nav,.brand{display:flex;align-items:center;gap:10px}
+.bar{justify-content:space-between;min-height:60px;width:min(94%,1340px);margin:auto;padding:6px 0}
+.brand b{letter-spacing:.12em}
+.brand span{border-left:1px solid #a2b8ab;padding-left:10px;color:var(--muted)}
+.icon{width:32px;height:32px;display:grid;place-items:center;border-radius:9px;background:var(--ink);flex:none}
+h1{font-size:1em;margin:0}
+
+main{width:min(92%,1080px);margin:auto;padding-bottom:3em}
+section{scroll-margin-top:70px;padding:2.2em 0}
+section+section{border-top:1px solid var(--rule)}
+
+.tag{
+  font-size:.78em;
+  letter-spacing:.095em;
+  text-transform:uppercase;
+  color:var(--green);
+  font-weight:700;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:.75em;
+}
+.tag:before{content:"";width:28px;height:3px;background:var(--green);border-radius:2px}
+h2{
+  font:700 clamp(28px,3.2vw,44px)/1.14 "Times New Roman",Georgia,serif;
+  letter-spacing:-.02em;
+  margin:0 0 .45em;
+  text-wrap:balance;
+}
+h3{
+  font:700 1.15em/1.3 "Segoe UI",system-ui,sans-serif;
+  color:var(--green-dark);
+  margin:1.35em 0 .45em;
+}
+p{margin:.65em 0 0}
+ul,ol{margin:.55em 0 0;padding-left:1.3em}
+li+li{margin-top:.32em}
+
+.toc{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin:1em 0 0;
+}
+.toc a{
+  text-decoration:none;
+  font-size:.88em;
+  font-weight:600;
+  padding:.38em .75em;
+  border-radius:999px;
+  border:1px solid var(--rule);
+  background:var(--card);
+  color:var(--ink);
+}
+.toc a:hover{background:var(--tint);border-color:var(--green)}
+
+.callout{
+  background:var(--tint);
+  padding:.95em 1.2em;
+  border-left:4px solid var(--green);
+  margin-top:1em;
+  border-radius:0 12px 12px 0;
+}
+.callout.warn{background:var(--amber-bg);border-left-color:var(--amber)}
+.callout.danger{background:var(--red-bg);border-left-color:var(--red)}
+.callout p{margin:0}
+.callout p+p{margin-top:.45em}
+
+.table-wrap{overflow-x:auto;margin:.9em 0 0;border:1px solid var(--rule);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.93em}
+th,td{border-bottom:1px solid var(--rule);padding:.68em .85em;text-align:left;vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{background:var(--tint);color:var(--green-dark);font-weight:700;white-space:nowrap}
+
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:1em}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:1em}
+.grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:1em}
+.card{
+  background:var(--card);
+  border:1px solid var(--rule);
+  border-radius:14px;
+  padding:1em 1.15em;
+}
+.card h4{margin:0 0 .45em;font-size:1em;color:var(--green-dark);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card p{font-size:.94em}
+.card ul{font-size:.93em}
+
+.badge{
+  display:inline-block;
+  font-size:.74em;
+  font-weight:700;
+  padding:.18em .55em;
+  border-radius:999px;
+  letter-spacing:.03em;
+  vertical-align:middle;
+}
+.b-work{background:var(--blue-bg);color:var(--blue)}
+.b-epi{background:var(--amber-bg);color:var(--amber)}
+.b-sem{background:var(--tint);color:var(--green-dark)}
+.b-proc{background:var(--purple-bg);color:var(--purple)}
+.b-pros{background:#e7f6f8;color:#0f6c78}
+.b-danger{background:var(--red-bg);color:var(--red)}
+.b-ok{background:var(--tint);color:var(--green-dark)}
+
+/* Visual Diagram Box */
+.diagram{
+  background:var(--card);
+  border:1px solid var(--rule);
+  border-radius:14px;
+  padding:1.1em;
+  margin-top:1em;
+  overflow-x:auto;
+}
+.diagram-title{
+  font-size:.82em;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.07em;
+  color:var(--muted);
+  margin-bottom:.7em;
+}
+.diagram svg{display:block;width:100%;height:auto;max-width:100%}
+
+/* Visual File Tree */
+.tree-box{
+  background:#122526;
+  color:#e8f3ef;
+  border-radius:14px;
+  padding:1.15em 1.3em;
+  font:14.5px/1.68 Consolas,"Courier New",monospace;
+  overflow-x:auto;
+  margin-top:.9em;
+}
+.tree-line{white-space:pre;display:flex;align-items:baseline;gap:10px;flex-wrap:nowrap}
+.tree-path{color:#d9f5ea}
+.tree-dir{color:#9ce5c9;font-weight:700}
+.tree-file{color:#ffffff;font-weight:600}
+.tree-note{color:#9db9b3;font-family:"Segoe UI",system-ui,sans-serif;font-size:.9em}
+.tree-tag{
+  font-family:"Segoe UI",system-ui,sans-serif;
+  font-size:.75em;
+  font-weight:700;
+  padding:.08em .5em;
+  border-radius:999px;
+  flex:none;
+}
+.t-work{background:#1e4d73;color:#cfe9ff}
+.t-proc{background:#4d3378;color:#e6d8ff}
+.t-sem{background:#0b5d4f;color:#c9f7e8}
+.t-epi{background:#7c3e14;color:#ffe2cc}
+.t-idx{background:#2d4a4b;color:#c5e0dc}
+
+/* Budget visual bars */
+.budget-list{display:grid;gap:12px;margin-top:.8em}
+.budget-item{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:.75em 1em}
+.budget-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:.94em;font-weight:600}
+.bar-track{height:10px;background:#e6eee9;border-radius:999px;overflow:hidden;margin:.45em 0 .3em}
+.bar-fill{height:100%;border-radius:999px;background:var(--green)}
+.bar-fill.amber{background:var(--amber)}
+.bar-fill.blue{background:var(--blue)}
+.budget-desc{font-size:.86em;color:var(--muted)}
+
+/* Pipeline Steps */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:.8em}
+.step{
+  background:var(--card);
+  border:1px solid var(--rule);
+  border-radius:12px;
+  padding:.75em .9em;
+  position:relative;
+}
+.step-num{
+  display:inline-grid;
+  place-items:center;
+  width:24px;height:24px;
+  border-radius:50%;
+  background:var(--green);
+  color:#fff;
+  font-size:.8em;
+  font-weight:700;
+  margin-bottom:.35em;
+}
+.step b{display:block;font-size:.95em;color:var(--ink)}
+.step span{display:block;font-size:.86em;color:var(--muted);margin-top:.2em}
+
+/* Discussion cards */
+.q-list{display:grid;gap:10px;margin-top:.9em}
+.q-item{
+  display:grid;
+  grid-template-columns:34px 1fr;
+  gap:12px;
+  align-items:start;
+  background:var(--card);
+  border:1px solid var(--rule);
+  border-radius:12px;
+  padding:.8em 1em;
+}
+.q-num{
+  width:32px;height:32px;
+  border-radius:9px;
+  background:var(--ink);
+  color:#cdf486;
+  font-weight:700;
+  display:grid;
+  place-items:center;
+  font-size:.92em;
+}
+
+.sources{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.35em 1em;
+  font-size:.84em;
+  color:var(--muted);
+  margin-top:1.1em;
+  padding-top:.8em;
+  border-top:1px dashed var(--rule);
+}
+.sources a{color:var(--green-dark)}
+
+/* Slide Deck Mode */
+.deck main{width:min(94%,1340px);padding-bottom:0}
+.deck section{display:none;min-height:calc(100dvh - 122px);border:none;padding:1.1em 0 1.4em}
+.deck section.active{display:flex;flex-direction:column;justify-content:center}
+.deck footer{display:block}
+.deck .toc{display:none}
+.page{font-variant-numeric:tabular-nums;font-weight:700}
+.hint{color:var(--muted);font-size:.9em}
+
+@media(max-width:960px){
+  .grid-3,.grid-4,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+  body{font-size:16px}
+  .grid-2,.grid-3,.grid-4,.steps{grid-template-columns:1fr}
+  .brand span,.hint{display:none}
+  .icon{display:none}
+  .tree-line{flex-wrap:wrap;gap:4px}
+}
+@media print{
+  header,footer,.deck footer,.toc{display:none!important}
+  main,.deck main{width:100%;max-width:none;padding:0}
+  section,.deck section,.deck section.active{display:block!important;min-height:0;border:none;padding:.5em 0}
+  section+section{break-before:page}
+  .card,.diagram,.tree-box,.q-item{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <div class="brand">
+      <div class="icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#cdf486" stroke-width="2.2" stroke-linecap="round">
+          <path d="M4 4v8a8 8 0 0 0 16 0V4M9 4v8a3 3 0 0 0 6 0V4"/>
+        </svg>
+      </div>
+      <h1><b>ULTRON</b> <span>04 · Bộ nhớ (CoALA &amp; OpenClaw) · Phát · Issue #3</span></h1>
+    </div>
+    <div class="nav">
+      <button id="mode" class="dark">Trình chiếu</button>
+      <button id="screen">Toàn màn hình</button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- SLIDE 1: OVERVIEW -->
+<section id="s1" class="active">
+  <div class="tag">Mục 04 · Tổng quan nghiên cứu</div>
+  <h2>Bộ nhớ của trợ lý AI đa người dùng (CoALA &amp; OpenClaw)</h2>
+  <p>Tài liệu này trả lời 2 câu hỏi cốt lõi cho buổi họp <strong>Issue #3</strong>, đối chiếu trực tiếp với kiến trúc bộ nhớ thực tế của <strong>OpenClaw</strong> và mở rộng góc nhìn cho mô hình nhóm nhiều thành viên của <strong>Ultron</strong>.</p>
+
+  <div class="grid-2">
+    <div class="card">
+      <h4><span class="badge b-work">Câu hỏi 1</span> Các loại bộ nhớ &amp; mục đích</h4>
+      <p>Trợ lý AI (Agent) có những loại bộ nhớ nào và mỗi loại phục vụ mục đích gì?</p>
+    </div>
+    <div class="card">
+      <h4><span class="badge b-sem">Câu hỏi 2</span> Cá nhân vs Bộ nhớ chung</h4>
+      <p>Tiêu chí nào phân biệt thông tin thuộc <strong>Bộ nhớ cá nhân</strong> với thông tin thuộc <strong>Bộ nhớ chung</strong>?</p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <p><strong>Đối chiếu thực tế trên máy:</strong> Đã kiểm tra cấu trúc thư mục <code>C:\Users\Admin\.openclaw\workspace\</code> (<code>AGENTS.md</code>, <code>SOUL.md</code>, <code>IDENTITY.md</code>, <code>USER.md</code>, <code>BOOTSTRAP.md</code>) và cấu hình <code>openclaw.json</code> trên OpenClaw <code>2026.12.23</code> (đã ghép cặp thử 1 tài khoản Telegram).</p>
+  </div>
+
+  <nav class="toc" aria-label="Mục lục nhanh">
+    <a href="#s2">1. CoALA (4 loại bộ nhớ)</a>
+    <a href="#s3">2. Personal vs Shared</a>
+    <a href="#s4">3. Kiến trúc &amp; Cây thư mục OpenClaw</a>
+    <a href="#s5">4. Prompt Assembly &amp; Budget</a>
+    <a href="#s6">5. Index, Ranking &amp; Bảo vệ</a>
+    <a href="#s7">6. Multi-user &amp; Multi-agent</a>
+    <a href="#s8">7. 3 hướng Team Agent &amp; Hybrid</a>
+    <a href="#s9">8. Đề xuất &amp; Câu hỏi thảo luận</a>
+  </nav>
+
+  <div class="sources">
+    <b>Nguồn đối chiếu:</b>
+    <a href="https://arxiv.org/pdf/2309.02427" target="_blank" rel="noopener">CoALA (arXiv:2309.02427)</a>
+    <a href="https://docs.openclaw.ai/concepts/session" target="_blank" rel="noopener">OpenClaw Session</a>
+    <a href="https://docs.openclaw.ai/concepts/memory" target="_blank" rel="noopener">Memory</a>
+    <a href="https://docs.openclaw.ai/concepts/memory-architecture" target="_blank" rel="noopener">Memory Architecture</a>
+    <a href="https://docs.openclaw.ai/concepts/memory-builtin" target="_blank" rel="noopener">Builtin Engine</a>
+    <a href="https://docs.openclaw.ai/concepts/agent-workspace" target="_blank" rel="noopener">Workspace</a>
+    <a href="https://docs.openclaw.ai/concepts/system-prompt" target="_blank" rel="noopener">System Prompt</a>
+    <a href="https://docs.openclaw.ai/concepts/multi-user" target="_blank" rel="noopener">Multi-user</a>
+    <a href="https://docs.openclaw.ai/concepts/multi-agent" target="_blank" rel="noopener">Multi-agent</a>
+    <a href="https://docs.openclaw.ai/channels/telegram" target="_blank" rel="noopener">Telegram</a>
+    <a href="https://www.youtube.com/watch?v=d57oH6mcKa0" target="_blank" rel="noopener">Video Multi-Tenant</a>
+  </div>
+</section>
+
+<!-- SLIDE 2: COALA -->
+<section id="s2">
+  <div class="tag">Phần 1 · Trả lời câu hỏi 1 · CoALA (arXiv:2309.02427)</div>
+  <h2>Trợ lý AI có những loại bộ nhớ nào?</h2>
+  <p>Vì LLM vốn <strong>không tự lưu trạng thái (stateless)</strong> giữa các lần gọi API, <strong>CoALA</strong> tách bộ nhớ thành <strong>4 mô-đun chính</strong> (1 ngắn hạn + 3 dài hạn) phối hợp qua vòng <em>Retrieval → Reasoning → Learning → Grounding</em>.</p>
+
+  <div class="diagram">
+    <div class="diagram-title">Sơ đồ vòng tương tác bộ nhớ trong CoALA (Action Space)</div>
+    <svg viewBox="0 0 920 230" role="img" aria-label="Sơ đồ vòng tương tác bộ nhớ CoALA">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#06695b"/>
+        </marker>
+        <marker id="arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#c85a17"/>
+        </marker>
+      </defs>
+
+      <!-- Long-term group -->
+      <rect x="12" y="14" width="265" height="202" rx="14" fill="#f4f8f6" stroke="#c9d8ce" stroke-dasharray="5 4"/>
+      <text x="26" y="36" font-size="12" font-weight="700" fill="#466160">BỘ NHỚ DÀI HẠN (XUYÊN PHIÊN)</text>
+
+      <rect x="26" y="48" width="237" height="44" rx="10" fill="#fdf0e6" stroke="#c85a17"/>
+      <text x="40" y="68" font-size="13" font-weight="700" fill="#9a430d">2. Episodic Memory</text>
+      <text x="40" y="84" font-size="11.5" fill="#5e3a21">Sự kiện &amp; lịch sử có mốc thời gian</text>
+
+      <rect x="26" y="102" width="237" height="44" rx="10" fill="#e1f0e7" stroke="#06695b"/>
+      <text x="40" y="122" font-size="13" font-weight="700" fill="#044e44">3. Semantic Memory</text>
+      <text x="40" y="138" font-size="11.5" fill="#2c534c">Sự thật, sở thích, tri thức tổng quát</text>
+
+      <rect x="26" y="156" width="237" height="44" rx="10" fill="#f2ecfa" stroke="#5e3f92"/>
+      <text x="40" y="176" font-size="13" font-weight="700" fill="#4b2f7a">4. Procedural Memory</text>
+      <text x="40" y="192" font-size="11.5" fill="#4f406b">Quy tắc, prompt, quy trình "làm thế nào"</text>
+
+      <!-- Arrows LT <-> Working -->
+      <line x1="277" y1="88" x2="360" y2="88" stroke="#06695b" stroke-width="2.2" marker-end="url(#arr)"/>
+      <text x="318" y="80" text-anchor="middle" font-size="11.5" font-weight="700" fill="#06695b">Retrieval</text>
+
+      <line x1="360" y1="142" x2="277" y2="142" stroke="#c85a17" stroke-width="2.2" marker-end="url(#arr-a)"/>
+      <text x="318" y="160" text-anchor="middle" font-size="11.5" font-weight="700" fill="#c85a17">Learning</text>
+
+      <!-- Working Memory -->
+      <rect x="366" y="42" width="215" height="146" rx="14" fill="#e8f2fa" stroke="#1d5b8c" stroke-width="2"/>
+      <text x="473" y="68" text-anchor="middle" font-size="14" font-weight="700" fill="#15476e">1. Working Memory</text>
+      <text x="473" y="86" text-anchor="middle" font-size="11.5" fill="#355d7d">(Ngắn hạn · 1 phiên / chu kỳ)</text>
+      <text x="473" y="112" text-anchor="middle" font-size="12" fill="#152f30">• Tin nhắn &amp; mục tiêu hiện tại</text>
+      <text x="473" y="132" text-anchor="middle" font-size="12" fill="#152f30">• Mảnh nhớ vừa kéo lên</text>
+      <text x="473" y="152" text-anchor="middle" font-size="12" fill="#152f30">• Bảng nháp nạp trực tiếp LLM</text>
+      <text x="473" y="176" text-anchor="middle" font-size="11" font-style="italic" fill="#1d5b8c">Đóng phiên → mất nếu chưa lưu</text>
+
+      <!-- Working <-> LLM & Tools -->
+      <line x1="581" y1="90" x2="656" y2="90" stroke="#06695b" stroke-width="2.2" marker-end="url(#arr)"/>
+      <text x="618" y="82" text-anchor="middle" font-size="11.5" font-weight="700" fill="#06695b">Reasoning</text>
+
+      <rect x="662" y="42" width="242" height="62" rx="12" fill="#152f30"/>
+      <text x="783" y="68" text-anchor="middle" font-size="14" font-weight="700" fill="#cdf486">LLM (Suy luận &amp; Lập kế hoạch)</text>
+      <text x="783" y="89" text-anchor="middle" font-size="11.5" fill="#d3e6e0">Không tự lưu trạng thái (stateless)</text>
+
+      <line x1="783" y1="104" x2="783" y2="136" stroke="#06695b" stroke-width="2.2" marker-end="url(#arr)"/>
+      <text x="835" y="124" font-size="11.5" font-weight="700" fill="#06695b">Grounding</text>
+
+      <rect x="662" y="142" width="242" height="52" rx="12" fill="#ffffff" stroke="#06695b" stroke-width="1.6"/>
+      <text x="783" y="165" text-anchor="middle" font-size="13" font-weight="700" fill="#152f30">Môi trường &amp; Công cụ (Tools)</text>
+      <text x="783" y="182" text-anchor="middle" font-size="11.5" fill="#466160">Chat, lịch, file, API, terminal...</text>
+
+      <path d="M 662 168 L 585 168" stroke="#06695b" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+    </svg>
+  </div>
+
+  <p style="margin-top:.8em"><em>Ví dụ xuyên suốt (dữ liệu giả):</em> <strong>An nhờ Ultron hỗ trợ dời lịch họp và bàn giao việc đối soát cho Bình.</strong></p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Loại bộ nhớ</th>
+          <th>Phạm vi</th>
+          <th>Mục đích chính</th>
+          <th>Ví dụ dễ hiểu trong use case</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="badge b-work">1. Working</span></td>
+          <td>1 phiên</td>
+          <td>Bảng nháp nạp trực tiếp cho LLM xử lý lượt hiện tại.</td>
+          <td>Trong phiên đang mở, An bảo <em>“dời họp sang tối mai”</em> rồi hỏi lại <em>“mấy giờ?”</em> → nhớ ngay. <strong>2 ngày sau mở phiên mới</strong> → quên nếu chưa lưu dài hạn.</td>
+        </tr>
+        <tr>
+          <td><span class="badge b-epi">2. Episodic</span></td>
+          <td>Xuyên phiên</td>
+          <td>Nhìn lại sự kiện quá khứ có mốc thời gian.</td>
+          <td>Tuần này mở phiên mới hỏi <em>“hôm 20/12 ai nhận đối soát và gặp lỗi gì?”</em> → agent <strong>tra lại đúng sự kiện cũ</strong> để trả lời.</td>
+        </tr>
+        <tr>
+          <td><span class="badge b-sem">3. Semantic</span></td>
+          <td>Xuyên phiên</td>
+          <td>Giữ sự thật, sở thích, tri thức tổng quát ổn định.</td>
+          <td>Không gắn 1 buổi cụ thể: <em>“nhóm họp 19h Chủ nhật”, “An thích đọc gạch đầu dòng”</em> → phiên mới vẫn <strong>nhớ sẵn</strong>.</td>
+        </tr>
+        <tr>
+          <td><span class="badge b-proc">4. Procedural</span></td>
+          <td>Xuyên phiên</td>
+          <td>Quy định cách vận hành, chọn công cụ, quy trình lặp lại.</td>
+          <td>Gặp bất kỳ yêu cầu bàn giao nào cũng chạy đúng chuỗi: <em>tóm tắt phần chung → lọc tin riêng → xin An duyệt → gửi Bình</em>.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout">
+    <p><span class="badge b-pros">Bổ sung thực tế · Prospective Memory</span> Các hệ thống như OpenClaw thêm tầng nhớ việc <strong>phải làm trong tương lai / kích hoạt theo sự kiện</strong> (cron job, Standing Intents).</p>
+  </div>
+</section>
+
+<!-- SLIDE 3: PERSONAL VS SHARED -->
+<section id="s3">
+  <div class="tag">Phần 2 · Trả lời câu hỏi 2</div>
+  <h2>Tiêu chí phân biệt Bộ nhớ cá nhân và Bộ nhớ chung</h2>
+  <p><strong>Nguyên tắc mặc định:</strong> thông tin phát sinh ở đâu thì thuộc phạm vi đó — <strong>chat 1-1 riêng mặc định là Bộ nhớ cá nhân (Personal Memory)</strong>.</p>
+
+  <div class="diagram">
+    <div class="diagram-title">Luồng phân loại &amp; xử lý “vùng xám” (Ví dụ: “Sáng thứ 5 An đi khám”)</div>
+    <svg viewBox="0 0 920 205" role="img" aria-label="Sơ đồ phân biệt Personal Memory, Shared Memory và vùng xám">
+      <defs>
+        <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#06695b"/>
+        </marker>
+        <marker id="arr2a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#c85a17"/>
+        </marker>
+      </defs>
+
+      <!-- Personal Box -->
+      <rect x="12" y="18" width="250" height="170" rx="14" fill="#fbeaea" stroke="#a63434" stroke-width="1.8"/>
+      <text x="137" y="44" text-anchor="middle" font-size="14" font-weight="700" fill="#8b2525">PERSONAL MEMORY</text>
+      <text x="137" y="64" text-anchor="middle" font-size="11.5" fill="#703636">Mặc định cho chat 1-1 riêng</text>
+      <rect x="28" y="80" width="218" height="44" rx="8" fill="#ffffff" stroke="#e4b8b8"/>
+      <text x="137" y="99" text-anchor="middle" font-size="12" font-weight="700" fill="#152f30">“Sáng thứ 5 An đi khám”</text>
+      <text x="137" y="115" text-anchor="middle" font-size="11" fill="#8b2525">Chứa chi tiết sức khỏe riêng tư</text>
+      <text x="137" y="148" text-anchor="middle" font-size="11.5" fill="#5e2a2a">• Không tự chuyển sang nhóm</text>
+      <text x="137" y="166" text-anchor="middle" font-size="11.5" fill="#5e2a2a">• Không chuyển khi bàn giao (G2)</text>
+
+      <!-- Gray Zone -->
+      <line x1="262" y1="103" x2="314" y2="103" stroke="#c85a17" stroke-width="2.2" marker-end="url(#arr2a)"/>
+      <rect x="320" y="12" width="290" height="182" rx="14" fill="#fdf0e6" stroke="#c85a17" stroke-width="1.8"/>
+      <text x="465" y="36" text-anchor="middle" font-size="13.5" font-weight="700" fill="#9a430d">VÙNG XÁM · 2 CÁCH XỬ LÝ</text>
+
+      <rect x="336" y="48" width="258" height="60" rx="9" fill="#ffffff" stroke="#e6be9e"/>
+      <text x="348" y="68" font-size="12" font-weight="700" fill="#06695b">Cách 1 · Bản rút gọn có đồng ý (Mục 06)</text>
+      <text x="348" y="85" font-size="11.5" fill="#152f30">Xin An duyệt → ghi: “An bận sáng thứ 5”</text>
+      <text x="348" y="100" font-size="11" fill="#466160">(Lọc bỏ lý do đi khám)</text>
+
+      <rect x="336" y="118" width="258" height="64" rx="9" fill="#ffffff" stroke="#e6be9e"/>
+      <text x="348" y="138" font-size="12" font-weight="700" fill="#1d5b8c">Cách 2 · Giữ riêng &amp; truy vấn (Mục 01B)</text>
+      <text x="348" y="155" font-size="11.5" fill="#152f30">Không lưu chung → chỉ trả kết quả cuối:</text>
+      <text x="348" y="171" font-size="11.5" font-weight="700" fill="#152f30">“Nhóm cùng rảnh lúc 19h”</text>
+
+      <!-- Shared Box -->
+      <line x1="610" y1="78" x2="656" y2="78" stroke="#06695b" stroke-width="2.2" marker-end="url(#arr2)"/>
+      <rect x="662" y="18" width="246" height="170" rx="14" fill="#e1f0e7" stroke="#06695b" stroke-width="1.8"/>
+      <text x="785" y="44" text-anchor="middle" font-size="14" font-weight="700" fill="#044e44">SHARED MEMORY</text>
+      <text x="785" y="64" text-anchor="middle" font-size="11.5" fill="#2c534c">Kênh nhóm · Tài liệu · Đã đồng thuận</text>
+      <rect x="678" y="80" width="214" height="44" rx="8" fill="#ffffff" stroke="#9fc7b5"/>
+      <text x="785" y="99" text-anchor="middle" font-size="12" font-weight="700" fill="#152f30">“An bận sáng thứ 5”</text>
+      <text x="785" y="115" text-anchor="middle" font-size="11" fill="#06695b">hoặc quyết định/tiến độ chung</text>
+      <text x="785" y="148" text-anchor="middle" font-size="11.5" fill="#1d443d">• Đã lọc bỏ chi tiết riêng tư</text>
+      <text x="785" y="166" text-anchor="middle" font-size="11.5" fill="#1d443d">• Giữ lại khi bàn giao (G2)</text>
+    </svg>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Tiêu chí</th>
+          <th>Bộ nhớ cá nhân (Personal)</th>
+          <th>Bộ nhớ chung (Shared)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Nơi phát sinh</strong></td>
+          <td>Chat 1-1 riêng với Ultron, tài khoản/kết nối cá nhân</td>
+          <td>Kênh nhóm, tài liệu chung, biên bản họp đã chia sẻ</td>
+        </tr>
+        <tr>
+          <td><strong>Phạm vi ảnh hưởng</strong></td>
+          <td>Chỉ liên quan công việc, sở thích, sinh hoạt của 1 người</td>
+          <td>Quyết định, tiến độ, quy ước hoặc đầu việc nhiều người dùng chung</td>
+        </tr>
+        <tr>
+          <td><strong>Mức độ nhạy cảm</strong></td>
+          <td>Sức khỏe, tài chính cá nhân, đời tư, bản nháp chưa chốt</td>
+          <td>Thông tin công việc đã lọc bỏ chi tiết riêng tư</td>
+        </tr>
+        <tr>
+          <td><strong>Sự đồng thuận (consent)</strong></td>
+          <td>Chưa được chủ thông tin cho phép chia sẻ</td>
+          <td>Đã được chủ thông tin xem trước nội dung và đồng ý</td>
+        </tr>
+        <tr>
+          <td><strong>Nhu cầu khi đổi người (G2)</strong></td>
+          <td>Không chuyển cho người tiếp quản</td>
+          <td>Cần giữ lại để người mới tiếp tục việc mà không hỏi lại</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- SLIDE 4: OPENCLAW ARCHITECTURE + DIRECTORY TREE -->
+<section id="s4">
+  <div class="tag">Phần 3.1 &amp; 3.2 · Kiến trúc bộ nhớ OpenClaw</div>
+  <h2>“Files are the source of truth” &amp; Cây thư mục bộ nhớ</h2>
+  <p>OpenClaw lưu bộ nhớ cốt lõi dạng <strong>Markdown thuần</strong> dễ đọc/sửa tay; SQLite search index chỉ là lớp phái sinh (xóa đi build lại bằng <code>openclaw memory index</code>).</p>
+
+  <div class="tree-box" aria-label="Cây thư mục kiến trúc bộ nhớ OpenClaw">
+    <div class="tree-line"><span class="tree-dir">~/.openclaw/</span> <span class="tree-note"># Gốc cấu hình &amp; dữ liệu trên máy host Gateway</span></div>
+    <div class="tree-line"><span class="tree-path">├── </span><span class="tree-file">openclaw.json</span> <span class="tree-note"># Cấu hình Gateway, dmScope, agents.list, bindings, channels</span></div>
+    <div class="tree-line"><span class="tree-path">├── </span><span class="tree-file">.env</span> <span class="tree-note"># Biến môi trường nhạy cảm (API keys, TELEGRAM_BOT_TOKEN)</span></div>
+    <div class="tree-line"><span class="tree-path">├── </span><span class="tree-dir">workspace/</span> <span class="tree-note"># Source of Truth (Markdown) — mặc định dùng chung theo agent</span></div>
+    <div class="tree-line"><span class="tree-path">│   ├── </span><span class="tree-file">AGENTS.md</span> <span class="tree-tag t-proc">Procedural</span> <span class="tree-note"># Quy tắc vận hành (file duy nhất sub-agent cũng nạp)</span></div>
+    <div class="tree-line"><span class="tree-path">│   ├── </span><span class="tree-file">SOUL.md · IDENTITY.md</span> <span class="tree-tag t-proc">Procedural</span> <span class="tree-note"># Nhân cách, giọng điệu, tên/avatar agent</span></div>
+    <div class="tree-line"><span class="tree-path">│   ├── </span><span class="tree-file">TOOLS.md · HEARTBEAT.md</span> <span class="tree-tag t-proc">Procedural</span> <span class="tree-note"># Hướng dẫn tool (không cấp quyền) &amp; Heartbeat</span></div>
+    <div class="tree-line"><span class="tree-path">│   ├── </span><span class="tree-file">BOOTSTRAP.md</span> <span class="tree-tag t-proc">1 lần đầu</span> <span class="tree-note"># Khởi tạo workspace mới, chạy xong tự xóa</span></div>
+    <div class="tree-line"><span class="tree-path">│   ├── </span><span class="tree-file">USER.md</span> <span class="tree-tag t-sem">Semantic</span> <span class="tree-note"># Sở thích Always/Never/Prefer (trần cứng 4.000 ký tự)</span></div>
+    <div class="tree-line"><span class="tree-path">│   ├── </span><span class="tree-file">MEMORY.md</span> <span class="tree-tag t-sem">Semantic</span> <span class="tree-note"># Sự thật/quyết định dài hạn (CHỈ nạp ở DM riêng)</span></div>
+    <div class="tree-line"><span class="tree-path">│   ├── </span><span class="tree-file">DREAMS.md</span> <span class="tree-tag t-epi">Dreaming</span> <span class="tree-note"># Log đề xuất chắt lọc từ tiến trình Dreaming để người duyệt</span></div>
+    <div class="tree-line"><span class="tree-path">│   └── </span><span class="tree-dir">memory/</span></div>
+    <div class="tree-line"><span class="tree-path">│       ├── </span><span class="tree-file">YYYY-MM-DD.md</span> <span class="tree-tag t-epi">Episodic</span> <span class="tree-note"># Nhật ký hằng ngày (không nhồi cứng prompt, tìm qua memory_search)</span></div>
+    <div class="tree-line"><span class="tree-path">│       └── </span><span class="tree-dir">.dreams/</span> <span class="tree-tag t-epi">Dreaming</span> <span class="tree-note"># Kho ngắn hạn chờ cron Dreaming chấm điểm &amp; tổng hợp</span></div>
+    <div class="tree-line"><span class="tree-path">├── </span><span class="tree-dir">memory/</span></div>
+    <div class="tree-line"><span class="tree-path">│   └── </span><span class="tree-file">{agentId}.sqlite</span> <span class="tree-tag t-idx">Search Index</span> <span class="tree-note"># Hybrid index: sqlite-vec (vector) + FTS5 (BM25) + metadata</span></div>
+    <div class="tree-line"><span class="tree-path">└── </span><span class="tree-dir">agents/&lt;agentId&gt;/</span> <span class="tree-note"># Kho trạng thái riêng (agentDir) — tuyệt đối không dùng chung giữa 2 agent</span></div>
+    <div class="tree-line"><span class="tree-path">    ├── </span><span class="tree-dir">agent/</span></div>
+    <div class="tree-line"><span class="tree-path">    │   └── </span><span class="tree-file">openclaw-agent.sqlite</span> <span class="tree-tag t-work">Working</span> <span class="tree-note"># Live transcript (trừ /btw, /side; redact secret; Incognito = RAM)</span></div>
+    <div class="tree-line"><span class="tree-path">    └── </span><span class="tree-dir">sessions/</span> <span class="tree-tag t-epi">Archive</span> <span class="tree-note"># Transcript cũ sau khi /new, /reset hoặc reset theo lịch</span></div>
+  </div>
+
+  <div class="diagram">
+    <div class="diagram-title">4 nơi dữ liệu của 1 cuộc trò chuyện đi qua (khi không bật Incognito)</div>
+    <svg viewBox="0 0 920 120" role="img" aria-label="4 nơi dữ liệu đi qua trong OpenClaw">
+      <defs>
+        <marker id="arr3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#06695b"/>
+        </marker>
+      </defs>
+      <rect x="8" y="32" width="130" height="56" rx="12" fill="#152f30"/>
+      <text x="73" y="57" text-anchor="middle" font-size="13" font-weight="700" fill="#cdf486">1 Cuộc chat</text>
+      <text x="73" y="74" text-anchor="middle" font-size="11" fill="#d3e6e0">DM / Group / Web</text>
+
+      <line x1="138" y1="60" x2="178" y2="60" stroke="#06695b" stroke-width="2" marker-end="url(#arr3)"/>
+
+      <rect x="184" y="14" width="168" height="92" rx="11" fill="#e8f2fa" stroke="#1d5b8c"/>
+      <text x="268" y="35" text-anchor="middle" font-size="12" font-weight="700" fill="#15476e">1. Live Transcript</text>
+      <text x="268" y="54" text-anchor="middle" font-size="11" fill="#152f30">openclaw-agent.sqlite</text>
+      <text x="268" y="73" text-anchor="middle" font-size="10.5" fill="#466160">Ghi mọi lượt (redact secret)</text>
+      <text x="268" y="90" text-anchor="middle" font-size="10.5" fill="#1d5b8c">Incognito → RAM 24h</text>
+
+      <line x1="352" y1="60" x2="380" y2="60" stroke="#06695b" stroke-width="2" marker-end="url(#arr3)"/>
+
+      <rect x="386" y="14" width="168" height="92" rx="11" fill="#e1f0e7" stroke="#06695b"/>
+      <text x="470" y="35" text-anchor="middle" font-size="12" font-weight="700" fill="#044e44">2. Markdown gốc</text>
+      <text x="470" y="54" text-anchor="middle" font-size="11" fill="#152f30">USER / MEMORY / daily</text>
+      <text x="470" y="73" text-anchor="middle" font-size="10.5" fill="#466160">Chắt lọc, Flush, Dreaming</text>
+      <text x="470" y="90" text-anchor="middle" font-size="10.5" fill="#06695b">Source of Truth</text>
+
+      <line x1="554" y1="60" x2="582" y2="60" stroke="#06695b" stroke-width="2" marker-end="url(#arr3)"/>
+
+      <rect x="588" y="14" width="152" height="92" rx="11" fill="#f2ecfa" stroke="#5e3f92"/>
+      <text x="664" y="35" text-anchor="middle" font-size="12" font-weight="700" fill="#4b2f7a">3. Search Index</text>
+      <text x="664" y="54" text-anchor="middle" font-size="11" fill="#152f30">{agentId}.sqlite</text>
+      <text x="664" y="73" text-anchor="middle" font-size="10.5" fill="#466160">sqlite-vec + FTS5</text>
+      <text x="664" y="90" text-anchor="middle" font-size="10.5" fill="#5e3f92">Xóa vẫn build lại được</text>
+
+      <line x1="740" y1="60" x2="768" y2="60" stroke="#06695b" stroke-width="2" marker-end="url(#arr3)"/>
+
+      <rect x="774" y="14" width="138" height="92" rx="11" fill="#fdf0e6" stroke="#c85a17"/>
+      <text x="843" y="35" text-anchor="middle" font-size="12" font-weight="700" fill="#9a430d">4. Archive cũ</text>
+      <text x="843" y="54" text-anchor="middle" font-size="11" fill="#152f30">sessions/</text>
+      <text x="843" y="73" text-anchor="middle" font-size="10.5" fill="#466160">Khi /new, /reset</text>
+      <text x="843" y="90" text-anchor="middle" font-size="10.5" fill="#9a430d">hoặc reset theo lịch</text>
+    </svg>
+  </div>
+</section>
+
+<!-- SLIDE 5: PROMPT ASSEMBLY & BOOTSTRAP BUDGET -->
+<section id="s5">
+  <div class="tag">Phần 3.3 · Prompt Assembly &amp; Bootstrap Budget</div>
+  <h2>OpenClaw nạp file vào System Prompt như thế nào?</h2>
+  <p>Khi mở session mới, OpenClaw đọc các <strong>Bootstrap Files</strong> ở gốc <code>/workspace</code> (bỏ qua file trống) rồi gắn cố định vào System Prompt để giữ <strong>Prompt Caching</strong>. Thông tin biến động (ngày giờ, múi giờ, tác vụ nền) gửi kèm từng lượt bên ngoài System Prompt.</p>
+
+  <div class="grid-2">
+    <div class="card">
+      <h4>Cổng bảo vệ nạp <code>MEMORY.md</code></h4>
+      <div class="diagram" style="margin-top:.6em;padding:.8em">
+        <svg viewBox="0 0 420 155" role="img" aria-label="Điều kiện nạp MEMORY.md">
+          <rect x="8" y="52" width="110" height="50" rx="10" fill="#e1f0e7" stroke="#06695b" stroke-width="1.6"/>
+          <text x="63" y="74" text-anchor="middle" font-size="12.5" font-weight="700" fill="#044e44">MEMORY.md</text>
+          <text x="63" y="91" text-anchor="middle" font-size="10.5" fill="#466160">ở gốc /workspace</text>
+
+          <path d="M 118 68 C 155 68, 155 34, 198 34" fill="none" stroke="#06695b" stroke-width="2.2"/>
+          <path d="M 118 86 C 155 86, 155 120, 198 120" fill="none" stroke="#a63434" stroke-width="2.2"/>
+
+          <rect x="200" y="10" width="210" height="52" rx="10" fill="#e1f0e7" stroke="#06695b"/>
+          <text x="214" y="31" font-size="12" font-weight="700" fill="#044e44">✓ Phiên DM chính / riêng tư</text>
+          <text x="214" y="49" font-size="11" fill="#152f30">Tự động nạp vào System Prompt</text>
+
+          <rect x="200" y="92" width="210" height="54" rx="10" fill="#fbeaea" stroke="#a63434"/>
+          <text x="214" y="113" font-size="12" font-weight="700" fill="#8b2525">✕ Group chat / Channel chung</text>
+          <text x="214" y="131" font-size="11" fill="#5e2a2a">KHÔNG nạp (tránh lộ dữ liệu riêng)</text>
+        </svg>
+      </div>
+      <p style="margin-top:.6em;font-size:.9em;color:var(--muted)"><strong>Tùy chỉnh:</strong> đặt <code>contextInjection: "never"</code> để tắt tự nạp hoàn toàn, hoặc dùng hook <code>agent:bootstrap</code> để lọc động.</p>
+    </div>
+
+    <div class="card">
+      <h4>Giới hạn dung lượng (Bootstrap Budget)</h4>
+      <div class="budget-list">
+        <div class="budget-item">
+          <div class="budget-head"><span><code>USER.md</code> (trần cứng)</span><span>4.000 ký tự</span></div>
+          <div class="bar-track"><div class="bar-fill amber" style="width:15%"></div></div>
+          <div class="budget-desc">Không thể tăng vượt 4.000 dù tăng <code>bootstrapMaxChars</code>.</div>
+        </div>
+        <div class="budget-item">
+          <div class="budget-head"><span>Mỗi Bootstrap File (<code>bootstrapMaxChars</code>)</span><span>20.000 ký tự</span></div>
+          <div class="bar-track"><div class="bar-fill blue" style="width:45%"></div></div>
+          <div class="budget-desc">Vượt quá chỉ cắt gọn bản đưa vào prompt; file gốc trên đĩa giữ nguyên.</div>
+        </div>
+        <div class="budget-item">
+          <div class="budget-head"><span>Tổng tất cả file (<code>bootstrapTotalMaxChars</code>)</span><span>60.000 ký tự</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
+          <div class="budget-desc">Chống phình to System Prompt (context bloat).</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 6: INDEX, RANKING, FLUSH, DREAMING, PROVENANCE -->
+<section id="s6">
+  <div class="tag">Phần 3.4 · Index, Ranking, Truy xuất &amp; Bảo vệ</div>
+  <h2>OpenClaw tìm kiếm, xếp hạng và chống nhiễm bẩn bộ nhớ ra sao?</h2>
+
+  <div class="grid-2">
+    <div class="card">
+      <h4>1. Hybrid Search &amp; Ranking (<code>memory_search</code>)</h4>
+      <ul>
+        <li><strong>2 bộ tìm kiếm song song:</strong> Vector (<code>sqlite-vec</code>) + BM25 từ khóa (<code>FTS5</code>) trên <code>~/.openclaw/memory/{agentId}.sqlite</code>.</li>
+        <li><strong>Công thức xếp hạng 3 yếu tố:</strong>
+          <br>① <strong>Relevance</strong> (ngữ nghĩa + từ khóa)
+          <br>② <strong>Time-decay</strong> (giảm <strong>50% trọng số sau mỗi 30 ngày</strong>)
+          <br>③ <strong>Importance</strong> (thang <strong>1–10</strong> gắn trong comment Markdown)
+        </li>
+        <li><strong>Project Scoping:</strong> gắn tag theo <code>git origin</code> / đường dẫn thư mục; ưu tiên ký ức của repo đang mở (nhớ tối đa <strong>4 dự án gần nhất</strong>).</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h4>2. Truy xuất 2 tầng (Triggers &amp; Active Memory)</h4>
+      <ul>
+        <li><span class="badge b-sem">Lane 1 · Triggers</span> Tự động chèn ẩn tối đa <strong>3 mục/lượt</strong> từ <code>MEMORY.md</code> / <code>USER.md</code> khi tin nhắn khớp từ khóa kích hoạt.</li>
+        <li><em>Ràng buộc an toàn:</em> daily notes &amp; transcript <strong>không đi qua trigger</strong> để tránh lọt dữ liệu chưa kiểm chứng.</li>
+        <li><span class="badge b-work">Lane 2 · Active Memory</span> Nếu câu hỏi nhắc chuyện cũ mà Lane 1 chưa đủ, hệ thống tự chạy bước tìm sâu hơn trước khi trả lời.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>3. Pre-compaction Memory Flush (4 bước trước khi nén context)</h3>
+  <div class="steps">
+    <div class="step"><span class="step-num">1</span><b>Detection</b><span>Phát hiện token sắp chạm ngưỡng context window.</span></div>
+    <div class="step"><span class="step-num">2</span><b>Silent Flush</b><span>Chạy lượt ngầm ghi ý quan trọng ra <code>MEMORY.md</code> / daily notes.</span></div>
+    <div class="step"><span class="step-num">3</span><b>Compaction</b><span>Nén và tóm tắt lịch sử hội thoại cũ cho gọn.</span></div>
+    <div class="step"><span class="step-num">4</span><b>Retry</b><span>Thực thi lại câu hỏi gốc của người dùng trên context đã nén.</span></div>
+  </div>
+
+  <div class="grid-2" style="margin-top:.9em">
+    <div class="card">
+      <h4>4. Dreaming &amp; Standing Intents</h4>
+      <ul>
+        <li><strong>Dreaming (Cron nền):</strong> quét <code>memory/.dreams/</code>, chấm điểm tần suất truy hồi &amp; độ đa dạng truy vấn để đề xuất đưa lên <code>MEMORY.md</code>, ghi log ra <code>DREAMS.md</code> cho người duyệt.</li>
+        <li><strong>Standing Intents (Prospective):</strong> kích hoạt theo sự kiện, tối đa <strong>3 lần</strong>, cách nhau ≥<strong>24h</strong>, hết hạn sau <strong>90 ngày</strong>.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>5. Provenance chống Prompt Injection</h4>
+      <ul>
+        <li>Mọi mục nhớ gắn nhãn <code>origin</code>: <code>owner</code> / <code>agent</code> / <code>untrusted</code> / <code>system</code>.</li>
+        <li>Nếu trong lượt chạy agent đọc dữ liệu mạng/người lạ, mọi memory ghi sau đó trong cùng lượt bị gắn <strong><code>untrusted</code></strong>.</li>
+        <li>Xóa sạch ký ức phát sinh từ 1 session cụ thể: <code>openclaw memory forget</code>.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 7: MULTI-USER & MULTI-AGENT -->
+<section id="s7">
+  <div class="tag">Phần 4 · Multi-user &amp; Multi-agent của OpenClaw</div>
+  <h2>2 luồng tổ chức trên 1 Gateway &amp; 4 lớp phân quyền</h2>
+  <p>Chỉ <strong>1 máy host</strong> chạy process <code>openclaw gateway</code>; thành viên khác <strong>không cần cài OpenClaw</strong> (nhắn qua Telegram/Slack/Discord/Web UI). <em>Lưu ý: nội dung vẫn đi qua server chat và LLM API bên ngoài trừ khi chạy model local.</em></p>
+
+  <div class="diagram">
+    <div class="diagram-title">So sánh 2 luồng trên cùng 1 process Gateway (cả 2 đều chỉ chạy 1 process)</div>
+    <svg viewBox="0 0 920 235" role="img" aria-label="So sánh Luồng 1 Multiplayer và Luồng 2 Multi-Agent Routing">
+      <defs>
+        <marker id="arr4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#06695b"/>
+        </marker>
+      </defs>
+
+      <!-- Flow 1 -->
+      <rect x="10" y="10" width="900" height="84" rx="12" fill="#f7fbf8" stroke="#c9d8ce"/>
+      <text x="24" y="30" font-size="12" font-weight="700" fill="#06695b">LUỒNG 1 · MULTIPLAYER (1 GATEWAY · 1 AGENT)</text>
+
+      <rect x="24" y="42" width="160" height="40" rx="8" fill="#ffffff" stroke="#a2b8ab"/>
+      <text x="104" y="66" text-anchor="middle" font-size="12" font-weight="600" fill="#152f30">User A · User B · Group</text>
+      <line x1="184" y1="62" x2="236" y2="62" stroke="#06695b" stroke-width="2" marker-end="url(#arr4)"/>
+
+      <rect x="242" y="42" width="150" height="40" rx="8" fill="#152f30"/>
+      <text x="317" y="66" text-anchor="middle" font-size="12" font-weight="700" fill="#cdf486">1 Gateway Process</text>
+      <line x1="392" y1="62" x2="444" y2="62" stroke="#06695b" stroke-width="2" marker-end="url(#arr4)"/>
+
+      <rect x="450" y="42" width="140" height="40" rx="8" fill="#e1f0e7" stroke="#06695b"/>
+      <text x="520" y="66" text-anchor="middle" font-size="12" font-weight="700" fill="#044e44">1 Agent ("main")</text>
+      <line x1="590" y1="62" x2="636" y2="62" stroke="#06695b" stroke-width="2" marker-end="url(#arr4)"/>
+
+      <rect x="642" y="42" width="252" height="40" rx="8" fill="#fbeaea" stroke="#a63434"/>
+      <text x="768" y="60" text-anchor="middle" font-size="11.5" font-weight="700" fill="#8b2525">1 workspace/ + 1 agentDir/ chung</text>
+      <text x="768" y="75" text-anchor="middle" font-size="10.5" fill="#703636">USER.md dễ lẫn · chưa có per-user ACL</text>
+
+      <!-- Flow 2 -->
+      <rect x="10" y="106" width="900" height="122" rx="12" fill="#f5f8fc" stroke="#b9cde0"/>
+      <text x="24" y="126" font-size="12" font-weight="700" fill="#1d5b8c">LUỒNG 2 · MULTI-AGENT ROUTING (1 GATEWAY · NHIỀU AGENT — VẪN 1 PROCESS)</text>
+
+      <rect x="24" y="140" width="110" height="24" rx="6" fill="#ffffff" stroke="#a2b8ab"/><text x="79" y="156" text-anchor="middle" font-size="11.5" fill="#152f30">User A</text>
+      <rect x="24" y="168" width="110" height="24" rx="6" fill="#ffffff" stroke="#a2b8ab"/><text x="79" y="184" text-anchor="middle" font-size="11.5" fill="#152f30">User B</text>
+      <rect x="24" y="196" width="110" height="24" rx="6" fill="#ffffff" stroke="#a2b8ab"/><text x="79" y="212" text-anchor="middle" font-size="11.5" fill="#152f30">Group</text>
+
+      <line x1="134" y1="152" x2="188" y2="176" stroke="#06695b" stroke-width="1.8"/>
+      <line x1="134" y1="180" x2="188" y2="180" stroke="#06695b" stroke-width="1.8" marker-end="url(#arr4)"/>
+      <line x1="134" y1="208" x2="188" y2="184" stroke="#06695b" stroke-width="1.8"/>
+
+      <rect x="194" y="152" width="176" height="56" rx="9" fill="#152f30"/>
+      <text x="282" y="176" text-anchor="middle" font-size="12" font-weight="700" fill="#cdf486">1 Gateway Process</text>
+      <text x="282" y="194" text-anchor="middle" font-size="10.5" fill="#d3e6e0">agents.list + bindings</text>
+
+      <line x1="370" y1="168" x2="434" y2="152" stroke="#06695b" stroke-width="1.8" marker-end="url(#arr4)"/>
+      <line x1="370" y1="180" x2="434" y2="180" stroke="#06695b" stroke-width="1.8" marker-end="url(#arr4)"/>
+      <line x1="370" y1="192" x2="434" y2="208" stroke="#06695b" stroke-width="1.8" marker-end="url(#arr4)"/>
+
+      <rect x="440" y="138" width="120" height="26" rx="6" fill="#e8f2fa" stroke="#1d5b8c"/><text x="500" y="155" text-anchor="middle" font-size="11.5" font-weight="700" fill="#15476e">agent-an</text>
+      <rect x="440" y="167" width="120" height="26" rx="6" fill="#e8f2fa" stroke="#1d5b8c"/><text x="500" y="184" text-anchor="middle" font-size="11.5" font-weight="700" fill="#15476e">agent-binh</text>
+      <rect x="440" y="196" width="120" height="26" rx="6" fill="#e1f0e7" stroke="#06695b"/><text x="500" y="213" text-anchor="middle" font-size="11.5" font-weight="700" fill="#044e44">agent-nhom</text>
+
+      <line x1="560" y1="151" x2="594" y2="151" stroke="#06695b" stroke-width="1.8" marker-end="url(#arr4)"/>
+      <line x1="560" y1="180" x2="594" y2="180" stroke="#06695b" stroke-width="1.8" marker-end="url(#arr4)"/>
+      <line x1="560" y1="209" x2="594" y2="209" stroke="#06695b" stroke-width="1.8" marker-end="url(#arr4)"/>
+
+      <rect x="600" y="138" width="294" height="26" rx="6" fill="#ffffff" stroke="#b9cde0"/><text x="612" y="155" font-size="11" fill="#152f30">workspace-an/ + agentDir-an/ (riêng)</text>
+      <rect x="600" y="167" width="294" height="26" rx="6" fill="#ffffff" stroke="#b9cde0"/><text x="612" y="184" font-size="11" fill="#152f30">workspace-binh/ + agentDir-binh/ (riêng)</text>
+      <rect x="600" y="196" width="294" height="26" rx="6" fill="#ffffff" stroke="#9fc7b5"/><text x="612" y="213" font-size="11" fill="#152f30">workspace-nhom/ + agentDir-nhom/ (rời nhau)</text>
+    </svg>
+  </div>
+
+  <div class="grid-4">
+    <div class="card">
+      <h4><span class="badge b-sem">Lớp 1</span> Kênh vào</h4>
+      <p>Telegram: <code>dmPolicy: "pairing"</code> (duyệt mã 8 ký tự), <code>allowlist</code>, <code>groupPolicy</code> + <code>requireMention: true</code>.</p>
+    </div>
+    <div class="card">
+      <h4><span class="badge b-work">Lớp 2</span> Tách phiên</h4>
+      <p>Đổi <code>session.dmScope</code> từ <code>"main"</code> sang <code>"per-channel-peer"</code>. Group chat tự tách theo group.</p>
+    </div>
+    <div class="card">
+      <h4><span class="badge b-epi">Lớp 3</span> Bộ nhớ</h4>
+      <p><code>MEMORY.md</code> chỉ nạp DM riêng. Tắt <code>rememberAcrossConversations</code> để chặn kéo chéo từ A sang B.</p>
+    </div>
+    <div class="card">
+      <h4><span class="badge b-proc">Lớp 4</span> Vai trò</h4>
+      <p><code>gateway.roles</code> (<code>Creator</code>, <code>Owner</code>, <code>Participants</code>, <code>sessions.others</code>, <code>scopes</code>, <code>sandbox</code>).</p>
+    </div>
+  </div>
+
+  <div class="callout danger">
+    <p><strong>Giới hạn cứng:</strong> Tài liệu OpenClaw nêu rõ <strong>1 Gateway = 1 trust domain</strong>. Các vai trò thiên về cộng tác, không phải ACL cứng từng mảnh nhớ, và người host máy vẫn đọc được ổ cứng. Nếu nhiều bên không tin nhau (multi-tenant) → phải tách <strong>nhiều Gateway riêng</strong>.</p>
+  </div>
+</section>
+
+<!-- SLIDE 8: 3 MARKET APPROACHES & HYBRID -->
+<section id="s8">
+  <div class="tag">Phần 5 · Góc nhìn mở rộng · Team Agent &amp; Shared Conversation</div>
+  <h2>Mô hình “mỗi dev 1 agent riêng + shared conversation”</h2>
+  <p>Chưa có chuẩn <em>all-in-one</em> mượt cho team dev <em>local-first</em>. Thị trường hiện chia thành <strong>3 hướng</strong> và đang hội tụ về mô hình <strong>Hybrid</strong>:</p>
+
+  <div class="grid-3">
+    <div class="card">
+      <h4><span class="badge b-epi">Hướng 1</span> Agent-in-the-Channel</h4>
+      <p><strong>Cách làm:</strong> Mỗi dev tự host agent (laptop/VPS), gắn 1 bot token rồi mời chung vào Slack / Discord / Mattermost (dùng <code>@mention</code>).</p>
+      <p><strong>Được:</strong> Chạy được ngay, giữ nguyên môi trường local.</p>
+      <p><strong>Thiếu:</strong> Phòng chat không tự tạo <em>Shared Memory</em> có cấu trúc (phải tự chế qua Git <code>DECISIONS.md</code>, Notion, Linear).</p>
+    </div>
+
+    <div class="card">
+      <h4><span class="badge b-work">Hướng 2</span> Giao thức A2A &amp; MCP</h4>
+      <p><strong>Cách làm:</strong> <strong>MCP</strong> (chiều dọc: nối tool/repo local) + <strong>A2A</strong> (chiều ngang P2P: <em>Agent Card</em>, <em>Task Lifecycle</em>, <em>Artifacts</em>).</p>
+      <p><strong>Được:</strong> Rất mạnh local, giữ kín nội bộ máy cá nhân (<em>opaque agent</em>).</p>
+      <p><strong>Thiếu 3 tầng ứng dụng:</strong> ① Shared UI / Pub-Sub &amp; Dispatcher, ② Shared Memory (C vào sau bị “mù”), ③ Governance (RBAC, DLP, Audit, chi phí).</p>
+    </div>
+
+    <div class="card">
+      <h4><span class="badge b-sem">Hướng 3</span> Cloud Team Workspace</h4>
+      <p><strong>Cách làm:</strong> SaaS tập trung (Slack AI, Dust, Claude/ChatGPT Enterprise) với Connectors + Multiplayer Chat + Permission-aware RAG + SSO/Audit.</p>
+      <p><strong>Được:</strong> Shared chat, tri thức chung và phân quyền Enterprise rất mượt.</p>
+      <p><strong>Thiếu:</strong> Mất tính <strong>local-first</strong> (không mở terminal, Docker hay code chưa commit trên máy dev).</p>
+    </div>
+  </div>
+
+  <div class="diagram">
+    <div class="diagram-title">Xu hướng hội tụ Hybrid — Lấp đúng 3 tầng ứng dụng còn thiếu giữa Local Agent &amp; Team</div>
+    <svg viewBox="0 0 920 175" role="img" aria-label="Sơ đồ mô hình Hybrid kết nối Local Agents lên Shared Application Layer">
+      <defs>
+        <marker id="arr5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#06695b"/>
+        </marker>
+      </defs>
+
+      <!-- Left: Local Dev Agents -->
+      <rect x="12" y="14" width="230" height="44" rx="10" fill="#e8f2fa" stroke="#1d5b8c"/>
+      <text x="127" y="34" text-anchor="middle" font-size="12" font-weight="700" fill="#15476e">Local Agent A (máy dev A)</text>
+      <text x="127" y="49" text-anchor="middle" font-size="10.5" fill="#466160">MCP local · Personal Memory · .env kín</text>
+
+      <rect x="12" y="66" width="230" height="44" rx="10" fill="#e8f2fa" stroke="#1d5b8c"/>
+      <text x="127" y="86" text-anchor="middle" font-size="12" font-weight="700" fill="#15476e">Local Agent B (máy dev B)</text>
+      <text x="127" y="101" text-anchor="middle" font-size="10.5" fill="#466160">MCP local · Personal Memory · Docker</text>
+
+      <rect x="12" y="118" width="230" height="44" rx="10" fill="#f7fbf8" stroke="#a2b8ab"/>
+      <text x="127" y="138" text-anchor="middle" font-size="12" font-weight="700" fill="#152f30">Thành viên phổ thông</text>
+      <text x="127" y="153" text-anchor="middle" font-size="10.5" fill="#466160">Gia đình / PM qua Chat &amp; Web UI</text>
+
+      <!-- Protocol Bridge -->
+      <line x1="242" y1="36" x2="346" y2="78" stroke="#06695b" stroke-width="2" marker-end="url(#arr5)" marker-start="url(#arr5)"/>
+      <line x1="242" y1="88" x2="346" y2="88" stroke="#06695b" stroke-width="2" marker-end="url(#arr5)" marker-start="url(#arr5)"/>
+      <line x1="242" y1="140" x2="346" y2="98" stroke="#06695b" stroke-width="2" marker-end="url(#arr5)"/>
+      <rect x="260" y="69" width="74" height="22" rx="6" fill="#fafaf4" stroke="#c9d8ce"/>
+      <text x="297" y="84" text-anchor="middle" font-size="10.5" font-weight="700" fill="#06695b">MCP / A2A</text>
+
+      <!-- Right: Ultron Shared Application Layer -->
+      <rect x="354" y="12" width="554" height="152" rx="14" fill="#e1f0e7" stroke="#06695b" stroke-width="2"/>
+      <text x="631" y="36" text-anchor="middle" font-size="13.5" font-weight="700" fill="#044e44">LỚP ỨNG DỤNG DÙNG CHUNG (APPLICATION LAYER)</text>
+
+      <rect x="372" y="50" width="164" height="98" rx="10" fill="#ffffff" stroke="#9fc7b5"/>
+      <text x="454" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="#152f30">1. Shared UI &amp; Dispatcher</text>
+      <text x="454" y="92" text-anchor="middle" font-size="11" fill="#466160">Phòng chat chung</text>
+      <text x="454" y="109" text-anchor="middle" font-size="11" fill="#466160">Điều phối agent trả lời</text>
+      <text x="454" y="126" text-anchor="middle" font-size="11" fill="#c85a17">Tránh spam &amp; cháy token</text>
+
+      <rect x="548" y="50" width="164" height="98" rx="10" fill="#ffffff" stroke="#9fc7b5"/>
+      <text x="630" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="#152f30">2. Shared Memory</text>
+      <text x="630" y="92" text-anchor="middle" font-size="11" fill="#466160">Tri thức chung có kiểm soát</text>
+      <text x="630" y="109" text-anchor="middle" font-size="11" fill="#466160">Đồng bộ, tránh conflict</text>
+      <text x="630" y="126" text-anchor="middle" font-size="11" fill="#06695b">Người C vào sau vẫn biết</text>
+
+      <rect x="724" y="50" width="168" height="98" rx="10" fill="#ffffff" stroke="#9fc7b5"/>
+      <text x="808" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="#152f30">3. Gateway Governance</text>
+      <text x="808" y="92" text-anchor="middle" font-size="11" fill="#466160">RBAC / ACL trước LLM</text>
+      <text x="808" y="109" text-anchor="middle" font-size="11" fill="#466160">DLP chặn lộ .env / bí mật</text>
+      <text x="808" y="126" text-anchor="middle" font-size="11" fill="#8b2525">Audit log &amp; hạn mức</text>
+    </svg>
+  </div>
+
+  <div class="callout warn">
+    <p><strong>3 rào cản lớn phải giải:</strong> (1) <em>Privacy Boundary</em> — không lôi <code>.env</code>/ghi chú riêng ra kênh chung; (2) <em>Dispatching</em> — tránh 5 agent cùng trả lời/lặp vô hạn; (3) <em>Đồng bộ Shared Memory</em> — conflict ghi, phân quyền sửa quyết định chung và chống prompt injection chéo.</p>
+  </div>
+</section>
+
+<!-- SLIDE 9: PROPOSALS & QUESTIONS -->
+<section id="s9">
+  <div class="tag">Phần 6 · Đề xuất cho Ultron &amp; Câu hỏi thảo luận</div>
+  <h2>Lộ trình 2 giai đoạn &amp; 5 điểm cần nhóm chốt</h2>
+
+  <div class="grid-2">
+    <div class="card" style="border-color:var(--green);border-width:2px">
+      <h4><span class="badge b-ok">Giai đoạn 1 · MVP</span> 1 Ultron trung tâm (Multi-user, Single-tenant)</h4>
+      <ul>
+        <li><strong>Phù hợp mọi đối tượng:</strong> gia đình, nhóm dự án, nhóm dev đều dùng ngay qua chat / Web UI mà không phải cài đặt trên máy từng người.</li>
+        <li><strong>Vá đúng lỗ hổng OpenClaw:</strong> tách cứng <code>Personal Memory</code> theo <code>user_id</code> và <code>Shared Memory</code> của nhóm trong cùng 1 hệ thống.</li>
+        <li><strong>Kế thừa cơ chế tốt:</strong> bộ nhớ explicit/structured, <strong>lọc quyền trước khi nạp vào LLM</strong>, <em>provenance</em> (<code>owner</code>/<code>untrusted</code>), <em>Pre-compaction Flush</em>.</li>
+      </ul>
+    </div>
+
+    <div class="card" style="border-color:var(--blue)">
+      <h4><span class="badge b-work">Giai đoạn 2 · Mở rộng</span> Mô hình Hybrid (nối Local Agent)</h4>
+      <ul>
+        <li>Giữ Ultron trung tâm làm <strong>Application Layer dùng chung</strong> (Shared Conversation + Dispatcher + Shared Memory + Governance/DLP).</li>
+        <li>Mở cổng <strong>MCP / A2A</strong> để nhóm kỹ thuật (dev/doanh nghiệp) kết nối thêm <strong>agent local</strong> trên máy cá nhân mà vẫn giữ kín <code>.env</code>, code nháp và <code>Personal Memory</code> tại máy mình.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Câu hỏi nhóm cần thảo luận</h3>
+  <div class="q-list">
+    <div class="q-item"><div class="q-num">1</div><div><strong>Hướng đi MVP:</strong> Nhóm có đồng ý làm tốt <strong>1 Ultron trung tâm</strong> (tách <code>Personal</code> theo <code>user_id</code> + <code>Shared</code> cho nhóm) trước, rồi để cổng nối <strong>agent local (MCP/A2A)</strong> cho giai đoạn mở rộng không?</div></div>
+    <div class="q-item"><div class="q-num">2</div><div><strong>Vùng xám (ví dụ lịch bận):</strong> MVP ưu tiên <strong>lưu bản rút gọn có đồng ý</strong> vào <code>Shared Memory</code> <em>(Quân · 06)</em> hay <strong>giữ riêng &amp; truy vấn khi cần</strong> <em>(Vỹ · 01B)</em>?</div></div>
+    <div class="q-item"><div class="q-num">3</div><div><strong>Thu hồi quyền &amp; rút đồng thuận:</strong> Khi đổi người phụ trách hoặc rút consent <em>(Vượng · G2/G3, Phúc · 05)</em>, các <strong>bản tóm tắt &amp; search index</strong> đã tạo từ dữ liệu gốc sẽ xóa/ẩn theo hay giữ nếu đã ẩn danh?</div></div>
+    <div class="q-item"><div class="q-num">4</div><div><strong>Nơi lưu <code>Personal Memory</code> trong MVP:</strong> Tách theo <code>user_id</code> trên <strong>máy chủ chung</strong> (tin admin khi thử dữ liệu giả) hay bắt buộc đặt trên <strong>thiết bị cá nhân</strong>? <em>(Vỹ · 01B)</em></div></div>
+    <div class="q-item"><div class="q-num">5</div><div><strong>Phần chưa kiểm chứng:</strong> Mới thử pairing 1 tài khoản Telegram + đọc tài liệu trên OpenClaw <code>2026.12.23</code>; chưa chạy đủ kịch bản 2 tài khoản Telegram (A và B) trong DM + Group để đối chiếu thực tế rò rỉ chéo từ <code>USER.md</code>/<code>MEMORY.md</code>/<code>memory_search</code>.</div></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="bar">
+    <span class="hint">Phím mũi tên ← / → để chuyển slide · Esc thoát toàn màn hình</span>
+    <div class="nav">
+      <button id="prev">← Trước</button>
+      <span class="page" id="page">1 / 9</span>
+      <button id="next" class="dark">Tiếp →</button>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const sections = [...document.querySelectorAll("main > section")];
+  const modeBtn = document.getElementById("mode");
+  const screenBtn = document.getElementById("screen");
+  const prevBtn = document.getElementById("prev");
+  const nextBtn = document.getElementById("next");
+  const pageEl = document.getElementById("page");
+  let idx = 0;
+
+  function show(n) {
+    idx = Math.max(0, Math.min(sections.length - 1, n));
+    sections.forEach((s, i) => s.classList.toggle("active", i === idx));
+    pageEl.textContent = `${idx + 1} / ${sections.length}`;
+    prevBtn.disabled = idx === 0;
+    nextBtn.disabled = idx === sections.length - 1;
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
+  function setDeck(on) {
+    document.body.classList.toggle("deck", on);
+    modeBtn.textContent = on ? "Đọc cuộn" : "Trình chiếu";
+    if (on) show(idx);
+  }
+
+  modeBtn.addEventListener("click", () => {
+    setDeck(!document.body.classList.contains("deck"));
+  });
+
+  screenBtn.addEventListener("click", async () => {
+    if (!document.fullscreenElement) {
+      if (!document.body.classList.contains("deck")) setDeck(true);
+      await document.documentElement.requestFullscreen?.();
+    } else {
+      await document.exitFullscreen?.();
+    }
+  });
+
+  prevBtn.addEventListener("click", () => show(idx - 1));
+  nextBtn.addEventListener("click", () => show(idx + 1));
+
+  document.addEventListener("keydown", (e) => {
+    if (!document.body.classList.contains("deck")) return;
+    if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") {
+      e.preventDefault();
+      show(idx + 1);
+    } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
+      e.preventDefault();
+      show(idx - 1);
+    } else if (e.key === "Home") {
+      e.preventDefault();
+      show(0);
+    } else if (e.key === "End") {
+      e.preventDefault();
+      show(sections.length - 1);
+    }
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Phân quyền khi bàn giao · Ultron</title>
+  <style>
+    :root {
+      font-family: "Segoe UI", system-ui, sans-serif;
+      color: #192d32;
+      background: #f5f4ee;
+      --ink: #192d32;
+      --muted: #4b6265;
+      --teal: #125b53;
+      --line: #cedbd4;
+      --paper: #fffefa;
+      --mint: #e1f0e7;
+      --gold: #f5e7bd;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
+    a { color: var(--teal); text-underline-offset: .22em; }
+    a:hover { text-decoration-thickness: .13em; }
+    a:focus-visible, button:focus-visible { outline: 3px solid #b95e0b; outline-offset: 4px; }
+    [hidden] { display: none !important; }
+    p, h1, h2, h3 { margin: 0; }
+    .bar {
+      min-height: 58px; padding: .75rem clamp(1rem, 4vw, 4.25rem); display: flex;
+      justify-content: space-between; align-items: center; gap: .65rem 1.5rem; flex-wrap: wrap;
+      border-bottom: 1px solid var(--line); background: var(--paper);
+    }
+    .bar strong { letter-spacing: .075em; font-size: .88rem; }
+    .bar span { color: var(--muted); font-size: .9rem; }
+    main { flex: 1; width: min(100%, 1440px); margin: auto; padding: clamp(1rem, 3.6vw, 3.75rem); }
+    .slide {
+      margin: 0 0 1.25rem; padding: clamp(1.15rem, 4vw, 4.25rem);
+      min-height: clamp(430px, 66vh, 760px); border: 1px solid var(--line); border-radius: 24px;
+      display: flex; flex-direction: column; justify-content: center; gap: clamp(.9rem, 2.4vw, 2.1rem);
+      background: var(--paper);
+    }
+    .deck .slide { margin: 0; }
+    .eyebrow { color: var(--teal); font-size: clamp(.86rem, 1.5vw, 1.05rem); font-weight: 700; }
+    h1, h2 { font-size: clamp(2.05rem, 5vw, 4.5rem); line-height: 1.06; letter-spacing: -.042em; text-wrap: balance; }
+    h3 { font-size: clamp(1.1rem, 2.25vw, 1.72rem); line-height: 1.2; }
+    .lead { color: var(--muted); font-size: clamp(1.15rem, 2.1vw, 1.75rem); line-height: 1.45; max-width: 58ch; }
+    .hero { background: #183b39; color: #f8faf4; min-height: clamp(460px, 72vh, 800px); }
+    .hero .eyebrow, .hero .lead { color: #cce7d8; }
+    .hero .source, .hero .source a { color: #cce7d8; }
+    .hero h1 { max-width: 16ch; font-size: clamp(2.65rem, 6.5vw, 6rem); }
+    .hero-meta { display: flex; gap: .5rem 1rem; flex-wrap: wrap; color: #e3efe7; font-size: clamp(1rem, 1.7vw, 1.35rem); }
+    .hero-meta span + span { padding-left: 1rem; border-left: 1px solid #83a49a; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.7rem, 2vw, 1.4rem); }
+    .grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .card { background: #f1f5f1; border: 1px solid var(--line); border-radius: 14px; padding: clamp(.9rem, 2vw, 1.6rem); }
+    .card p { margin-top: .6rem; color: var(--muted); font-size: clamp(1rem, 1.65vw, 1.35rem); line-height: 1.45; }
+    .card.confirm { background: var(--mint); border-color: #91b7a3; }
+    .card.open { background: #faf2dc; border-color: #ddcc9d; }
+    .callout { padding: .75rem 1rem; border-left: 4px solid var(--teal); background: var(--mint); font-size: clamp(1rem, 1.8vw, 1.42rem); line-height: 1.4; }
+    .source { font-size: clamp(.8rem, 1.25vw, 1rem); line-height: 1.55; color: var(--muted); }
+    .source a { display: inline-block; margin-right: .65rem; }
+    ul, ol { margin: 0; padding-left: 1.35em; }
+    .questions { display: grid; gap: .85rem; font-size: clamp(1.05rem, 2.05vw, 1.65rem); line-height: 1.38; }
+    .questions li { padding-left: .25em; }
+    .questions li::marker { color: var(--teal); font-weight: 700; }
+    .questions p { color: var(--muted); font-size: .86em; margin-top: .25rem; }
+    .refs { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem 1.4rem; }
+    .refs li { padding: .65rem 0; border-top: 1px solid var(--line); }
+    .refs a { font-weight: 700; font-size: clamp(1rem, 1.55vw, 1.25rem); }
+    .refs p { color: var(--muted); margin-top: .3rem; line-height: 1.4; }
+    .controls {
+      border-top: 1px solid var(--line); background: var(--paper); padding: .65rem clamp(.85rem, 4vw, 4.25rem);
+      display: flex; align-items: center; justify-content: space-between; gap: .7rem; flex-wrap: wrap;
+    }
+    .controls div { display: flex; gap: .45rem; flex-wrap: wrap; }
+    .controls output { color: var(--muted); font-variant-numeric: tabular-nums; }
+    button { font: inherit; padding: .45rem .78rem; color: var(--ink); background: #f2f5ef; border: 1px solid #a8bbb0; border-radius: 8px; cursor: pointer; }
+    button.primary { color: #fff; background: var(--teal); border-color: var(--teal); }
+    button:disabled { opacity: .45; cursor: default; }
+    @media (min-width: 701px) and (max-height: 880px) {
+      main { padding-block: 1rem; }
+      .slide { padding-block: 1.5rem; gap: 1rem; }
+    }
+    @media (min-width: 701px) and (max-height: 660px) {
+      main { padding-block: .8rem; }
+      .slide { min-height: 0; padding-block: 1.25rem; gap: .8rem; }
+      h1, h2, .hero h1 { font-size: clamp(2rem, 4.2vw, 3.55rem); }
+      .card { padding: .9rem; }
+    }
+    @media (max-width: 700px) {
+      .grid, .grid.three, .refs { grid-template-columns: 1fr; }
+      .slide { min-height: auto; border-radius: 14px; }
+      .hero-meta span + span { padding-left: 0; border-left: 0; }
+    }
+    @media print {
+      @page { size: A4 landscape; margin: 13mm; }
+      body, main { display: block; width: 100%; padding: 0; margin: 0; background: #fff; }
+      .bar, .controls { display: none !important; }
+      .slide, .slide[hidden] { display: flex !important; min-height: 0; margin: 0; padding: 10mm; box-shadow: none; border-radius: 0; break-after: page; }
+      .slide:last-child { break-after: auto; }
+      .hero, .hero .source a, .hero .lead, .hero .eyebrow, .hero .hero-meta { color: var(--ink); background: #fff; }
+      .hero-meta span + span { border-color: var(--line); }
+      h1, h2, .hero h1 { font-size: 35pt; }
+      .card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="bar">
+    <strong>ULTRON</strong>
+    <span>Issue #3 · PR #4 · Phân quyền</span>
+  </header>
+
+  <main aria-label="Nội dung trình chiếu">
+    <section class="slide hero" id="mo-dau" aria-labelledby="mo-dau-title">
+      <p class="eyebrow">Phúc · Mục 05 của Issue #3</p>
+      <h1 id="mo-dau-title">Ai được xem gì khi bàn giao việc?</h1>
+      <p class="lead">Multi-user, multi-tenant và phân quyền trong bản thử nghiệm Ultron.</p>
+      <div class="hero-meta">
+        <span>Thứ Năm 31/12/2026 · 20h–22h</span>
+        <span>Vượng chủ trì</span>
+      </div>
+      <p class="source">
+        <a href="https://github.com/Ultron-HCMUS/project-docs/blob/b082a0785a241e61deb1ad0cbf8d85788ab38a3d/docs/meetings/issue-3/agenda/references/05-access-control.md" target="_blank" rel="noopener">Mục 05 nghiên cứu</a>
+        <a href="05-access-control.md">Ghi chú Markdown</a>
+      </p>
+    </section>
+
+    <section class="slide" id="pham-vi" aria-labelledby="pham-vi-title">
+      <p class="eyebrow">Phạm vi MVP</p>
+      <h2 id="pham-vi-title">Một nhóm 4–10 người đủ để demo?</h2>
+      <div class="grid">
+        <div class="card confirm">
+          <h3>Multi-user · Nhiều người</h3>
+          <p>A và B cùng dùng Ultron trong nhóm Đồ án. Mỗi người có ghi chú riêng, cả nhóm có tài liệu chung.</p>
+        </div>
+        <div class="card">
+          <h3>Multi-tenant · Nhiều đơn vị độc lập</h3>
+          <p>Nhiều tổ chức dùng chung dịch vụ. Mỗi tổ chức có thành viên, quản trị và dữ liệu cần cách ly.</p>
+        </div>
+      </div>
+      <p class="callout"><strong>Demo:</strong> Một nhóm 4–10 người. <strong>Giả định sản phẩm:</strong> Một Instance có thể có nhiều Workspace. Cách đăng nhập còn mở.</p>
+      <p class="source">
+        <a href="https://github.com/Ultron-HCMUS/project-docs/issues/3#issuecomment-8143624335" target="_blank" rel="noopener">Biên bản 27/12</a>
+        <a href="https://github.com/Ultron-HCMUS/project-docs/blob/2347985b0405551b68ebd4eccbb9c29215e2197a/docs/meetings/issue-5/shared-assumptions/README.md#summary" target="_blank" rel="noopener">Giả định dùng chung trên PR #8</a>
+      </p>
+    </section>
+
+    <section class="slide" id="ban-giao" aria-labelledby="ban-giao-title">
+      <p class="eyebrow">U3 · Đề xuất để thảo luận</p>
+      <h2 id="ban-giao-title">A giao ca đặt lại mật khẩu cho B</h2>
+      <div class="grid three">
+        <div class="card">
+          <h3>A đã làm</h3>
+          <p>Kiểm thử đăng nhập bằng email và lưu kết quả. Ca đặt lại mật khẩu vẫn còn.</p>
+        </div>
+        <div class="card confirm">
+          <h3>Ultron cho A xem trước</h3>
+          <p>Ca nào chuyển cho B, trạng thái và kết quả nào B sẽ nhận. Xác nhận nếu có mục cần chia sẻ mới.</p>
+        </div>
+        <div class="card">
+          <h3>B nhận</h3>
+          <p>Ca đặt lại mật khẩu, trạng thái và link về kết quả B được phép xem trong Workspace Đồ án.</p>
+        </div>
+      </div>
+      <p class="callout">Dùng ngay tài liệu B đã có quyền xem. Mục chia sẻ mới cần người có thẩm quyền xác nhận nội dung và người nhận.</p>
+      <p class="source">
+        <a href="https://github.com/Ultron-HCMUS/project-docs/pull/6#discussion_r5089805505" target="_blank" rel="noopener">Đề xuất của Phúc</a>
+        <a href="https://github.com/Ultron-HCMUS/project-docs/blob/02e0b9daf0e3901690968cf0cc1c239a5f4a0514/docs/meetings/issue-5/agenda/references/03-core-workflows.md#u3--hỏi-đáp-và-bàn-giao" target="_blank" rel="noopener">Luồng U3 của Phú</a>
+      </p>
+    </section>
+
+    <section class="slide" id="quyen" aria-labelledby="quyen-title">
+      <p class="eyebrow">Dữ liệu cá nhân</p>
+      <h2 id="quyen-title">Được dùng thông tin để làm gì?</h2>
+      <p class="lead">Quân đề xuất mức 0 là giữ riêng. Ví dụ A cho phép mức 1 để xếp lịch.</p>
+      <div class="grid three">
+        <div class="card confirm"><h3>1 · Dùng để xếp lịch</h3><p>Trả giờ gợi ý. Giữ kín ai bận, bận lúc nào và vì sao.</p></div>
+        <div class="card"><h3>2 · Tiết lộ</h3><p>Cho người được phép xem phần thông tin đã rút gọn.</p></div>
+        <div class="card"><h3>3 · Lưu chung</h3><p>Lưu bản rút gọn đã được duyệt để dùng ở những lượt sau.</p></div>
+      </div>
+      <p class="source">
+        <a href="https://github.com/Ultron-HCMUS/project-docs/blob/e2c3c2ed773b91e6e7e46c6e12c725696dbc8ee5/docs/meetings/issue-5/agenda/references/02-interaction.md#đề-xuất-chính" target="_blank" rel="noopener">Đề xuất của Quân</a>
+        <a href="https://openfga.dev/docs/modeling/agents/rag-authorization#filtering-approaches" target="_blank" rel="noopener">OpenFGA · Lọc tài liệu theo quyền</a>
+      </p>
+    </section>
+
+    <section class="slide" id="thao-luan" aria-labelledby="thao-luan-title">
+      <p class="eyebrow">Câu hỏi để nhóm quyết định</p>
+      <h2 id="thao-luan-title">Khi người phụ trách thay đổi</h2>
+      <ol class="questions">
+        <li><strong>Quyền dành cho B hay dành cho vai trò của B?</strong><p>Khi C tiếp quản, ai được xem tài liệu nào? B còn giữ quyền gì?</p></li>
+        <li><strong>Giữ riêng và truy vấn, hay lưu bản rút gọn vào bộ nhớ chung?</strong><p>Ghi rõ mục đích, nội dung và người được phép nhận.</p></li>
+        <li><strong>Thu hồi quyền ảnh hưởng gì tới lần hỏi tiếp theo?</strong><p>Ẩn, xóa hay viết lại bản tóm tắt cũ? B sẽ nhận câu trả lời gì?</p></li>
+      </ol>
+      <p class="source">
+        <a href="https://github.com/Ultron-HCMUS/project-docs/pull/4#pullrequestreview-6520324927" target="_blank" rel="noopener">Góp ý của Vượng về B và C</a>
+        <a href="https://github.com/Ultron-HCMUS/project-docs/blob/9ebed57603cacad70c7d8635d8f3021f4b6689c7/docs/meetings/issue-3/agenda/references/04-memory.md" target="_blank" rel="noopener">Phần bộ nhớ mới của Phát</a>
+      </p>
+    </section>
+
+    <section class="slide" id="hermes" aria-labelledby="hermes-title">
+      <p class="eyebrow">Dự phòng 31/12 · Nghiên cứu Issue #9 cho 03/01</p>
+      <h2 id="hermes-title">Có tool và có quyền đọc tệp</h2>
+      <div class="grid">
+        <div class="card confirm">
+          <h3>Đã kiểm tra cục bộ</h3>
+          <p>Hai DM giả lập có khóa phiên riêng. Cùng profile và cấu hình có thể nhận cùng toolset. Route theo ID có thể chọn profile có toolset khác.</p>
+        </div>
+        <div class="card open">
+          <h3>Còn cần kiểm chứng</h3>
+          <p>Trong lượt Telegram thật, B có tool để gọi không? Lời gọi có tới backend không? Backend đọc được gì và B nhận được gì?</p>
+        </div>
+      </div>
+      <p class="callout">Với Ultron, vẫn cần xác định B có quyền trên <strong>đúng tài liệu được bàn giao</strong>.</p>
+      <p class="source">
+        <a href="https://github.com/Ultron-HCMUS/project-docs/pull/10#issuecomment-8194853351" target="_blank" rel="noopener">Kết quả mục 05 trên PR #10</a>
+        <a href="https://github.com/NousResearch/hermes-agent/blob/d8778557d325ba4ad5c7da02ec9717c7e7b72e66/gateway/run.py#L3765-L3815" target="_blank" rel="noopener">Mã chọn profile</a>
+        <a href="05-access-control.md">Chi tiết phép thử và giới hạn</a>
+      </p>
+    </section>
+
+    <section class="slide" id="nguon" aria-labelledby="nguon-title">
+      <p class="eyebrow">Đọc tiếp</p>
+      <h2 id="nguon-title">Nguồn để đối chiếu</h2>
+      <ul class="refs">
+        <li><a href="https://github.com/Ultron-HCMUS/project-docs/issues/3#issuecomment-8143624335" target="_blank" rel="noopener">Biên bản 27/12</a><p>Phạm vi demo và các vấn đề nhóm tiếp tục bàn.</p></li>
+        <li><a href="https://github.com/Ultron-HCMUS/project-docs/blob/b082a0785a241e61deb1ad0cbf8d85788ab38a3d/docs/meetings/issue-3/agenda/references/05-access-control.md" target="_blank" rel="noopener">Nghiên cứu mục 05 của Phúc</a><p>Multi-user, multi-tenant, quyền trên tài liệu và thu hồi.</p></li>
+        <li><a href="https://github.com/Ultron-HCMUS/project-docs/pull/6#discussion_r5089805505" target="_blank" rel="noopener">Góp ý U3</a><p>Đề xuất xem trước phần việc và phạm vi chia sẻ.</p></li>
+        <li><a href="https://openfga.dev/docs/modeling/agents/rag-authorization#filtering-approaches" target="_blank" rel="noopener">OpenFGA · RAG Authorization</a><p>Cách kiểm tra quyền trước khi đưa tài liệu vào ngữ cảnh.</p></li>
+        <li><a href="https://arxiv.org/html/2505.18279v1#S3.SS2" target="_blank" rel="noopener">Collaborative Memory</a><p>Đề xuất nguồn gốc dữ liệu và tách bộ nhớ riêng, chung.</p></li>
+        <li><a href="05-access-control.md">Ghi chú Markdown đầy đủ</a><p>Bản để đọc lại, đưa cho AI và mở đúng nguồn.</p></li>
+      </ul>
+    </section>
+  </main>
+
+  <nav class="controls" id="controls" aria-label="Điều khiển trình chiếu" hidden>
+    <div>
+      <button id="previous" type="button" aria-label="Trang trước">← Trước</button>
+      <button id="next" type="button" class="primary" aria-label="Trang sau">Sau →</button>
+    </div>
+    <output id="position" aria-live="polite"></output>
+    <div>
+      <button id="sources" type="button">Nguồn</button>
+      <button id="fullscreen" type="button">Toàn màn hình</button>
+    </div>
+  </nav>
+  <script>
+    const slides = [...document.querySelectorAll(".slide")];
+    const previous = document.querySelector("#previous");
+    const next = document.querySelector("#next");
+    const position = document.querySelector("#position");
+    let index = 0;
+
+    function show(number, updateHash = true) {
+      index = Math.min(Math.max(0, number), slides.length - 1);
+      slides.forEach((slide, i) => { slide.hidden = i !== index; });
+      previous.disabled = index === 0;
+      next.disabled = index === slides.length - 1;
+      position.textContent = "Trang " + (index + 1) + " / " + slides.length;
+      if (updateHash) history.replaceState(null, "", "#" + slides[index].id);
+      window.scrollTo(0, 0);
+    }
+
+    function showLocation() {
+      const id = location.hash.slice(1);
+      show(Math.max(0, slides.findIndex(slide => slide.id === id)), false);
+    }
+
+    async function toggleFullscreen() {
+      try {
+        if (document.fullscreenElement) await document.exitFullscreen();
+        else await document.documentElement.requestFullscreen();
+      } catch {
+        position.textContent = "Dùng F11 để mở toàn màn hình.";
+      }
+    }
+
+    previous.addEventListener("click", () => show(index - 1));
+    next.addEventListener("click", () => show(index + 1));
+    document.querySelector("#sources").addEventListener("click", () => show(slides.length - 1));
+    document.querySelector("#fullscreen").addEventListener("click", toggleFullscreen);
+    window.addEventListener("hashchange", showLocation);
+    document.addEventListener("keydown", event => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.repeat) return;
+      const actions = {
+        ArrowRight: () => show(index + 1),
+        ArrowLeft: () => show(index - 1),
+        PageDown: () => show(index + 1),
+        PageUp: () => show(index - 1),
+        Home: () => show(0),
+        End: () => show(slides.length - 1),
+        f: toggleFullscreen,
+        F: toggleFullscreen
+      };
+      if (!actions[event.key]) return;
+      event.preventDefault();
+      actions[event.key]();
+    });
+    document.body.classList.add("deck");
+    document.querySelector("#controls").hidden = false;
+    showLocation();
+  </script>
+</body>
+</html>
