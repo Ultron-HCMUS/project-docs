@@ -1,0 +1,1472 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>01. Khởi tạo và thiết lập Ultron</title>
+<style>
+:root{--ink:#172f39;--muted:#4f6570;--teal:#08685d;--line:#dce5e4;--mint:#deefea;--side:#f6f9f8;--offset:32px}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#fff;font:18px/1.65 "Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--teal);text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:#83b5ab}
+a:hover{text-decoration-color:currentColor}
+:focus-visible{outline:3px solid #ca8423;outline-offset:3px}
+main{display:grid;max-width:1330px;margin:0 auto;grid-template-columns:298px minmax(0,1fr)}
+aside{position:sticky;top:0;align-self:start;height:100vh;height:100dvh;padding:32px 18px 24px 23px;background:var(--side);border-right:1px solid var(--line);font-size:15px;line-height:1.4;display:flex;flex-direction:column}
+aside:before{content:"";position:absolute;inset:0 100% 0 auto;width:max(0px, (100vw - 1330px) / 2);background:var(--side)}
+.navtop,.navtop a,.label,.references a,#toggle{display:flex;align-items:center}
+.navtop{padding:0 8px 25px}
+.navtop a{gap:10px;font-size:21px;color:var(--ink);font-weight:720;text-decoration:none;letter-spacing:-.03em}
+.label{justify-content:space-between;margin:0 8px 9px}
+.label strong,.references b{font-size:12px;letter-spacing:.105em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+#percent{font-size:13px;font-variant-numeric:tabular-nums;color:var(--teal);font-weight:600}
+.track{margin:0 8px 17px;height:3px;border-radius:5px;background:#d9e6e2;overflow:hidden;flex:none}
+.track div{height:100%;background:#168676;transform-origin:left;transform:scaleX(0)}
+.scroller{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#bacfc9 transparent;padding:1px 5px 8px 0}
+nav a{display:flex;align-items:baseline;border-radius:7px;gap:10px;color:#344f5a;padding:9px 10px;margin:2px 0;text-decoration:none;font-weight:540}
+nav a span{flex:0 0 20px;color:#677e83;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;text-align:center}
+nav a:hover,.references a:hover{background:#e9f1ee}
+nav .sub{margin:0 0 0 19px;border-left:1px solid #c8d8d3;border-radius:0 6px 6px 0;padding:7px 8px 7px 12px;font-size:14px;color:var(--muted);font-weight:450}
+nav .sub span{color:var(--teal);flex-basis:15px}
+nav a.parent{color:var(--teal);font-weight:700}
+nav [aria-current="location"]{color:#074e45;background:var(--mint);font-weight:700;box-shadow:inset 3px 0 #0c7969}
+nav [aria-current] span{color:#056657;font-weight:700}
+.references{border-top:1px solid var(--line);margin:21px 5px 0;padding:18px 0 0}
+.references b{display:block;margin:0 5px 9px}
+.references a{gap:9px;padding:7px 6px;text-decoration:none;border-radius:5px;font-size:14px;font-weight:550}
+.references svg{flex:none;width:17px;height:17px}
+.references a:after{content:'↗';margin-left:auto;color:#557f77;font-size:16px}
+#toggle,.shade{display:none}
+article{min-width:0;width:100%;max-width:980px;padding:52px clamp(32px,5vw,75px) 90px;margin:auto}
+h1,h2,h3,h4,h5{line-height:1.3;text-wrap:pretty;scroll-margin-top:var(--offset);letter-spacing:-.022em}
+h1{font-size:clamp(33px,3.2vw,43px);letter-spacing:-.04em;margin:0 0 12px;line-height:1.18}
+h1 span{color:var(--teal);font-weight:550}
+h1+p{margin:0 0 31px;font-size:16px;color:var(--muted);word-spacing:3px}
+h1+p a{word-spacing:normal}
+h2{font-size:1.53rem;margin:44px 0 17px;padding-top:30px;border-top:1px solid var(--line)}
+h2 span{color:var(--teal);font-variant-numeric:tabular-nums}
+h2:first-of-type{margin-top:0;padding-top:26px}
+h3{font-size:1.28rem;margin:34px 0 15px;color:var(--teal)}
+h4.option{color:#163947;font-size:1.4rem;margin-top:40px;letter-spacing:-.03em}
+h4.option span{color:var(--teal)}
+h4{font-size:1.09rem;letter-spacing:-.01em;margin:24px 0 9px}
+h5.benefits{color:var(--teal)}
+p{margin:13px 0}
+strong,th{font-weight:650}
+ul,ol{padding-left:1.25em;margin:12px 0 19px}
+li{margin:7px 0;padding-left:5px}
+li::marker{color:var(--teal);font-weight:620}
+#heading-1~ul:first-of-type{list-style:none;padding:0;margin:15px 0 20px}
+#heading-1~ul:first-of-type li{position:relative;padding:6px 0 6px 23px;margin:2px 0}
+#heading-1~ul:first-of-type li:before{content:"";position:absolute;left:1px;top:18px;background:#238775;border-radius:50%;width:7px;height:7px}
+#heading-1~ul:first-of-type li strong{color:var(--teal)}
+#heading-1~ul:first-of-type+p{background:#f1f8f6;border-left:3px solid #3b9b86;padding:15px 20px;border-radius:0 7px 7px 0}
+
+
+table{border-spacing:0;border-collapse:separate;table-layout:fixed;width:100%;margin:20px 0 28px;font-size:.96rem;line-height:1.5;border:1px solid #d2e0dc;border-radius:9px;overflow:hidden}
+th,td{padding:13px 16px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+thead{background:#e8f3ef;color:#153f39}
+tbody th{background:#f7faf9}
+td,thead th+th{border-left:1px solid var(--line)}
+tbody tr>*{border-top:1px solid var(--line)}
+tbody tr:hover td{background:#f7fbfa}
+table:has(thead th:nth-child(2):last-child) th:first-child{width:29%}
+table:has(thead th:nth-child(3):last-child) th:first-child{width:25%}
+pre{background:#f6f8fa;border:1px solid #e2e9ec;border-radius:8px;padding:18px 23px;line-height:1.42;overflow:auto;font-size:16px;tab-size:4;margin:18px 0 22px;color:#203d4c}
+code{font-family:Consolas,"Courier New",monospace}
+details{margin:24px 0 34px;background:#fffaf1;border:1px solid #ebddbf;border-radius:8px;padding:0 18px;scroll-margin-top:var(--offset)}
+summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 0;color:#774911;list-style:none}
+summary :is(h4,h5){font-size:1rem;margin:0}
+summary::-webkit-details-marker{display:none}
+summary:after{display:block;content:"+";font:500 1.5rem/1 Arial,sans-serif}
+details[open]>summary{border-bottom:1px solid #ebddbf}
+details[open]>summary:after{content:"−"}
+details[open]{padding-bottom:6px}
+details+ :is(h2,h3.option){margin-top:36px}
+@media(max-height:760px){
+ aside{padding-top:19px;padding-bottom:12px}.navtop{padding-bottom:16px}
+ nav a{padding-block:7px}nav .sub{padding-block:6px}
+ .references{margin-top:14px;padding-top:13px}.references a{padding-block:5px}
+}
+@media(max-width:1150px){
+ main{grid-template-columns:262px minmax(0,1fr)}aside{padding-inline:12px}
+ article{padding-inline:3.5vw}td,th{padding:12px}
+}
+@media(max-width:940px){
+ :root{--offset:75px}
+ main{display:block}
+ article{padding:24px 5vw 70px;max-width:875px}
+ #toggle{display:flex;position:sticky;top:0;height:52px;width:100%;text-align:left;gap:10px;background:#f6faf9;color:var(--teal);font:600 15px "Segoe UI",Arial,sans-serif;border:0;border-bottom:1px solid var(--line);padding:0 5vw;z-index:4;cursor:pointer}
+ #toggle svg{flex:none}
+ #current{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-left:1px solid #bdcfcb;padding-left:12px;color:var(--muted);min-width:0;flex:1}
+ aside{position:fixed;inset:52px auto 0 0;height:auto;width:min(88vw,340px);z-index:5;display:none;padding:17px 12px}
+ aside.shown{display:flex}
+ .navtop{display:none}
+ .shade.shown{display:block;position:fixed;inset:52px 0 0;background:#102f3544;z-index:3}
+}
+@media(max-width:720px){
+ body{font-size:17px}h1{font-size:1.74rem}h2{font-size:1.37rem;margin-top:30px;padding-top:22px}h3,h4.option{font-size:1.21rem}
+ pre{font-size:clamp(10px,3.05vw,15px);padding:12px 8px}
+ table,tbody,th,td,tr{display:block;width:100%}
+ table{border:none;border-radius:0}table:has(thead th) th:first-child{width:100%}
+ thead{position:absolute;clip-path:inset(100%);height:1px;width:1px;overflow:hidden}
+ tr{margin-bottom:14px;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+ tbody tr>*{border:none;padding:11px 14px}
+ tbody th{background:#eaf4f1;color:#173f39}
+ td+td{border-top:1px solid var(--line)}
+ td:before{content:attr(data-field);display:block;color:var(--teal);font-size:.88em;font-weight:650;margin-bottom:3px}
+ details{padding:0 14px}
+}
+@media print{
+ @page{margin:16mm}
+ body{font-size:11pt}
+ main{display:block}
+ article{padding:0}
+ aside,#toggle,.shade{display:none!important}
+ h1,h2,h3,h4,h5,summary{break-after:avoid}
+ h1{font-size:20pt}h2{font-size:16pt}
+ pre{font-size:10pt}
+ pre,tr,li{break-inside:avoid}
+ th,td{padding:6px 8px}
+ summary:after{display:none}
+ details::details-content{content-visibility:visible}
+}
+
+
+nav a[hidden]{display:none}
+article>blockquote{margin:0 0 28px;padding:16px 21px;border-left:3px solid #3b9b86;background:#f1f8f6;border-radius:0 7px 7px 0;font-size:.96em;break-inside:avoid}
+article>blockquote p{margin:0}
+article>blockquote p+p{margin-top:9px}
+article>blockquote p:first-child{color:var(--teal);font-size:1.05em}
+details.benefits{background:#f1f8f5;border-color:#c7e1d7;margin-bottom:10px}
+details.benefits summary{color:#0b6456}
+details.benefits[open]>summary{border-color:#c7e1d7}
+details.benefits+details{margin-top:10px}
+.term{cursor:help;text-decoration:underline dotted #74968e;text-underline-offset:.19em;text-decoration-thickness:1px;border-radius:3px;-webkit-tap-highlight-color:transparent}
+.term:hover,.term.active,.term:focus-visible{color:#004c40;background:#d7efe6;text-decoration-color:#167e69}
+.term:focus-visible{outline:2px solid #158576;outline-offset:2px}
+#hint{position:fixed;inset:auto;z-index:9;width:min(342px,calc(100vw - 24px));box-sizing:border-box;color:#fff;background:#173b3b;padding:14px 17px 16px;box-shadow:0 6px 20px #0f302c26,0 2px 6px #13282a14;border-radius:10px;font-size:16px;line-height:1.48;overflow-wrap:anywhere;max-height:calc(100dvh - 82px);overflow:auto}
+#hint strong{display:flex;align-items:center;gap:9px;line-height:1.35;color:#baf3df;font-weight:650;margin-bottom:6px}
+#hint strong:before{display:inline-grid;place-items:center;content:"?";font:bold 14px/1 "Segoe UI",sans-serif;flex:none;width:21px;height:21px;border-radius:50%;background:#baf3df;color:#164d41}
+#hint[hidden]{display:none}
+@media(max-width:460px){#hint{font-size:15px;padding:12px 14px}}
+@media print{#hint{display:none!important}.term,.term:hover,.term.active{color:inherit;text-decoration:none;background:none}}
+
+
+.column-label{display:none}
+@media screen and (max-width:720px){
+ td:has(>.column-label):before{display:none}
+ .column-label{display:block;color:var(--teal);font-size:.88em;font-weight:620;padding-block:3px 5px}
+ .column-label:before{content:attr(data-label)}
+}
+
+nav a.inner{margin-left:35px;padding-block:5px}
+h3{font-size:1.27rem;line-height:1.35;color:#163947;letter-spacing:-.022em;margin:32px 0 14px}
+h2+h3{margin-top:23px}
+h3>span:not(.term),h4.option>span:not(.term){color:var(--teal)}
+h4:not(.option),h5{font-size:1.09rem;letter-spacing:-.01em;margin:24px 0 9px}
+details summary :is(h4,h5){margin:0;font-size:1rem}
+article>blockquote:not(:first-of-type){margin:16px 0}
+@media(max-width:720px){
+ h3{font-size:1.18rem}h4.option{font-size:1.19rem}
+ pre{font-size:clamp(9px,3vw,15px)}
+ nav a.sub{padding-block:6px}
+}
+@media print{
+ h2,h3,h4,h5,summary{break-after:avoid}
+ details{break-inside:avoid}
+}
+
+/* Ghi kết quả tại cuối mỗi phần. */
+.meeting-tools,.meeting-note,.meeting-end{font:15px/1.5 "Segoe UI",Arial,sans-serif;color:var(--ink)}
+.meeting-tools{flex:none;margin:12px 7px 0;padding-top:12px;border-top:1px solid var(--line)}
+.meeting-tools label,.meeting-tools .counts,.meeting-end{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.meeting-tools label,.meeting-tools .counts{font-size:13px;color:var(--muted)}
+.meeting-tools label{margin:10px 0}
+.meeting-tools input{font:inherit;color:var(--ink);background:white;border:1px solid #c9dad5;border-radius:6px;padding:4px 6px;max-width:66%}
+.meeting-tools button,.meeting-note button,.meeting-end button{cursor:pointer;font:600 14px/1.4 "Segoe UI",Arial,sans-serif;border:1px solid #c7dcd6;background:white;border-radius:7px;color:var(--teal);padding:8px 12px}
+.meeting-tools .parts{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:7px}
+.parts button{padding:5px 0;font-size:13px}
+.meeting-tools .saved,.meeting-note button[aria-pressed=true]{background:#def2eb;border-color:#539b8a;color:#07564c}
+.meeting-tools .export,.meeting-end .export{background:var(--teal);color:#fff;border-color:var(--teal);display:flex;align-items:center;justify-content:center;gap:9px}
+.meeting-tools .export{width:100%}
+.export svg{width:17px;height:17px;flex:none}
+.meeting-tools button:hover,.meeting-note button:hover,.meeting-end button:hover{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal)}
+.meeting-note{margin:30px 0 25px;padding:0 18px;background:#f6faf9;border:1px solid #c6dfd8;border-radius:10px}
+.meeting-note summary{color:var(--teal);gap:10px;font-weight:650;flex-wrap:wrap}
+.meeting-note summary:after{font-size:21px}
+.meeting-note summary span{margin-left:auto;color:var(--muted);font-size:13px;font-weight:500}
+.meeting-note summary .recorded{color:#08685d;font-weight:650}
+.meeting-note[open]{padding-bottom:15px}
+.meeting-note[open]>summary{border-color:#c6dfd8}
+.meeting-note .proposal{padding-top:13px;color:#354f5a}
+.meeting-note .choices{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 6px}
+.meeting-note label{display:block;font-weight:600;margin-top:13px}
+.meeting-note textarea{display:block;margin-top:5px;padding:9px 12px;resize:vertical;min-height:56px;width:100%;border-radius:7px;border:1px solid #c9dad5;color:var(--ink);font:400 16px/1.45 "Segoe UI",Arial,sans-serif;background:white}
+.meeting-note textarea::placeholder{color:#63767d;font-size:14px}
+.meeting-note small,.meeting-end small{display:block;font-size:13px;color:var(--muted)}
+.meeting-note small{margin-top:12px}
+.meeting-end{flex-wrap:wrap}
+.meeting-end .export{padding:11px 18px}
+.save-problem{color:#983810!important;font-weight:600}
+@media(max-width:540px){
+ .meeting-note{padding-inline:12px}
+ .meeting-note summary{gap:5px 8px}
+ .meeting-note summary span{order:2;flex-basis:100%}
+ .meeting-note summary:after{margin-left:auto}
+ .meeting-note .choices button{flex-grow:1;font-size:13px}
+ .meeting-end .export{width:100%}
+}
+@media(max-height:550px){.meeting-tools{margin-top:4px;padding-top:5px}.meeting-tools label{margin:4px 0}.meeting-tools .counts{display:none}}
+@media print{.meeting-tools,.meeting-note,.meeting-end{display:none!important}}
+
+
+@media screen and (max-width:940px){aside{align-self:auto;height:calc(100vh - 52px);height:calc(100dvh - 52px)}}
+</style>
+</head>
+<body id="top">
+<button type="button" id="toggle" aria-controls="contents" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg> Mục lục <span id="current"></span></button>
+<div class="shade"></div>
+<main>
+<aside id="contents">
+<div class="navtop"><a href="#top" aria-label="Ultron, về đầu tài liệu"><svg width="32" height="32" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#08685d"/><path d="M9 10v8a8 8 0 0 0 16 0v-2" stroke="#fff" stroke-width="3.8" stroke-linecap="round" fill="none"/><circle cx="25" cy="9" r="2.5" fill="#ffcf79"/></svg>Ultron</a></div>
+<div class="label"><strong>Mục lục</strong><span id="percent"></span></div>
+<div class="track"><div id="fill"></div></div>
+<div class="scroller">
+<nav aria-label="Mục lục">
+<a href="#part-i"><span>I</span> Khởi tạo Ultron</a>
+<a href="#heading-1" class="sub" data-parent="#part-i"><span>1</span> Bối cảnh</a>
+<a href="#heading-2" class="sub" data-parent="#part-i"><span>2</span> Thành phần</a>
+<a href="#heading-3" class="sub" data-parent="#part-i"><span>3</span> Ba phương án</a>
+<a href="#heading-4" class="sub inner" data-parent="#part-i"><span>A</span> Cá nhân trước</a>
+<a href="#heading-5" class="sub inner" data-parent="#part-i"><span>B</span> Tạo nhóm trước</a>
+<a href="#heading-6" class="sub inner" data-parent="#part-i"><span>C</span> Personal Workspace</a>
+<a href="#heading-7" class="sub" data-parent="#part-i"><span>4</span> So sánh A, B, C</a>
+<a href="#heading-8" class="sub" data-parent="#part-i"><span>5</span> Vai trò người cài đặt</a>
+<a href="#heading-9" class="sub inner" data-parent="#part-i"><span>1</span> Kiêm nhiệm</a>
+<a href="#heading-10" class="sub inner" data-parent="#part-i"><span>2</span> Tách vai trò</a>
+<a href="#heading-11" class="sub" data-parent="#part-i"><span>6</span> Quan điểm của Vỹ</a>
+<a href="#part-ii"><span>II</span> Từ cá nhân đến dùng chung</a>
+<a href="#part-ii-1" class="sub" data-parent="#part-ii"><span>1</span> Mời cả nhà</a>
+<a href="#part-ii-2" class="sub" data-parent="#part-ii"><span>2</span> Ba cách chia sẻ</a>
+<a href="#part-ii-3" class="sub" data-parent="#part-ii"><span>3</span> Quan điểm của Vỹ</a>
+<a href="#part-iii"><span>III</span> Kết nối với Ultron</a>
+<a href="#part-iii-1" class="sub" data-parent="#part-iii"><span>1</span> Người nhận lời mời</a>
+<a href="#part-iii-2" class="sub" data-parent="#part-iii"><span>2</span> Web hoặc Telegram</a>
+<a href="#part-iii-3" class="sub" data-parent="#part-iii"><span>3</span> Ứng dụng Ultron</a>
+<a href="#part-iii-4" class="sub" data-parent="#part-iii"><span>4</span> So sánh cách truy cập</a>
+<a href="#part-iii-5" class="sub" data-parent="#part-iii"><span>5</span> Quan điểm của Vỹ</a>
+<a href="#part-iv"><span>IV</span> Nơi chạy công cụ</a>
+<a href="#part-iv-1" class="sub" data-parent="#part-iv"><span>1</span> Code trên laptop Vỹ</a>
+<a href="#part-iv-2" class="sub" data-parent="#part-iv"><span>2</span> Codex và Claude Code</a>
+<a href="#part-iv-3" class="sub" data-parent="#part-iv"><span>3</span> Hai cách thực thi</a>
+<a href="#part-iv-4" class="sub" data-parent="#part-iv"><span>4</span> So sánh 2A và 2B</a>
+<a href="#part-iv-5" class="sub" data-parent="#part-iv"><span>5</span> Quan điểm của Vỹ</a>
+<a href="#part-v"><span>V</span> Khi máy chủ tắt</a>
+<a href="#part-v-1" class="sub" data-parent="#part-v"><span>1</span> Công cụ trên laptop</a>
+<a href="#part-v-2" class="sub" data-parent="#part-v"><span>2</span> Cần kết nối</a>
+<a href="#part-v-3" class="sub" data-parent="#part-v"><span>3</span> Chạy độc lập</a>
+<a href="#part-v-4" class="sub" data-parent="#part-v"><span>4</span> Quan điểm của Vỹ</a>
+<a href="#part-vi"><span>VI</span> Tổng kết</a>
+<a href="#part-vi-1" class="sub" data-parent="#part-vi"><span>1</span> Gia đình bảy người</a>
+<a href="#part-vi-2" class="sub" data-parent="#part-vi"><span>2</span> Đề xuất của Vỹ</a>
+<a href="#part-vi-3" class="sub" data-parent="#part-vi"><span>3</span> Điểm cần thống nhất</a>
+<a href="#part-vi-4" class="sub" data-parent="#part-vi"><span>4</span> Sang phần tài khoản</a>
+</nav>
+<div class="references"><b>Tham khảo</b>
+<a href="https://github.com/Ultron-HCMUS/project-docs/issues/5"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>Issue #5</a>
+<a href="https://github.com/Ultron-HCMUS/project-docs/pull/6"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5" r="2.3"/><circle cx="6" cy="19" r="2.3"/><circle cx="18" cy="19" r="2.3"/><path d="M6 8v8m12 0v-6q0-5-5-5h-2m3-3-3 3 3 3"/></svg>PR #6</a>
+<a href="https://github.com/Ultron-HCMUS/project-docs/blob/main/docs/meetings/issue-5/shared-assumptions/README.md#summary"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v16H6q-3 0-3-3V6q0-2 2-2ZM3 17q0-3 3-3h13M8 9h6"/></svg>9 giả định chung</a>
+<a href="https://github.com/Ultron-HCMUS/project-docs/pull/8"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v16H5zM9 9h6M9 14h6"/></svg>PR #8</a>
+</div>
+</div>
+</aside>
+<article>
+<h1><span>01.</span> Khởi tạo và thiết lập Ultron</h1>
+<p>Vỹ · <a href="https://github.com/Ultron-HCMUS/project-docs/issues/5">Issue #5</a> · <a href="https://github.com/Ultron-HCMUS/project-docs/blob/docs/issue-5-agent-authority/docs/meetings/issue-5/agenda/README.md">Đề cương PR #6</a></p>
+<blockquote>
+<p><strong>Phạm vi nghiên cứu</strong></p>
+<p>Trong phần này, mình tiếp cận Ultron dưới góc nhìn của người sử dụng, bao gồm cả người trực tiếp cài đặt hệ thống và những thành viên được mời tham gia.</p>
+<p>Mục tiêu là hình dung người dùng cần làm gì, trải qua những bước nào và Ultron cần đáp ứng những gì trong quá trình sử dụng.</p>
+<p>Các vấn đề kỹ thuật chỉ được đề cập khi chúng ảnh hưởng trực tiếp đến trải nghiệm người dùng. Việc lựa chọn kiến trúc và giải pháp triển khai cụ thể nằm ngoài phạm vi nghiên cứu của phần này.</p>
+</blockquote>
+<h2 id="part-i"><span>Phần I.</span> Khởi tạo Ultron</h2>
+<h3 id="heading-1"><span>1.</span> Bối cảnh</h3>
+<p>Trong ví dụ ban đầu của thầy, thầy cài Ultron trên máy tính bàn để cả 7 thành viên trong gia đình cùng sử dụng.</p>
+<p>Thời điểm bắt đầu dùng chung có thể khác nhau tùy người cài đặt.</p>
+<ul>
+<li><strong>Dùng một mình trước.</strong> Thầy cần một trợ lý cá nhân. Sáu tháng sau, thầy mới muốn mời cả nhà cùng dùng.</li>
+<li><strong>Dùng chung ngay từ đầu.</strong> Thầy cài Ultron để cả nhà cùng quản lý lịch và công việc.</li>
+<li><strong>Cài hộ người khác.</strong> Công ty giao cho phòng IT triển khai Ultron cho các phòng ban. Người cài có thể không sử dụng trợ lý.</li>
+</ul>
+<p>Vấn đề cần làm rõ là bước nào bắt buộc khi cài đặt và bước nào có thể để đến khi người dùng cần làm việc chung.</p>
+<h3 id="heading-2"><span>2.</span> Khi cài Ultron, người dùng đang khởi tạo gì?</h3>
+<p><strong>Thầy cài Ultron trên máy bàn</strong> để vận hành một hệ thống Ultron độc lập. Hệ thống này được gọi là một <strong><span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Bản Ultron thầy tự vận hành trên máy bàn. Một bản có thể phục vụ nhiều người và nhiều nhóm.">Instance</span></strong>.</p>
+<p><strong>Mẹ cài ứng dụng Ultron trên điện thoại</strong> để kết nối với hệ thống thầy đã thiết lập. Cả nhà vẫn dùng chung một <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Điện thoại của mẹ kết nối tới hệ thống trên máy thầy. Cài ứng dụng không tạo thêm một hệ thống mới.">Instance</span>.</p>
+<p>Các khái niệm dưới đây dựa trên <a href="https://github.com/Ultron-HCMUS/project-docs/blob/main/docs/meetings/issue-5/shared-assumptions/README.md#summary">9 giả định nghiên cứu ở PR #8</a>.</p>
+<table>
+<thead>
+<tr>
+<th scope="col">Thành phần</th>
+<th scope="col">Ý nghĩa</th>
+</tr>
+</thead>
+<tbody><tr>
+<th scope="row"><strong><span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Chẳng hạn, bản Ultron của gia đình và bản do công ty tự cài là hai hệ thống độc lập.">Instance</span></strong></th>
+<td data-field="Ý nghĩa">Một hệ thống Ultron được triển khai và vận hành độc lập.</td>
+</tr>
+<tr>
+<th scope="row"><strong><span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Ultron là trợ lý cả nhà cùng gọi. Khi trả lời, trợ lý cần biết ai đang hỏi và họ được phép dùng thông tin nào.">AI Assistant</span></strong></th>
+<td data-field="Ý nghĩa">Trợ lý AI mà người dùng tương tác, có khả năng sử dụng mô hình AI, bộ nhớ và công cụ.</td>
+</tr>
+<tr>
+<th scope="row"><strong><span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Tài khoản giúp Ultron nhận ra người đang đăng nhập. Việc người đó thuộc nhóm nào được quản lý riêng.">Account</span></strong></th>
+<td data-field="Ý nghĩa">Tài khoản dùng để xác thực người sử dụng.</td>
+</tr>
+<tr>
+<th scope="row"><strong><span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Người phụ trách vận hành bản Ultron này, chẳng hạn cấu hình mô hình AI. Quyền quản lý từng nhóm được xét riêng ở mục 5.">Instance Administrator</span></strong></th>
+<td data-field="Ý nghĩa">Người có quyền quản trị hệ thống Ultron.</td>
+</tr>
+<tr>
+<th scope="row"><strong><span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Những điều Ultron nhớ riêng về một người trong hệ thống này, chẳng hạn cách thầy thích nhận bản tóm tắt.">Personal Memory</span></strong></th>
+<td data-field="Ý nghĩa">Bộ nhớ cá nhân của từng người trong <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Phạm vi lưu hồ sơ ở đây là từng hệ thống. Dùng Ultron ở nhà và ở công ty chưa có nghĩa là hai nơi cùng biết sở thích của thầy.">Instance</span>.</td>
+</tr>
+<tr>
+<th scope="row"><strong><span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Theo giả định ở PR #8, đây là nơi một nhóm dùng chung tài liệu, công việc và lịch. Phương án C bên dưới đề xuất thêm loại dành cho cá nhân.">Workspace</span></strong></th>
+<td data-field="Ý nghĩa">Không gian làm việc của một tập thể.</td>
+</tr>
+<tr>
+<th scope="row"><strong><span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Những điều Ultron ghi nhớ để cả nhóm dùng lại, chẳng hạn lịch họp đã thống nhất.">Shared Memory</span></strong></th>
+<td data-field="Ý nghĩa">Bộ nhớ chung của một <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Bộ nhớ chung gắn với từng nhóm. Nhóm Gia đình và nhóm Đồ án có thể ở cùng một Instance mà vẫn có hai bộ nhớ chung riêng biệt.">Workspace</span>.</td>
+</tr>
+</tbody></table>
+<h3 id="heading-3"><span>3.</span> Ba phương án thiết lập ban đầu</h3>
+<p>Giả sử thầy dùng Ultron một mình trong sáu tháng đầu. Điểm khác nhau giữa ba phương án là <strong>khi nào <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Điểm cần so sánh là lúc bắt đầu đã có không gian làm việc nào chưa. Nếu có, đó là nơi dùng riêng hay dùng chung?">Workspace</span> đầu tiên xuất hiện và ai tạo ra nó</strong>.</p>
+<h4 class="option" id="heading-4"><span>Phương án A — </span>Bắt đầu từ trợ lý cá nhân</h4>
+<p>Thầy có thể dùng Ultron ngay sau khi thiết lập trợ lý. Chỉ khi muốn mời thêm người, thầy mới cần tạo <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Trong A, đây là không gian cho nhiều người. Thầy chưa cần tạo nhóm để làm các việc riêng.">Workspace</span>.</p>
+<h5>Trải nghiệm lần đầu</h5>
+<ol>
+<li>Cài đặt Ultron.</li>
+<li>Thiết lập <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Thầy dùng tài khoản để đăng nhập và để Ultron nhận ra hồ sơ của mình.">tài khoản</span> và <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Quyền thiết lập và vận hành hệ thống, ví dụ chọn mô hình AI mà Ultron sử dụng.">quyền quản trị</span>.</li>
+<li>Cấu hình <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Dịch vụ cung cấp mô hình để Ultron xử lý yêu cầu. Đây là một bước thiết lập hệ thống.">nhà cung cấp mô hình AI</span>.</li>
+<li>Kết nối các <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Các chức năng cho phép trợ lý làm việc thực tế, chẳng hạn đọc tệp hoặc gửi thư, trong giới hạn người dùng cho phép.">công cụ</span> cần thiết.</li>
+<li>Bắt đầu sử dụng.</li>
+</ol>
+<pre><code class="language-text">Máy tính của thầy
+└── <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Hệ thống trên máy bàn đã chạy. Trong phương án A, lúc này chỉ có thầy sử dụng và chưa có nhóm nào.">Ultron Instance</span>
+    │
+    ├── <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Trợ lý thầy có thể nhờ đọc tài liệu hoặc viết code ngay khi còn dùng một mình.">AI Assistant</span>
+    ├── Cấu hình hệ thống
+    │
+    ├── Người dùng
+    │   └── Thầy
+    │       ├── <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Ultron ghi nhớ sở thích của thầy theo hồ sơ cá nhân, dù thầy chưa tạo Workspace nào.">Personal Memory</span>
+    │       ├── <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Các cuộc trò chuyện riêng giữa thầy và Ultron. Lịch sử trò chuyện có thể dài hơn nhiều so với những điều trợ lý ghi nhớ.">Conversations</span>
+    │       └── <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Các kết nối thầy cấp riêng cho trợ lý, như hộp thư của thầy. Việc mời người khác sau này không tự chia sẻ các quyền đó.">Personal Tools</span>
+    │
+    └── <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Danh sách các nhóm trên hệ thống. Ở A, danh sách này đang trống vì thầy chỉ mới dùng Ultron cho việc riêng.">Workspaces</span>
+        └── Chưa có
+</code></pre>
+<p>Thầy có thể yêu cầu Ultron viết code, duyệt web, quản lý lịch trình, đọc tài liệu, đặt hàng và thực hiện những công việc cá nhân khác.</p>
+<h5>Sáu tháng sau</h5>
+<p>Thầy tạo <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Nhóm đầu tiên thầy tạo sau sáu tháng. Sáu người còn lại sẽ được mời vào nhóm này.">Workspace Gia đình</span> và mời sáu thành viên còn lại.</p>
+<pre><code class="language-text"><span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Vẫn là hệ thống thầy cài từ đầu. Thầy chỉ tạo thêm nhóm Gia đình trong hệ thống đó.">Ultron Instance</span>
+│
+├── <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Cả nhà dùng chung một trợ lý. Ultron cần phân biệt người đang hỏi để dùng đúng hồ sơ.">AI Assistant</span>
+│
+├── Người dùng
+│   ├── Thầy ─── <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Những gì Ultron nhớ về thầy từ trước khi có nhóm vẫn thuộc về thầy.">Personal Memory</span>
+│   ├── Mẹ ───── <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Những gì mẹ cho Ultron ghi nhớ về mình, chẳng hạn giờ mẹ muốn được nhắc việc.">Personal Memory</span>
+│   ├── Chị ──── <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Thông tin riêng của chị. Việc cùng tham gia nhóm Gia đình không tự cho người khác quyền đọc thông tin này.">Personal Memory</span>
+│   └── ...
+│
+└── <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Sau sáu tháng, danh sách nhóm đã có Gia đình. Thầy có thể tạo thêm nhóm khác trên cùng hệ thống.">Workspaces</span>
+    └── <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Workspace chung của thầy và sáu thành viên được mời. Công việc và lịch bên dưới thuộc về nhóm này.">Gia đình</span>
+        ├── Danh sách thành viên
+        ├── <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Những thông tin cả nhà dùng chung, chẳng hạn danh sách mua đồ đã thống nhất. Các ghi chú riêng của từng người vẫn nằm ngoài danh sách đó.">Shared Memory</span>
+        ├── Công việc chung
+        └── Lịch chung
+</code></pre>
+<details class="benefits"><summary><h5>Ưu điểm</h5></summary>
+<ul>
+<li>Người dùng cá nhân có thể sử dụng đầy đủ khả năng của Ultron.</li>
+<li>Không cần tìm hiểu khái niệm <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Ở A, khi chưa cần làm việc chung thì thầy có thể bỏ qua khái niệm nhóm.">Workspace</span> ngay từ đầu.</li>
+<li>Phù hợp với định hướng kế thừa <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Một trong hai trợ lý cá nhân nhóm dùng làm mốc tham khảo cho trải nghiệm sử dụng một mình.">OpenClaw</span> và <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Trợ lý nhóm đang khảo sát để xem có thể kế thừa những khả năng nào cho Ultron.">Hermes</span>.</li>
+<li>Người dùng có thể mở rộng nhu cầu từ cá nhân sang tập thể theo thời gian.</li>
+</ul></details>
+<details><summary><h5>Hạn chế và bài toán phát sinh</h5></summary>
+<p>Trong sáu tháng dùng riêng, thầy có thể đã cấp cho Ultron các quyền sau.</p>
+<ul>
+<li>Truy cập toàn bộ thư mục trên máy tính.</li>
+<li>Đọc và gửi Gmail cá nhân.</li>
+<li>Truy cập tài khoản mua sắm.</li>
+<li>Thực thi các câu lệnh trên máy.</li>
+</ul>
+<p>Khi thầy mời cả nhà, Ultron cần phân biệt quyền thầy đã cấp cho công việc cá nhân với quyền được dùng trong nhóm. Ví dụ, thầy đã kết nối Gmail của mình để gửi thư riêng. Việc thêm mẹ vào nhóm Gia đình không đồng nghĩa với việc mẹ được gửi thư từ <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Trong ví dụ này là tài khoản Gmail thầy đã kết nối. Tham gia nhóm Gia đình không cấp quyền gửi thư dưới tên thầy.">tài khoản của thầy</span>.</p></details>
+<h4 class="option" id="heading-5"><span>Phương án B — </span>Bắt đầu từ một <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Trong B, đây là nhóm đầu tiên mà người dùng bắt buộc phải tạo, kể cả khi chưa mời người thứ hai.">Workspace</span></h4>
+<p>Ultron yêu cầu thầy tạo <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Thầy phải tạo một nhóm có tên trước khi bắt đầu dùng trợ lý. Lúc này nhóm có thể chỉ có thầy.">Workspace</span> đầu tiên trước khi sử dụng, kể cả khi nhóm chỉ có một người.</p>
+<h5>Trải nghiệm lần đầu</h5>
+<ol>
+<li>Cài đặt Ultron.</li>
+<li>Thiết lập <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Tài khoản dùng để thiết lập hệ thống. Việc quản lý nhóm Gia đình là một vai trò riêng, dù cùng do thầy đảm nhiệm.">tài khoản quản trị</span>.</li>
+<li>Cấu hình <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Thành phần Ultron sử dụng để hiểu yêu cầu và đưa ra phản hồi hay đề xuất hành động.">mô hình AI</span>.</li>
+<li>Tạo <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Trong bước này thầy khởi tạo nhóm đầu tiên. Mời thêm thành viên là bước tiếp theo và có thể để sau.">Workspace</span> đầu tiên.</li>
+<li>Đặt tên <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Tên “Gia đình” giúp thầy nhận ra nhóm này khi có thêm nhóm nghiên cứu hoặc đồ án.">Workspace</span> là Gia đình.</li>
+<li>Mời các thành viên hoặc sử dụng một mình trước.</li>
+</ol>
+<pre><code class="language-text"><span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Toàn bộ hệ thống chạy trên máy thầy. Gia đình là một nhóm bên trong hệ thống.">Ultron Instance</span>
+│
+├── <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Trợ lý của hệ thống. Việc tạo nhóm Gia đình không đòi hỏi cài thêm một trợ lý khác.">AI Assistant</span>
+│
+├── Người dùng
+│   └── Thầy
+│       └── <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Ultron vẫn có bộ nhớ riêng về thầy. Dù chỉ có một thành viên, bộ nhớ này vẫn tách với bộ nhớ của nhóm.">Personal Memory</span>
+│
+└── <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Danh sách nhóm của Instance. Ở phương án B, thầy phải tạo sẵn ít nhất một nhóm. Ở đây là Gia đình, dù mới chỉ có thầy.">Workspaces</span>
+    └── <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Workspace đầu tiên do thầy đặt tên. Thầy có thể mời thêm sáu người vào đây sau.">Gia đình</span>
+        ├── <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Chủ của Workspace Gia đình. Thầy quản lý nhóm này. Quyền quản trị toàn bộ Instance là vai trò khác.">Owner</span>: Thầy
+        ├── <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Thầy là người duy nhất đã tham gia. Tên nhóm không có nghĩa là cả nhà đã có quyền truy cập.">Thành viên: 1</span>
+        └── <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Bộ nhớ của nhóm Gia đình đã có chỗ trong mô hình ngay từ ngày đầu. Dữ liệu riêng của thầy không tự chuyển vào đây.">Shared Memory</span>
+</code></pre>
+<details class="benefits"><summary><h5>Ưu điểm</h5></summary>
+<ul>
+<li>Thể hiện rõ mục đích sử dụng chung của sản phẩm.</li>
+<li>Thuận lợi khi tổ chức công việc và dữ liệu theo nhóm.</li>
+<li>Có thể thiết lập các chính sách của <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Nhóm có thể quy định ai được mời thành viên, xem lịch chung hoặc cập nhật công việc.">Workspace</span> ngay từ đầu.</li>
+<li>Phù hợp với doanh nghiệp hoặc nhóm dự án.</li>
+</ul></details>
+<details><summary><h5>Hạn chế và bài toán phát sinh</h5></summary>
+<p>Người dùng cá nhân phải tạo nhóm dù chưa có nhu cầu. Nếu thầy chỉ muốn nhờ Ultron viết một đoạn code cho dự án riêng, thầy vẫn phải đặt tên nhóm. Hệ thống cũng cần phân biệt đoạn code riêng của thầy với tài liệu của nhóm Gia đình.</p></details>
+<h4 class="option" id="heading-6"><span>Phương án C — </span>Tự động tạo <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Ở C, Ultron tạo sẵn cho từng người một nơi làm việc riêng. Người dùng có thể bắt đầu mà không cần tự tạo nhóm.">Personal Workspace</span></h4>
+<p>Khi thầy bắt đầu sử dụng, Ultron tự tạo <strong><span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Mục Cá nhân mà thầy thấy khi mở Ultron lần đầu, dùng để tìm lại hội thoại, tài liệu và việc của thầy.">Personal Workspace</span></strong>. Thầy mở mục Cá nhân và làm việc ngay, không phải đặt tên nhóm hay mời ai.</p>
+<pre><code class="language-text"><span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Một hệ thống có thể chứa nhiều không gian cá nhân và nhiều nhóm chung.">Ultron Instance</span>
+│
+├── <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Vẫn là cùng một trợ lý. Mở mục Cá nhân hoặc chuyển sang nhóm sẽ thay đổi phạm vi công việc đang xử lý.">AI Assistant</span>
+│
+└── Thầy
+    ├── <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Những điều Ultron ghi nhớ về thầy, chẳng hạn sở thích đọc bản tóm tắt. Đây là thông tin gắn với hồ sơ của thầy.">Personal Memory</span>
+    │
+    └── <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Nơi thầy quản lý việc riêng. Bốn mục bên dưới là những thứ thầy có thể mở lại hoặc sử dụng trong không gian này.">Personal Workspace</span>
+        ├── <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Các cuộc trò chuyện riêng của thầy, có thể tách thành nhiều phiên cho những việc khác nhau.">Conversations</span>
+        ├── <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Việc cá nhân như nhắc thầy đọc tài liệu. Việc này chưa được giao cho ai trong nhóm.">Tasks</span>
+        ├── <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Tài liệu thầy để trong mục Cá nhân. Thầy có thể chọn nội dung muốn chia sẻ sau.">Documents</span>
+        └── <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Công cụ được phép dùng cho công việc riêng, chẳng hạn đọc tệp trong thư mục mà thầy đã chọn.">Tools</span>
+</code></pre>
+<h5>Sáu tháng sau</h5>
+<p>Sáu tháng sau, thầy tạo thêm <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Không gian chung được tạo thêm sau sáu tháng. Mục Cá nhân của thầy vẫn tồn tại như trước.">Workspace Gia đình</span>. Mỗi thành viên tham gia có một <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Mỗi người có nơi làm việc riêng. Mẹ và chị không dùng chung mục Cá nhân của thầy.">Personal Workspace</span> riêng. Sau này, thầy có thể tạo thêm nhóm nghiên cứu và nhóm đồ án trên cùng <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Cả nhóm Gia đình lẫn nhóm nghiên cứu đều có thể dùng hệ thống trên máy bàn của thầy.">Instance</span>.</p>
+<pre><code class="language-text"><span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Sơ đồ này mô tả toàn bộ hệ thống, gồm cả không gian riêng của từng người và các nhóm chung.">Ultron Instance</span>
+│
+├── <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Mỗi dòng bên dưới là một không gian riêng. Sơ đồ cho thấy cả ba để giải thích cấu trúc, còn từng người chỉ thấy mục Cá nhân của mình.">Personal Workspaces</span>
+│   ├── <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Thầy vẫn giữ nơi làm việc riêng ban đầu sau khi tạo nhóm Gia đình.">Cá nhân của thầy</span>
+│   ├── <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Không gian của mẹ trong cùng Instance. Mẹ có thể lưu công việc cá nhân mà không đưa vào nhóm Gia đình.">Cá nhân của mẹ</span>
+│   └── <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Nơi chị quản lý tài liệu và cuộc trò chuyện của mình, tách khỏi những gì chị đã chia sẻ với cả nhà.">Cá nhân của chị</span>
+│
+└── <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Các không gian dành cho nhiều người. Mỗi nhóm có danh sách thành viên, quyền hạn và bộ nhớ chung riêng.">Shared Workspaces</span>
+    ├── <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Một trong các nhóm chung của thầy. Thành viên nhóm nghiên cứu không mặc nhiên tham gia nhóm này.">Gia đình</span>
+    ├── <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Một Workspace khác trên cùng Instance. Thầy có thể có vai trò khác với vai trò của mình ở nhóm Gia đình.">Nhóm nghiên cứu</span>
+    └── <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Không gian dành cho thành viên nhóm đồ án, có công việc và tài liệu riêng của nhóm.">Nhóm đồ án</span>
+</code></pre>
+<p>Sơ đồ trên cho thấy các không gian trong cả hệ thống. Còn khi thầy mở ứng dụng, thầy chỉ thấy mục Cá nhân của mình và những nhóm thầy tham gia.</p>
+<pre><code class="language-text">┌────────────────────────────────────────────┐
+│ ULTRON                                     │
+├──────────────────┬─────────────────────────┤
+│                  │                         │
+│ ● <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Dấu chấm đặc cho biết thầy đang ở không gian cá nhân của mình.">Cá nhân</span>        │  Xin chào thầy!         │
+│                  │                         │
+│ <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Trong giao diện minh họa, nhãn này chỉ liệt kê các nhóm thầy tham gia. Không gian riêng được đặt ở dòng Cá nhân phía trên.">WORKSPACES</span>       │  Hôm nay tôi có thể     │
+│                  │  giúp gì cho thầy?      │
+│ ○ <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Chọn mục này để làm việc với lịch và công việc của gia đình.">Gia đình</span>       │                         │
+│ ○ <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Chuyển sang phạm vi nhóm nghiên cứu, với quyền và dữ liệu của nhóm đó.">Nghiên cứu</span>     │                         │
+│ ○ <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Chọn mục này khi yêu cầu của thầy liên quan đến nhóm đồ án.">Đồ án</span>          │                         │
+│                  │                         │
+│ + <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Thao tác tạo thêm nhóm chung trên Instance hiện có. Mục Cá nhân đã được Ultron tạo sẵn.">Tạo Workspace</span>  │  [Nhắn cho Ultron...]   │
+└──────────────────┴─────────────────────────┘
+</code></pre>
+<details class="benefits"><summary><h5>Ưu điểm</h5></summary>
+<ul>
+<li>Trải nghiệm ban đầu đơn giản tương tự phương án A.</li>
+<li>Người dùng dễ nhận biết mình đang làm việc trong không gian nào.</li>
+<li>Có thể dùng chung cách tổ chức cuộc trò chuyện, công việc, tài liệu và công cụ cho cả cá nhân lẫn tập thể.</li>
+<li>Thuận lợi khi mở rộng thêm các <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Khi có nhóm mới, hệ thống có thể dùng lại cách tổ chức hội thoại, việc và tài liệu.">Workspace</span>.</li>
+</ul></details>
+<details><summary><h5>Hạn chế và bài toán phát sinh</h5></summary>
+<p>Phương án C mở rộng định nghĩa <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Trong PR #8, từ này chỉ không gian của tập thể. Phương án C đề xuất mở rộng để bao gồm cả không gian riêng.">Workspace</span> ở PR #8. Ngoài không gian chung của một tập thể, mỗi người có thêm một không gian riêng.</p>
+<ul>
+<li><strong><span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Nơi thầy chủ động tìm và mở các tài liệu, công việc hoặc hội thoại riêng.">Personal Workspace</span></strong> là nơi thầy mở lại tài liệu, lịch và các cuộc trò chuyện cá nhân.</li>
+<li><strong><span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Thông tin về thầy mà Ultron có thể dùng lại khi được phép, ví dụ cách thầy muốn nhận kết quả.">Personal Memory</span></strong> là những gì Ultron nhớ về thầy, chẳng hạn thầy thích bản tóm tắt có gạch đầu dòng.</li>
+</ul>
+<p>Khi phối hợp công việc, Ultron cần tôn trọng phạm vi chia sẻ mà mỗi người đã cho phép. Ví dụ, thầy đồng ý cho nhóm nghiên cứu dùng thông tin thầy bận chiều thứ Sáu để tìm giờ họp. Lý do thầy bận vẫn là thông tin riêng.</p></details>
+<h3 id="heading-7"><span>4.</span> So sánh ba phương án</h3>
+<p>Với A và C, thầy đều có thể dùng Ultron ngay. Điểm khác nhau nằm ở cách tổ chức công việc. Với A, tài liệu riêng gắn với hồ sơ người dùng. Với C, tài liệu nằm trong một <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Ở C, một không gian dành riêng cho thầy được tạo tự động. Với A, nội dung cá nhân gắn trực tiếp với hồ sơ.">Workspace</span> mà Ultron tạo riêng cho thầy.</p>
+<table>
+<thead>
+<tr>
+<th scope="col">Tiêu chí</th>
+<th scope="col">A. Cá nhân trước</th>
+<th scope="col">B. <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Ở B, ngay khi dùng lần đầu thầy phải tạo một nhóm, dù chưa cần mời người nào.">Workspace</span> trước</th>
+<th scope="col">C. <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Ở C, mục Cá nhân có sẵn khi thầy bắt đầu dùng. Không cần tự tạo nhóm như B.">Personal Workspace</span></th>
+</tr>
+</thead>
+<tbody><tr>
+<th scope="row">Sử dụng cá nhân ngay</th>
+<td data-field="A. Cá nhân trước">Có</td>
+<td data-field="B. Workspace trước">Sau khi tạo nhóm</td>
+<td data-field="C. Personal Workspace">Có</td>
+</tr>
+<tr>
+<th scope="row"><span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Tiêu chí này xét hệ thống có cần một không gian làm việc ngay từ đầu hay không. Ở C, hệ thống tự tạo thay người dùng.">Workspace</span> bắt buộc</th>
+<td data-field="A. Cá nhân trước">Không</td>
+<td data-field="B. Workspace trước">Có</td>
+<td data-field="C. Personal Workspace">Có, tự động tạo</td>
+</tr>
+<tr>
+<th scope="row">Thao tác thiết lập ban đầu</th>
+<td data-field="A. Cá nhân trước">Ít</td>
+<td data-field="B. Workspace trước">Nhiều hơn</td>
+<td data-field="C. Personal Workspace">Ít</td>
+</tr>
+<tr>
+<th scope="row">Công việc cá nhân</th>
+<td data-field="A. Cá nhân trước">Thuộc người dùng</td>
+<td data-field="B. Workspace trước">Cần xác định phạm vi</td>
+<td data-field="C. Personal Workspace">Thuộc <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Mọi việc thầy giữ riêng được tổ chức trong mục Cá nhân, cùng các cuộc trò chuyện và tài liệu của thầy.">Personal Workspace</span></td>
+</tr>
+<tr>
+<th scope="row">Tổ chức dữ liệu</th>
+<td data-field="A. Cá nhân trước">Hai phạm vi riêng</td>
+<td data-field="B. Workspace trước">Ưu tiên <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Ở B, nhóm được tạo trước khi dùng. Cách quản lý việc thuần túy cá nhân vẫn cần làm rõ.">Workspace</span></td>
+<td data-field="C. Personal Workspace">Có thể dùng chung mô hình</td>
+</tr>
+<tr>
+<th scope="row">Khả năng kế thừa thiết kế <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Trợ lý phục vụ một người, như khi thầy nhờ Ultron đọc tài liệu trước khi có ý định mời cả nhà.">Personal Assistant</span></th>
+<td data-field="A. Cá nhân trước">Thuận lợi</td>
+<td data-field="B. Workspace trước">Cần điều chỉnh</td>
+<td data-field="C. Personal Workspace">Cần đánh giá</td>
+</tr>
+<tr>
+<th scope="row">Bài toán nổi bật</th>
+<td data-field="A. Cá nhân trước">Phân tách quyền cá nhân và tập thể</td>
+<td data-field="B. Workspace trước">Trải nghiệm sử dụng độc lập</td>
+<td data-field="C. Personal Workspace">Phân biệt và kết hợp các không gian</td>
+</tr>
+<tr>
+<th scope="row">Mức độ phù hợp với giả định PR #8</th>
+<td data-field="A. Cá nhân trước">Cao</td>
+<td data-field="B. Workspace trước">Cao</td>
+<td data-field="C. Personal Workspace">Cần mở rộng định nghĩa <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Để chấp nhận C, nhóm cần công nhận cả không gian riêng lẫn không gian chung trong định nghĩa này.">Workspace</span></td>
+</tr>
+</tbody></table>
+<h3 id="heading-8"><span>5.</span> Người cài đặt Ultron có mặc định là người sử dụng không?</h3>
+<p>Dù chọn A, B hay C, nhóm vẫn cần phân biệt người vận hành hệ thống, người sử dụng trợ lý và người quản lý <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Người quản lý một nhóm quyết định thành viên và quyền trong nhóm đó. Họ có thể không phải người vận hành Instance.">Workspace</span>.</p>
+<h4 id="heading-9">Hướng 1 — Người cài đặt đồng thời là người sử dụng</h4>
+<pre><code class="language-text">Thầy
+├── <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Thầy vận hành hệ thống, thiết lập mô hình AI và các tài nguyên dùng cho Instance.">Instance Administrator</span>
+├── <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Thầy cũng là người trực tiếp trò chuyện với Ultron để xử lý công việc của mình.">Ultron User</span>
+└── <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Thầy có thêm vai trò chủ nhóm Gia đình, phụ trách những thành viên và công việc của nhóm.">Workspace Owner</span>
+</code></pre>
+<p>Cách này thuận tiện cho cá nhân, gia đình và nhóm sinh viên. Nếu có người cài hộ, nhóm cần bàn giao quyền quản lý <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Nếu IT tạo nhóm hộ, quyền quản lý nhóm cần được bàn giao cho người phụ trách nhóm.">Workspace</span> cho đúng người.</p>
+<h4 id="heading-10">Hướng 2 — Tách biệt người quản trị và người sử dụng</h4>
+<pre><code class="language-text"><span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Bản Ultron chung của công ty. Các phòng ban dùng chung hệ thống nhưng có Workspace riêng.">Ultron Instance</span>
+│
+├── <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Cùng vai trò với Instance Administrator. Trong ví dụ này IT vận hành hệ thống mà không cần tham gia nhóm của phòng ban.">System Administrator</span>
+│   └── Nhân viên IT
+│
+├── <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Nhóm dành cho phòng Marketing. Trưởng phòng có thể quản lý thành viên của nhóm mà không cần quản trị máy chủ.">Workspace Marketing</span>
+│   └── Trưởng phòng Marketing
+│
+└── <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Không gian riêng của phòng Nhân sự. Dữ liệu nhóm không tự chia sẻ sang phòng Marketing.">Workspace Nhân sự</span>
+    └── Trưởng phòng Nhân sự
+</code></pre>
+<p>Ở công ty, trưởng từng phòng quản lý thành viên và công việc của phòng mình.</p>
+<p>Nhân viên IT có thể cấu hình mô hình AI, quản lý tài nguyên và vận hành hệ thống mà không cần tham gia <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Nhân viên IT có thể cấu hình hệ thống mà không cần có tên trong danh sách thành viên của phòng ban.">Workspace</span> của phòng ban.</p>
+<table>
+<thead>
+<tr>
+<th scope="col">Tiêu chí</th>
+<th scope="col">Gộp vai trò</th>
+<th scope="col">Tách vai trò</th>
+</tr>
+</thead>
+<tbody><tr>
+<th scope="row">Thiết lập ban đầu</th>
+<td data-field="Gộp vai trò">Người cài có thể bắt đầu dùng ngay.</td>
+<td data-field="Tách vai trò">Cần chỉ định người quản lý nhóm nếu người khác cài hộ.</td>
+</tr>
+<tr>
+<th scope="row">Gia đình</th>
+<td data-field="Gộp vai trò">Thuận tiện khi thầy tự cài và quản lý nhóm.</td>
+<td data-field="Tách vai trò">Thầy vẫn có thể đảm nhiệm cả ba vai trò.</td>
+</tr>
+<tr>
+<th scope="row">Doanh nghiệp</th>
+<td data-field="Gộp vai trò">IT cần bàn giao nhóm sau khi cài đặt.</td>
+<td data-field="Tách vai trò">IT vận hành hệ thống, trưởng phòng quản lý nhóm.</td>
+</tr>
+<tr>
+<th scope="row">Thay người quản trị</th>
+<td data-field="Gộp vai trò">Cần rà lại cả quyền trong nhóm.</td>
+<td data-field="Tách vai trò">Có thể thay quản trị viên mà vẫn giữ nguyên trưởng nhóm.</td>
+</tr>
+</tbody></table>
+<h3 id="heading-11"><span>6.</span> Quan điểm của Vỹ</h3>
+<p><strong>Mình chọn phương án C.</strong> Người dùng có thể bắt đầu ngay, kể cả khi họ chỉ muốn sử dụng Ultron một mình. Khi cần cộng tác, họ tạo thêm <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Không gian mới để nhiều người cộng tác. Thầy vẫn giữ nguyên mục Cá nhân sau khi tạo nhóm.">Workspace chung</span> và vẫn giữ nguyên không gian cá nhân.</p>
+<p>Phương án A cũng đáp ứng được trải nghiệm này. Mình nghiêng về C vì khi phát triển thêm tính năng như quản lý công việc, nhóm có thể dùng lại cách tổ chức danh sách việc cho cả cá nhân và tập thể. Mức độ dùng lại được đến đâu vẫn cần kiểm chứng.</p>
+<p>Mình bỏ B vì người dùng phải tạo nhóm ngay cả khi chưa có nhu cầu cộng tác.</p>
+<p><strong>Về <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Quyền vận hành hệ thống. Một người có thể kiêm quyền quản lý nhóm, nhưng đây là hai phạm vi khác nhau.">quản trị</span>, mình chọn hướng 2.</strong> Mỗi vai trò có quyền riêng. Một người có thể kiêm nhiều vai trò.</p>
+<table>
+<thead>
+<tr>
+<th scope="col">Tình huống</th>
+<th scope="col">Cách thiết lập mình đề xuất</th>
+</tr>
+</thead>
+<tbody><tr>
+<th scope="row">Thầy dùng một mình trước</th>
+<td data-field="Cách thiết lập mình đề xuất">Thầy thiết lập <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Hệ thống do thầy thiết lập và duy trì trước khi mời người khác.">Instance</span>, bắt đầu dùng trong mục Cá nhân. Sáu tháng sau, thầy tạo nhóm Gia đình. Mục Cá nhân vẫn riêng tư.</td>
+</tr>
+<tr>
+<th scope="row">Cả nhà dùng ngay</th>
+<td data-field="Cách thiết lập mình đề xuất">Thầy tạo nhóm Gia đình ngay sau khi thiết lập. Sáu người còn lại kết nối tới cùng <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Các thành viên kết nối tới cùng một hệ thống, mỗi người vẫn có hồ sơ cá nhân riêng.">Instance</span>. Mỗi người có mục Cá nhân của mình.</td>
+</tr>
+<tr>
+<th scope="row">IT cài cho công ty</th>
+<td data-field="Cách thiết lập mình đề xuất">IT thiết lập <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Phòng IT chuẩn bị một hệ thống cho công ty. Từng phòng ban tạo nhóm trên hệ thống đó.">Instance</span> và bàn giao quyền tạo nhóm cho người phụ trách. Nhân viên IT không cần tham gia các <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Không gian làm việc của phòng ban. IT không cần tham gia chỉ vì họ cài đặt Ultron.">Workspace</span> đó.</td>
+</tr>
+</tbody></table>
+<p>Đây là đề xuất cá nhân của mình để nhóm xem xét.</p>
+<h2 id="part-ii"><span>Phần II.</span> Từ sử dụng cá nhân đến sử dụng chung</h2>
+<h3 id="part-ii-1"><span>1.</span> Sáu tháng sau, thầy muốn mời cả nhà</h3>
+<p>Giả sử mình đi tiếp với phương án C ở phần I. Thầy đã dùng Ultron được sáu tháng. Trong mục Cá nhân có thư đang viết dở, tài liệu nghiên cứu, lịch hẹn và danh sách đồ cần mua.</p>
+<p>Trước đây, mỗi lần có ai nhắn “nhà hết sữa rồi”, thầy lại tự thêm sữa vào danh sách. Bây giờ thầy muốn cả nhà cùng cập nhật. Ai mua xong món nào thì đánh dấu món đó để người sau khỏi mua trùng.</p>
+<p>Danh sách đã có sẵn trong mục Cá nhân, bên cạnh nhiều tài liệu riêng. Thầy muốn cho cả nhà cùng sửa danh sách đó mà vẫn giữ kín phần còn lại.</p>
+<p><strong>Việc đầu tiên cần phân biệt là mời một người vào nhóm và chia sẻ một nội dung đã có.</strong> Trong ví dụ này, thầy muốn sáu người cùng dùng một danh sách. Những tài liệu nằm cạnh danh sách đó vẫn là việc riêng của thầy.</p>
+<h3 id="part-ii-2"><span>2.</span> Ba cách đưa công việc đang làm riêng sang làm chung</h3>
+<h4>Cách 1 — Chuyển cả không gian cá nhân thành nhóm</h4>
+<p>Thầy đổi tên mục Cá nhân thành Gia đình rồi mời mọi người vào. Danh sách mua sắm đã ở đó nên thầy có thể dùng tiếp.</p>
+<p>Cách này có vẻ tiện nếu trước giờ thầy chỉ dùng Ultron để ghi việc nhà. Nhưng sau sáu tháng, thầy còn có thư nháp, tài liệu nghiên cứu và những cuộc trò chuyện riêng.</p>
+<p>Nếu mọi người được xem nội dung cũ, thầy phải rà lại từng mục trước khi mời. Nếu mặc định giấu tất cả nội dung cũ, thầy vẫn phải chọn lại danh sách cần chia sẻ. Lúc đó, việc chuyển cả không gian thành nhóm còn gây thêm một thắc mắc là từ nay thầy sẽ lưu việc riêng ở đâu.</p>
+<h4>Cách 2 — Giữ mục Cá nhân và tạo nhóm Gia đình</h4>
+<p>Thầy tạo một <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Không gian mới nơi cả bảy người cùng cập nhật công việc. Khi tạo nhóm, Ultron chưa đưa dữ liệu cũ của thầy vào đó.">Shared Workspace</span> tên Gia đình. Khi mở danh sách mua sắm cũ, thầy chọn đưa danh sách này sang nhóm.</p>
+<p>Trước khi xác nhận, thầy cần nhìn thấy ba thông tin.</p>
+<table>
+<thead>
+<tr>
+<th scope="col">Nội dung</th>
+<th scope="col">Điều thầy cần kiểm tra</th>
+</tr>
+</thead>
+<tbody><tr>
+<th scope="row">Chia sẻ mục nào</th>
+<td data-field="Điều thầy cần kiểm tra">Danh sách mua sắm.</td>
+</tr>
+<tr>
+<th scope="row">Chia sẻ với ai</th>
+<td data-field="Điều thầy cần kiểm tra">Các thành viên của nhóm Gia đình.</td>
+</tr>
+<tr>
+<th scope="row">Mọi người được làm gì</th>
+<td data-field="Điều thầy cần kiểm tra">Xem, thêm món và đánh dấu món đã mua.</td>
+</tr>
+</tbody></table>
+<pre><code class="language-text">Một <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Thầy chỉ tạo thêm nhóm trên hệ thống đang chạy. Gia đình không cần cài một hệ thống thứ hai.">Ultron Instance</span> trên máy bàn
+├── <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Thư nháp và tài liệu nghiên cứu vẫn ở mục riêng sau khi thầy mời cả nhà.">Cá nhân của thầy</span>
+│   ├── Thư nháp
+│   ├── Tài liệu nghiên cứu
+│   └── Lịch hẹn riêng
+└── <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Cả nhà chỉ cùng làm việc trên nội dung đã được đưa vào nhóm.">Nhóm Gia đình</span>
+    ├── 7 thành viên
+    └── Danh sách mua sắm
+</code></pre>
+<p>Sau đó, mẹ đánh dấu đã mua sữa. Khi chị mở danh sách của nhóm, chị thấy món này đã được mua. <strong>Cả nhà cần cùng cập nhật một danh sách.</strong> Nếu mỗi người nhận một bản sao độc lập, vấn đề mua trùng vẫn còn.</p>
+<p>Thầy mất thêm bước chọn nội dung, nhưng có thể kiểm tra chính xác thứ mình sắp chia sẻ. Những kết nối cá nhân như Gmail của thầy cũng không tự trở thành công cụ chung của gia đình.</p>
+<h4>Cách 3 — Chia sẻ một dự án</h4>
+<p>Với một danh sách, cách 2 khá đơn giản. Bây giờ thay danh sách mua sắm bằng một dự án phần mềm mà mình đã làm riêng ba tháng. Mình muốn mời Quân vào làm tiếp.</p>
+<p>Trong ba tháng đó, mình đã có nhiều cuộc trò chuyện, ghi lại quyết định thiết kế, lưu tài liệu và thử vài hướng rồi bỏ. Nếu phải chọn từng tệp, mình dễ bỏ sót lý do đằng sau một quyết định mà Quân cần biết.</p>
+<p>Nếu Ultron có khái niệm <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Một dự án gom các nội dung phục vụ cùng một công việc. Việc Ultron có hỗ trợ Project riêng hay không vẫn cần nhóm xem xét.">Project</span>, mình có thể chọn cả dự án rồi kiểm tra phạm vi chia sẻ trước khi đưa sang nhóm.</p>
+<table>
+<thead>
+<tr>
+<th scope="col">Trong dự án của Vỹ</th>
+<th scope="col">Khi Quân tham gia</th>
+</tr>
+</thead>
+<tbody><tr>
+<th scope="row">Tài liệu mô tả chức năng</th>
+<td data-field="Khi Quân tham gia">Quân cần đọc để tiếp tục công việc.</td>
+</tr>
+<tr>
+<th scope="row">Quyết định đã chọn và lý do</th>
+<td data-field="Khi Quân tham gia">Quân cần biết để tránh thử lại những hướng đã loại.</td>
+</tr>
+<tr>
+<th scope="row">Ghi chú nháp và hội thoại riêng</th>
+<td data-field="Khi Quân tham gia">Mình cần xem lại trước khi chia sẻ.</td>
+</tr>
+<tr>
+<th scope="row">Những gì Ultron ghi nhớ về dự án</th>
+<td data-field="Khi Quân tham gia">Cần phân biệt kiến thức dùng chung với thông tin cá nhân xuất hiện trong lúc làm việc.</td>
+</tr>
+</tbody></table>
+<p>Cách này tiện hơn khi có nhiều nội dung liên quan. Đổi lại, nhóm phải làm rõ một dự án bao gồm những gì và người chia sẻ có thể xem trước những gì người nhận sẽ thấy.</p>
+<h3 id="part-ii-3"><span>3.</span> Quan điểm của Vỹ</h3>
+<p>Mình không chọn cách 1 vì thầy sẽ phải kiểm tra lại cả không gian riêng mỗi khi muốn bắt đầu cộng tác.</p>
+<p>Mình chọn <strong>cách 2</strong>. Mục <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Không gian làm việc riêng được Ultron tạo sẵn theo phương án C. Trong đề xuất của Vỹ, người khác không thể trở thành thành viên của mục này.">Personal Workspace</span> luôn dành cho một người. Khi cần cộng tác, mình tạo hoặc tham gia một nhóm rồi chọn nội dung muốn chia sẻ.</p>
+<p>Mình vẫn muốn giữ <strong>cách 3</strong> để nghiên cứu sau. Hai cách này có thể đi cùng nhau. Cách 2 xác định nơi mọi người làm việc chung. Cách 3 cho phép chọn cả một dự án thay vì chọn từng tài liệu.</p>
+<p>Đến đây, thầy đã biết mình muốn chia sẻ gì và với ai. Phần còn lại là làm thế nào để sáu người kia mở được danh sách trên thiết bị của họ.</p>
+<h2 id="part-iii"><span>Phần III.</span> Các thành viên khác sử dụng Ultron bằng cách nào?</h2>
+<h3 id="part-iii-1"><span>1.</span> Từ phía người nhận lời mời</h3>
+<p>Mẹ đang ở siêu thị, chỉ có điện thoại bên mình. Thầy vừa tạo nhóm Gia đình và gửi lời mời. Mẹ muốn mở danh sách để biết còn thiếu món gì.</p>
+<p>Thầy đã cài Ultron trên máy bàn ở nhà. <strong>Mẹ có cần cài Ultron trên điện thoại nữa không?</strong></p>
+<p>Câu trả lời phụ thuộc vào cách gia đình kết nối với Ultron. <a href="https://github.com/Ultron-HCMUS/project-docs/issues/3#issuecomment-8143624335">Biên bản buổi họp ở Issue #3</a> ghi nhận hai hình thức triển khai. Mình sẽ đi qua cùng một việc ở cả hai hình thức, từ lúc thầy thiết lập cho tới khi mẹ đánh dấu đã mua sữa.</p>
+<h3 id="part-iii-2"><span>2.</span> Hình thức 1 — Máy chủ chạy Ultron, thành viên dùng Web hoặc Telegram</h3>
+<p>Thầy chọn một máy để chạy Ultron và đặt các công cụ trên máy đó. Mỗi thành viên sử dụng trình duyệt hoặc nhắn cho Ultron qua Telegram.</p>
+<pre><code class="language-text">Máy bàn của thầy
+└── <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Hệ thống tiếp nhận yêu cầu của cả nhà. Với hình thức 1, các công cụ phục vụ yêu cầu chạy trên máy chủ.">Ultron Instance</span>
+    ├── Trợ lý, bộ nhớ và công cụ
+    ├── Web ────────── Trình duyệt của chị
+    └── <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Kênh chuyển yêu cầu của mẹ tới Ultron. Mẹ có thể nhắn riêng với bot mà không cần lập nhóm chat gia đình.">Bot Telegram</span> ─ Điện thoại của mẹ
+</code></pre>
+<h4>Thầy cần làm gì?</h4>
+<ol>
+<li>Chọn máy chạy Ultron và thiết lập quyền quản trị.</li>
+<li>Cấu hình mô hình AI và những công cụ gia đình cần dùng.</li>
+<li>Nếu dùng Web, thiết lập địa chỉ mà người nhà truy cập được. Nếu dùng Telegram, kết nối bot với Ultron.</li>
+<li>Tạo nhóm Gia đình, đưa danh sách mua sắm vào nhóm và gửi lời mời.</li>
+</ol>
+<p>Chi tiết “mẹ đang ở siêu thị” có ảnh hưởng tới cách thiết lập. Nếu địa chỉ Web chỉ mở được khi dùng Wi-Fi ở nhà thì mẹ chưa thể xem danh sách bằng mạng di động. Thầy cần tính đến việc truy cập từ bên ngoài ngay khi chọn cách cho cả nhà kết nối.</p>
+<h4>Mẹ cần làm gì?</h4>
+<table>
+<thead>
+<tr>
+<th scope="col">Bước</th>
+<th scope="col">Qua Web</th>
+<th scope="col">Qua Telegram</th>
+</tr>
+</thead>
+<tbody><tr>
+<th scope="row">Nhận lời mời</th>
+<td data-field="Qua Web">Mở đường dẫn bằng trình duyệt.</td>
+<td data-field="Qua Telegram">Mở cuộc trò chuyện với bot của Ultron.</td>
+</tr>
+<tr>
+<th scope="row">Xác nhận danh tính</th>
+<td data-field="Qua Web">Đăng nhập hoặc tạo tài khoản theo lời mời.</td>
+<td data-field="Qua Telegram">Liên kết danh tính Telegram với hồ sơ của mẹ trên Ultron.</td>
+</tr>
+<tr>
+<th scope="row">Tham gia</th>
+<td data-field="Qua Web">Kiểm tra đúng nhóm Gia đình rồi nhận lời mời.</td>
+<td data-field="Qua Telegram">Xác nhận lời mời vào nhóm Gia đình qua bot.</td>
+</tr>
+<tr>
+<th scope="row">Sử dụng</th>
+<td data-field="Qua Web">Mở danh sách và đánh dấu đã mua sữa.</td>
+<td data-field="Qua Telegram">Nhắn “Mẹ mua sữa rồi” để Ultron cập nhật đúng danh sách.</td>
+</tr>
+</tbody></table>
+<p>Hai cột trên minh họa trải nghiệm có thể thiết kế. Cách đăng nhập cụ thể vẫn còn mở. Việc mẹ dùng Telegram cũng chưa đồng nghĩa cả nhà phải trò chuyện trong một nhóm chat chung.</p>
+<details class="benefits"><summary><h4>Ưu điểm</h4></summary>
+<ul>
+<li>Mẹ có thể dùng trình duyệt có sẵn hoặc Telegram nếu mẹ đã quen dùng.</li>
+<li>Thầy thiết lập các công cụ trên máy chủ một lần.</li>
+<li>Với Web, nhóm có thể tự thiết kế màn hình hiển thị nhóm, danh sách và công việc.</li>
+</ul></details>
+<details><summary><h4>Hạn chế và bài toán phát sinh</h4></summary>
+<ul>
+<li>Người triển khai phải bảo đảm thành viên có thể kết nối từ nơi họ cần dùng.</li>
+<li>Trên Telegram, nhóm cần tìm cách để người dùng biết mình đang cập nhật danh sách của nhóm nào.</li>
+<li>Công cụ ở máy chủ chỉ thao tác được với những tài nguyên mà máy chủ có quyền truy cập. Một tệp chỉ nằm trên laptop của chị chưa tự xuất hiện trên máy thầy.</li>
+</ul></details>
+<h3 id="part-iii-3"><span>3.</span> Hình thức 2 — Thành viên cài ứng dụng Ultron</h3>
+<p>Thầy vẫn vận hành một hệ thống chung. Điểm khác là trên mỗi thiết bị, thành viên cài ứng dụng Ultron và kết nối tới hệ thống đó.</p>
+<pre><code class="language-text">Máy bàn hoặc <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Máy chủ ảo có thể thuê để chạy Ultron khi gia đình không muốn duy trì máy bàn ở nhà suốt ngày.">VPS</span>
+└── <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Phần mềm trên máy chủ tiếp nhận yêu cầu từ ứng dụng và quản lý dữ liệu của hệ thống.">Ultron Backend</span>
+    ├── Ứng dụng trên laptop của thầy
+    ├── Ứng dụng trên điện thoại của mẹ
+    └── Ứng dụng trên laptop của chị
+</code></pre>
+<h4>Thầy cần làm gì?</h4>
+<ol>
+<li>Chọn máy chạy <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Trong ví dụ này, thầy thiết lập phần máy chủ một lần để các ứng dụng của gia đình cùng kết nối.">Backend</span>, thiết lập quyền quản trị và cấu hình mô hình AI.</li>
+<li>Chuẩn bị địa chỉ để các ứng dụng kết nối đúng hệ thống.</li>
+<li>Tạo nhóm Gia đình và gửi lời mời. Một cách có thể làm là đưa thông tin kết nối vào đường dẫn hoặc <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Ứng dụng có thể quét mã để tìm đúng máy chủ của thầy. Việc truy cập còn phụ thuộc vào xác thực và lời mời.">mã QR</span> để người nhà không phải tự nhập địa chỉ máy chủ.</li>
+</ol>
+<h4>Mẹ cần làm gì?</h4>
+<ol>
+<li>Mở lời mời và cài ứng dụng Ultron nếu chưa có.</li>
+<li>Mở lại đường dẫn trong ứng dụng hoặc quét <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Cách điền địa chỉ của hệ thống mà không cần gõ trên điện thoại.">mã QR</span> để kết nối tới <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Hệ thống của gia đình mà thầy vận hành. Kết nối tới hệ thống và đồng ý tham gia nhóm là hai bước khác nhau.">Instance</span> của thầy.</li>
+<li>Xác nhận danh tính và kiểm tra đúng nhóm Gia đình.</li>
+<li>Nhận lời mời, mở danh sách và đánh dấu đã mua sữa.</li>
+</ol>
+<p>Nếu sau này mẹ đổi điện thoại, mẹ cần kết nối lại với hệ thống của thầy. Việc đổi điện thoại không tạo thêm một nhóm Gia đình mới.</p>
+<details class="benefits"><summary><h4>Ưu điểm</h4></summary>
+<ul>
+<li>Nhóm có thể thiết kế giao diện riêng cho điện thoại và máy tính.</li>
+<li>Ứng dụng có thể tích hợp thông báo, lịch hoặc tệp trên thiết bị khi người dùng cấp quyền.</li>
+<li>Có thể phát triển thêm khả năng thực hiện công việc trực tiếp trên thiết bị cá nhân.</li>
+</ul></details>
+<details><summary><h4>Hạn chế và bài toán phát sinh</h4></summary>
+<ul>
+<li>Người dùng phải cài ứng dụng trước khi làm được việc đầu tiên.</li>
+<li>Nhóm cần hỗ trợ các hệ điều hành đã chọn và duy trì khả năng kết nối khi ứng dụng hoặc máy chủ được cập nhật.</li>
+<li>Cài ứng dụng chưa đủ để Ultron đọc tệp hay chạy lệnh. Thiết bị còn cần có công cụ phù hợp và người dùng phải cho phép.</li>
+</ul></details>
+<h3 id="part-iii-4"><span>4.</span> So sánh từ góc nhìn người sử dụng</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">Tiêu chí</th>
+<th scope="col">Web</th>
+<th scope="col">Telegram</th>
+<th scope="col">Ứng dụng Ultron</th>
+</tr>
+</thead>
+<tbody><tr>
+<th scope="row">Lần đầu sử dụng</th>
+<td data-field="Web">Mở đường dẫn.</td>
+<td data-field="Telegram">Mở bot và liên kết danh tính.</td>
+<td data-field="Ứng dụng Ultron">Cài ứng dụng và kết nối máy chủ.</td>
+</tr>
+<tr>
+<th scope="row">Xem danh sách mua sắm</th>
+<td data-field="Web">Xem trực tiếp trên trang.</td>
+<td data-field="Telegram">Hỏi qua tin nhắn hoặc dùng nút do bot cung cấp.</td>
+<td data-field="Ứng dụng Ultron">Mở danh sách trong ứng dụng.</td>
+</tr>
+<tr>
+<th scope="row">Chuyển giữa các nhóm</th>
+<td data-field="Web">Có thể thiết kế bộ chọn nhóm.</td>
+<td data-field="Telegram">Cần cho người dùng biết cuộc trò chuyện đang gắn với nhóm nào.</td>
+<td data-field="Ứng dụng Ultron">Có thể hiển thị nhóm đang chọn ngay trên màn hình.</td>
+</tr>
+<tr>
+<th scope="row">Thao tác trên thiết bị</th>
+<td data-field="Web">Phụ thuộc chức năng trình duyệt và quyền người dùng cấp.</td>
+<td data-field="Telegram">Nhắn tin cho bot chưa cấp quyền vào máy cá nhân.</td>
+<td data-field="Ứng dụng Ultron">Có thể hỗ trợ qua công cụ cài trên thiết bị.</td>
+</tr>
+<tr>
+<th scope="row">Việc cần duy trì</th>
+<td data-field="Web">Trang Web và máy chủ.</td>
+<td data-field="Telegram">Kết nối giữa bot và Ultron.</td>
+<td data-field="Ứng dụng Ultron">Máy chủ và các phiên bản ứng dụng.</td>
+</tr>
+</tbody></table>
+<h3 id="part-iii-5"><span>5.</span> Quan điểm của Vỹ</h3>
+<p>Mình muốn <strong>cho phép nhiều cách truy cập cùng một <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Trình duyệt, bot Telegram và ứng dụng đều truy cập một hệ thống. Nhờ vậy cả nhà có thể cập nhật cùng một danh sách.">Instance</span></strong>. Mẹ có thể dùng Telegram, chị dùng Web, còn thầy cài ứng dụng trên laptop. Cả ba vẫn xem cùng danh sách của nhóm Gia đình.</p>
+<p>Với việc mua sắm, mình chưa thấy lý do buộc cả nhà cài thêm ứng dụng. Nhưng giả sử chị muốn Ultron sửa trực tiếp một tệp chỉ nằm trên laptop của chị. Đến đây, việc chọn giao diện vẫn chưa cho biết Ultron có làm được hay không.</p>
+<p>Mình thử đặt vấn đề tương tự với dự án phần mềm của nhóm mình.</p>
+<h2 id="part-iv"><span>Phần IV.</span> Ultron thực hiện công việc trên máy nào?</h2>
+<h3 id="part-iv-1"><span>1.</span> Ultron ở máy Quân, còn mã nguồn ở laptop của Vỹ</h3>
+<p>Quân cài Ultron trên máy của Quân và mời mình vào nhóm đồ án. Mình cài ứng dụng trên laptop, kết nối tới hệ thống của Quân rồi nhắn cho Ultron.</p>
+<blockquote>
+<p>Sửa lỗi đăng nhập trong dự án mình đang mở, sau đó chạy kiểm thử giúp mình.</p>
+</blockquote>
+<p>Dự án có một số thay đổi mình vừa viết, chưa đẩy lên GitHub. Bản mới nhất chỉ nằm trên laptop của mình.</p>
+<pre><code class="language-text">Máy Quân
+└── <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Quân vận hành hệ thống chung. Hệ thống có thể nhận yêu cầu dù chưa có quyền đọc thư mục trên laptop Vỹ.">Ultron Instance</span>
+    └── Công cụ trên máy chủ
+
+Laptop Vỹ
+├── Ứng dụng Ultron
+├── Mã nguồn vừa sửa
+└── Môi trường kiểm thử
+</code></pre>
+<p>Nếu Ultron tải code từ GitHub về máy Quân và chạy kiểm thử thành công, kết quả đó chỉ cho biết bản trên GitHub đã qua kiểm thử. Mình vẫn chưa biết đoạn code vừa sửa có hoạt động hay không. Mở lại dự án trên laptop, mình cũng chưa thấy bản sửa của Ultron.</p>
+<p>Đây là lý do mình tách hai việc.</p>
+<ul>
+<li><strong>Nơi mình gửi yêu cầu</strong> là ứng dụng Ultron trên laptop.</li>
+<li><strong>Nơi công cụ cần làm việc</strong> là thư mục chứa bản mã nguồn hiện tại của mình, cùng môi trường kiểm thử trên laptop đó.</li>
+</ul>
+<h3 id="part-iv-2"><span>2.</span> <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Ứng dụng lập trình chạy trong terminal. Ví dụ này xét phiên làm việc trên laptop của người dùng.">Codex CLI</span> và <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Trợ lý lập trình của Anthropic. Ví dụ chỉ xét môi trường thực thi cục bộ.">Claude Code</span> xử lý việc này thế nào?</h3>
+<p>Khi dùng một trợ lý lập trình trên laptop, mình có thể chọn mô hình AI chạy trên máy chủ của nhà cung cấp. Dù vậy, mình vẫn thấy tệp trên máy mình thay đổi và có thể theo dõi kết quả kiểm thử ngay tại đó.</p>
+<p>Để hiểu vì sao, mình xem trường hợp <strong><span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Trong trường hợp này, Codex có thể thao tác trên dự án ở máy của Vỹ theo quyền được cấp.">Codex CLI</span> và <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Trong phiên chạy cục bộ, nơi chỉnh sửa tệp và chạy lệnh là máy của người dùng.">Claude Code</span> chạy cục bộ</strong>. Hai công cụ này còn có những cách chạy khác. Ở đây mình chỉ xét trường hợp gần với ví dụ của Vỹ.</p>
+<table>
+<thead>
+<tr>
+<th scope="col">Bước</th>
+<th scope="col">Với yêu cầu sửa lỗi đăng nhập</th>
+</tr>
+</thead>
+<tbody><tr>
+<th scope="row">1. Nhận yêu cầu</th>
+<td data-field="Với yêu cầu sửa lỗi đăng nhập">Ứng dụng gửi yêu cầu, ngữ cảnh cần thiết và thông tin về các công cụ có thể dùng tới mô hình.</td>
+</tr>
+<tr>
+<th scope="row">2. Chọn việc tiếp theo</th>
+<td data-field="Với yêu cầu sửa lỗi đăng nhập">Mô hình có thể yêu cầu đọc tệp xử lý đăng nhập.</td>
+</tr>
+<tr>
+<th scope="row">3. Gọi công cụ</th>
+<td data-field="Với yêu cầu sửa lỗi đăng nhập">Phần mềm trên laptop kiểm tra quyền rồi dùng công cụ đọc tệp trong thư mục dự án.</td>
+</tr>
+<tr>
+<th scope="row">4. Xử lý kết quả</th>
+<td data-field="Với yêu cầu sửa lỗi đăng nhập">Kết quả cần thiết được gửi lại cho mô hình để xác định chỗ cần sửa.</td>
+</tr>
+<tr>
+<th scope="row">5. Sửa và kiểm tra</th>
+<td data-field="Với yêu cầu sửa lỗi đăng nhập">Các bước trên lặp lại khi sửa tệp, chạy kiểm thử và xem kết quả.</td>
+</tr>
+</tbody></table>
+<p>Lớp phần mềm quản lý các bước này được gọi là <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Lớp phần mềm kết nối mô hình với ngữ cảnh và công cụ. Trong ví dụ chạy cục bộ, nó quản lý việc thực hiện các thao tác trên laptop.">harness</span>. Có thể hình dung mô hình đề nghị đọc một tệp, còn phần mềm trên máy quyết định yêu cầu đó có được thực hiện với quyền hiện tại hay không.</p>
+<p>OpenAI mô tả <a href="https://openai.com/index/speeding-up-agentic-workflows-with-websockets/">vòng lặp giữa Codex và API</a> và <a href="https://openai.com/index/inside-the-codex-sandbox/">cách giới hạn lệnh trên máy người dùng</a>. Anthropic giải thích sự khác nhau giữa giao diện nhập yêu cầu và môi trường chạy công cụ trong <a href="https://code.claude.com/docs/en/how-claude-code-works">How Claude Code works</a>.</p>
+<p><strong>Điểm mình rút ra cho Ultron</strong> là nhóm có thể tách nơi mô hình suy luận khỏi nơi công cụ đọc tệp hoặc chạy lệnh. Tệp nằm trên laptop cũng chưa bảo đảm mọi dữ liệu đều ở lại laptop. Nội dung được đưa vào yêu cầu hoặc kết quả công cụ có thể được gửi đi. Nhóm còn cần làm rõ phần dữ liệu nào được phép gửi.</p>
+<h3 id="part-iv-3"><span>3.</span> Áp dụng vào ứng dụng Ultron</h3>
+<p>Với hình thức 1 ở phần III, nhóm đã xét trường hợp các công cụ nằm trên máy chủ. Với hình thức 2, <a href="https://github.com/Ultron-HCMUS/project-docs/pull/6#issuecomment-8179861711">Vượng vẫn để mở nơi chạy công cụ</a>. Vì vậy mình gọi hai cách dưới đây là <strong>2A</strong> và <strong>2B</strong>.</p>
+<h4>2A — Ứng dụng gửi yêu cầu, công cụ chạy trên máy chủ</h4>
+<pre><code class="language-text">Vỹ gửi yêu cầu từ laptop
+          ↓
+<span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Trong 2A, yêu cầu và công cụ xử lý công việc đều tập trung tại máy chủ của Quân.">Ultron Instance</span> trên máy Quân
+├── Đọc bản code trên máy Quân
+└── Chạy kiểm thử tại đó
+          ↓
+Vỹ nhận kết quả trên laptop
+</code></pre>
+<p>Cách này phù hợp nếu cả nhóm muốn kiểm tra cùng một bản code đã đưa lên máy chủ. Quân có thể chuẩn bị môi trường kiểm thử một lần cho cả nhóm.</p>
+<p>Với yêu cầu ban đầu của mình, máy Quân chưa có những thay đổi mới nhất. Muốn dùng 2A, mình cần cung cấp đúng bản code, sau đó nhận và áp dụng phần sửa vào dự án trên laptop. Nếu hai môi trường khác nhau, mình còn cần chạy lại kiểm thử trên máy mình.</p>
+<h4>2B — <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Trong 2B, máy chủ yêu cầu thiết bị xử lý công việc. Công cụ có thể chạy ngay trong thư mục được chọn trên laptop.">Instance</span> điều phối, công cụ có thể chạy trên laptop của thành viên</h4>
+<pre><code class="language-text">Vỹ gửi yêu cầu từ ứng dụng
+          ↓
+<span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Hệ thống tiếp nhận và điều phối yêu cầu. Việc đọc tệp, sửa code và kiểm thử trong ví dụ này diễn ra trên laptop Vỹ.">Ultron Instance</span> trên máy Quân
+          ↓
+Laptop Vỹ nhận yêu cầu
+├── Kiểm tra quyền với thư mục đã chọn
+├── Sửa bản code đang mở
+└── Chạy kiểm thử trên laptop Vỹ
+          ↓
+Gửi kết quả được phép về Ultron
+</code></pre>
+<p>Trong trường hợp này, mình chọn thư mục dự án mà Ultron được phép thao tác. Khi Ultron cần sửa tệp, ứng dụng trên laptop kiểm tra quyền trước khi chạy công cụ. Nếu yêu cầu nằm ngoài phạm vi đã cho phép thì ứng dụng cần dừng hoặc hỏi lại.</p>
+<p>Sau khi hoàn thành, mình mở lại dự án và thấy thay đổi ngay trong bản đang làm. Kết quả kiểm thử cũng phản ánh đúng môi trường của mình.</p>
+<p>Việc Quân quản trị <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Quân phụ trách máy chủ. Vỹ vẫn kiểm soát việc cấp quyền trên laptop cá nhân.">Instance</span> không tự cấp cho Quân hoặc thành viên khác quyền yêu cầu laptop của mình đọc một thư mục bất kỳ.</p>
+<h3 id="part-iv-4"><span>4.</span> So sánh hai cách</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">Tiêu chí</th>
+<th scope="col">2A · Chạy trên máy chủ</th>
+<th scope="col">2B · Có thể chạy trên laptop</th>
+</tr>
+</thead>
+<tbody><tr>
+<th scope="row">Bản code được kiểm thử</th>
+<td data-field="2A · Chạy trên máy chủ">Bản máy chủ truy cập được.</td>
+<td data-field="2B · Có thể chạy trên laptop">Bản trong thư mục Vỹ cho phép trên laptop.</td>
+</tr>
+<tr>
+<th scope="row">Môi trường kiểm thử</th>
+<td data-field="2A · Chạy trên máy chủ">Nhóm có thể chuẩn bị một môi trường chung.</td>
+<td data-field="2B · Có thể chạy trên laptop">Có thể dùng môi trường hiện có của từng thành viên.</td>
+</tr>
+<tr>
+<th scope="row">Sau khi sửa</th>
+<td data-field="2A · Chạy trên máy chủ">Vỹ cần nhận và áp dụng thay đổi nếu hai bản tách biệt.</td>
+<td data-field="2B · Có thể chạy trên laptop">Vỹ kiểm tra thay đổi ngay tại thư mục đã chọn.</td>
+</tr>
+<tr>
+<th scope="row">Điều kiện</th>
+<td data-field="2A · Chạy trên máy chủ">Máy chủ có đủ tệp, công cụ và quyền.</td>
+<td data-field="2B · Có thể chạy trên laptop">Laptop cần kết nối được, có công cụ và cho phép thao tác.</td>
+</tr>
+<tr>
+<th scope="row">Điểm cần quản lý</th>
+<td data-field="2A · Chạy trên máy chủ">Quyền truy cập vào tài nguyên trên máy chủ.</td>
+<td data-field="2B · Có thể chạy trên laptop">Thêm việc nhận diện đúng thiết bị, giới hạn thư mục và quyền chạy lệnh.</td>
+</tr>
+</tbody></table>
+<h3 id="part-iv-5"><span>5.</span> Quan điểm của Vỹ</h3>
+<p>Mình muốn Ultron có thể thực hiện cả hai loại công việc. Nếu nhóm nhờ kiểm thử bản code chung trên máy chủ thì 2A phù hợp. Nếu mình nhờ sửa bản code chưa đẩy lên GitHub trên chính laptop của mình thì mình chọn <strong>2B</strong>.</p>
+<p>Cách mình kiểm tra 2B là tạo một thay đổi chỉ có trên laptop, yêu cầu Ultron xử lý rồi kiểm tra lại đúng tệp và kết quả chạy trên máy đó.</p>
+<p>Đề xuất này xác định điều người dùng cần làm được. Vị trí đặt <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Nhóm vẫn có thể chọn đặt phần quản lý các bước ở máy chủ, ở thiết bị hoặc phân chia giữa hai nơi. Yêu cầu chạy công cụ trên laptop chưa chốt lựa chọn đó.">harness</span> và cách truyền yêu cầu giữa hai máy vẫn cần nghiên cứu kỹ thuật.</p>
+<h2 id="part-v"><span>Phần V.</span> Khi <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Máy chủ Ultron đang tắt. Laptop cá nhân vẫn hoạt động và có thể còn Internet.">Instance</span> ngừng hoạt động</h2>
+<h3 id="part-v-1"><span>1.</span> Công cụ vẫn còn trên laptop</h3>
+<p>Hôm qua Ultron sửa code và chạy kiểm thử thành công trên laptop của mình theo cách 2B. Hôm nay Quân tắt máy đang chạy Ultron. Laptop mình vẫn có Internet, ứng dụng vẫn mở được và mình vẫn tự chạy kiểm thử được.</p>
+<p>Mình gửi yêu cầu mới “Sửa tiếp lỗi hôm qua giúp mình”.</p>
+<p><strong>Nếu công cụ đã có sẵn trên laptop, mình có còn cần máy của Quân không?</strong></p>
+<p>Để chạy kiểm thử, laptop chỉ cần có dự án và công cụ phù hợp. Để Ultron hiểu yêu cầu, tìm lại ngữ cảnh hôm qua và quyết định bước tiếp theo, ứng dụng còn cần một nơi xử lý những việc đó. Đây là điểm khác nhau giữa hai hướng vận hành dưới đây.</p>
+<h3 id="part-v-2"><span>2.</span> Hướng A — Ultron cần kết nối tới <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Trong hướng A, cả việc cá nhân lẫn việc chung đều cần hệ thống tiếp nhận yêu cầu mới.">Instance</span></h3>
+<p>Ứng dụng báo mất kết nối với hệ thống của nhóm. Mình vẫn mở được dự án trong trình soạn thảo và có thể tự sửa code. Muốn giao một yêu cầu mới cho Ultron, mình chờ máy của Quân hoạt động trở lại.</p>
+<table>
+<thead>
+<tr>
+<th scope="col">Thành phần</th>
+<th scope="col">Khi máy Quân tắt</th>
+</tr>
+</thead>
+<tbody><tr>
+<th scope="row">Mã nguồn trên laptop</th>
+<td data-field="Khi máy Quân tắt">Vẫn nằm trên máy mình.</td>
+</tr>
+<tr>
+<th scope="row">Công cụ kiểm thử</th>
+<td data-field="Khi máy Quân tắt">Mình vẫn có thể tự chạy nếu dự án không phụ thuộc dịch vụ đang tắt.</td>
+</tr>
+<tr>
+<th scope="row">Yêu cầu mới gửi Ultron</th>
+<td data-field="Khi máy Quân tắt">Ứng dụng báo chưa gửi được.</td>
+</tr>
+<tr>
+<th scope="row">Dữ liệu cá nhân và dữ liệu nhóm trên <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Nơi lưu những dữ liệu mà ứng dụng cần kết nối để truy cập trong ví dụ này.">Instance</span></th>
+<td data-field="Khi máy Quân tắt">Tạm thời không thể truy cập qua Ultron.</td>
+</tr>
+</tbody></table>
+<p>Ưu điểm là cả nhóm có một nơi duy trì trạng thái công việc. Đổi lại, nếu máy chủ ngừng hoạt động thì mọi người cùng bị gián đoạn, kể cả người chỉ muốn nhờ trợ lý làm việc riêng.</p>
+<h3 id="part-v-3"><span>3.</span> Hướng B — Cho phép trợ lý cá nhân tiếp tục hoạt động</h3>
+<p>Muốn tiếp tục sửa lỗi khi máy Quân tắt, ứng dụng trên laptop cần đủ khả năng tự xử lý yêu cầu. Chẳng hạn, ứng dụng có thể kết nối tới mô hình AI, quản lý các bước làm việc và sử dụng công cụ đã được cấp quyền.</p>
+<p>Ngay cả khi đáp ứng được các điều kiện đó, câu “Sửa tiếp lỗi hôm qua” vẫn phụ thuộc vào nơi lưu cuộc trò chuyện hôm qua. Nếu ngữ cảnh chỉ có ở <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Hệ thống có thể đang giữ lịch sử hội thoại mà ứng dụng trên laptop chưa có bản sao.">Instance</span>, có thể mình phải mô tả lại lỗi.</p>
+<p>Với <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Thông tin riêng gắn với từng người tại một Instance theo PR #8. Khả năng truy cập thông tin này khi mất kết nối vẫn cần được thiết kế riêng.">Personal Memory</span>, nhóm cần xác định phần nào có sẵn trên thiết bị. Với <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Thông tin chung có thể được nhiều thành viên thay đổi. Một bản lưu trên laptop chưa chắc phản ánh trạng thái mới nhất của nhóm.">Shared Memory</span>, vấn đề còn liên quan tới những người khác.</p>
+<h4>Ví dụ về lịch họp chung</h4>
+<p>Trước khi mất kết nối, lịch họp của nhóm là thứ Sáu. Trong lúc máy chủ ngừng hoạt động, mình muốn dời cuộc họp sang thứ Bảy. Phú lại muốn hủy cuộc họp đó. Nếu ứng dụng cho phép cả hai cùng sửa, khi máy chủ hoạt động trở lại sẽ có hai thay đổi trái nhau.</p>
+<table>
+<thead>
+<tr>
+<th scope="col">Cách xử lý bộ nhớ chung khi mất kết nối</th>
+<th scope="col">Trải nghiệm của thành viên</th>
+<th scope="col">Điều cần đánh đổi</th>
+</tr>
+</thead>
+<tbody><tr>
+<th scope="row">Tạm ngừng truy cập</th>
+<td data-field="Trải nghiệm của thành viên">Có thể tiếp tục việc riêng nếu đủ dữ liệu. Muốn xem hoặc sửa lịch nhóm thì chờ kết nối lại.</td>
+<td data-field="Điều cần đánh đổi">Đơn giản hơn nhưng không tra cứu được lịch chung.</td>
+</tr>
+<tr>
+<th scope="row">Chỉ cho đọc bản lưu gần nhất</th>
+<td data-field="Trải nghiệm của thành viên">Vẫn thấy lịch thứ Sáu kèm thời điểm cập nhật cuối.</td>
+<td data-field="Điều cần đánh đổi">Có thể đọc phải dữ liệu đã cũ nếu chỉ một thiết bị mất kết nối.</td>
+</tr>
+<tr>
+<th scope="row">Cho sửa rồi đồng bộ sau</th>
+<td data-field="Trải nghiệm của thành viên">Vỹ và Phú đều có thể ghi lại thay đổi trên thiết bị của mình.</td>
+<td data-field="Điều cần đánh đổi">Nhóm cần xử lý hai thay đổi trái nhau và thông báo lịch cuối cùng cho các thành viên.</td>
+</tr>
+</tbody></table>
+<p>Ba lựa chọn này chỉ cần xét sâu nếu nhóm muốn hỗ trợ làm việc độc lập khi mất kết nối.</p>
+<h3 id="part-v-4"><span>4.</span> Quan điểm của Vỹ</h3>
+<p>Mình chọn <strong>hướng A</strong>. Ultron là hệ thống do cá nhân hoặc tập thể tự vận hành. Mình chấp nhận điều kiện <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Hệ thống chung do gia đình hoặc nhóm tự duy trì trên máy tính hoặc máy chủ ảo.">Instance</span> phải hoạt động để nhận yêu cầu mới.</p>
+<p>Nếu chỉ dùng trong giờ làm việc, nhóm có thể chạy Ultron trên máy tính của một thành viên. Nếu cả nhà cần sử dụng ngay cả khi thầy tắt máy bàn, thầy có thể chuyển Ultron sang một máy luôn bật tại nhà hoặc thuê <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Máy chủ ảo để duy trì dịch vụ độc lập với chiếc máy cá nhân mà người quản trị dùng hằng ngày.">VPS</span>.</p>
+<p>Điều này vẫn phù hợp với lựa chọn 2B ở phần IV. <strong>Máy Quân điều phối yêu cầu. Laptop Vỹ thực hiện thao tác được phép.</strong> Khi máy Quân tắt, laptop vẫn có công cụ, nhưng Ultron chưa thể nhận việc mới.</p>
+<p>Việc một lệnh đang chạy dở sẽ được xử lý thế nào nếu mất kết nối giữa chừng là trường hợp khác. Phần này mới xét lúc người dùng gửi yêu cầu mới.</p>
+<h2 id="part-vi"><span>Phần VI.</span> Tổng kết</h2>
+<h3 id="part-vi-1"><span>1.</span> Quay lại gia đình bảy người</h3>
+<p>Nếu ghép các đề xuất của mình, ngày đầu tiên thầy chỉ cần thiết lập Ultron và bắt đầu dùng ở mục Cá nhân. Sáu tháng sau, thầy tạo nhóm Gia đình, đưa danh sách mua sắm vào nhóm rồi mời sáu người còn lại.</p>
+<p>Mẹ có thể mở danh sách trên điện thoại. Chị có thể mở cùng danh sách trên laptop. Khi mẹ đánh dấu đã mua sữa, chị nhìn thấy thay đổi đó. Thư nháp và tài liệu nghiên cứu của thầy vẫn ở mục Cá nhân.</p>
+<p>Nếu chị muốn Ultron sửa tệp chỉ có trên laptop, chị cần kết nối công cụ trên máy đó và cấp quyền cho thư mục cần dùng. Hệ thống chung vẫn phải hoạt động để tiếp nhận yêu cầu.</p>
+<h3 id="part-vi-2"><span>2.</span> Những lựa chọn mình đề xuất</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">Nội dung</th>
+<th scope="col">Đề xuất của Vỹ</th>
+<th scope="col">Lý do</th>
+</tr>
+</thead>
+<tbody><tr>
+<th scope="row">I · Lần đầu sử dụng</th>
+<td data-field="Đề xuất của Vỹ"><strong>C.</strong> Tự tạo <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Không gian riêng tự tạo cho mỗi người. Khi có nhu cầu cộng tác mới cần thêm nhóm chung.">Personal Workspace</span>.</td>
+<td data-field="Lý do">Dùng được ngay cả khi chưa có nhóm.</td>
+</tr>
+<tr>
+<th scope="row">I · Quản trị</th>
+<td data-field="Đề xuất của Vỹ"><strong>Hướng 2.</strong> Tách vai trò, cho phép kiêm nhiệm.</td>
+<td data-field="Lý do">Thầy có thể tự quản lý ở nhà. IT có thể cài hộ mà không tham gia nhóm.</td>
+</tr>
+<tr>
+<th scope="row">II · Chia sẻ</th>
+<td data-field="Đề xuất của Vỹ"><strong>Cách 2.</strong> Giữ mục Cá nhân riêng tư và chọn nội dung đưa sang nhóm.</td>
+<td data-field="Lý do">Mời người khác cùng làm một việc không nên mở toàn bộ lịch sử cá nhân.</td>
+</tr>
+<tr>
+<th scope="row">III · Truy cập</th>
+<td data-field="Đề xuất của Vỹ">Cho phép nhiều cách kết nối tới cùng một <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Một hệ thống có thể cho phép nhiều cách kết nối mà không nhân bản dữ liệu nhóm.">Instance</span>.</td>
+<td data-field="Lý do">Người chỉ cần hỏi đáp có thể dùng Web hoặc Telegram.</td>
+</tr>
+<tr>
+<th scope="row">IV · Chạy công cụ</th>
+<td data-field="Đề xuất của Vỹ">Hỗ trợ công cụ trên máy chủ và <strong>2B</strong> khi cần thao tác trực tiếp trên thiết bị.</td>
+<td data-field="Lý do">Bản code đang làm có thể chỉ tồn tại trên laptop cá nhân.</td>
+</tr>
+<tr>
+<th scope="row">V · Vận hành</th>
+<td data-field="Đề xuất của Vỹ"><strong>Hướng A.</strong> <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Ngay cả trong 2B, hệ thống chung vẫn cần nhận và điều phối yêu cầu trước khi laptop thực hiện.">Instance</span> cần hoạt động để nhận yêu cầu mới.</td>
+<td data-field="Lý do">Nhóm chủ động chọn nơi vận hành và chấp nhận phụ thuộc vào hệ thống chung.</td>
+</tr>
+</tbody></table>
+<h3 id="part-vi-3"><span>3.</span> Những điểm còn cần cả nhóm thống nhất</h3>
+<p><a href="https://github.com/Ultron-HCMUS/project-docs/pull/8">PR #8</a> đã thống nhất các giả định tạm để ba thành viên có thể tiếp tục nghiên cứu. Những lựa chọn trong bảng trên là đề xuất của mình. Có ba điểm ảnh hưởng trực tiếp đến cách nhóm mô tả sản phẩm và chuẩn bị bản thử đầu tiên.</p>
+<ul>
+<li><strong>Không gian cá nhân.</strong> Nếu chọn C, nhóm cần mở rộng định nghĩa <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Nếu chọn C, thuật ngữ này bao gồm cả nơi cá nhân làm việc riêng và nơi tập thể cộng tác.">Workspace</span> ở PR #8. Nếu giữ A, người dùng vẫn có thể làm việc riêng trước khi tham gia nhóm.</li>
+<li><strong>Phạm vi thử nghiệm.</strong> Một danh sách mua sắm dùng chung có thể kiểm chứng việc nhiều người cùng cập nhật dữ liệu. Để kiểm chứng khả năng thao tác trên thiết bị cá nhân, cần thử thêm trường hợp tệp chỉ có trên laptop của một thành viên.</li>
+<li><strong>Điều kiện vận hành.</strong> Nếu nhóm cần trợ lý tiếp tục nhận việc khi máy chủ ngừng hoạt động, cần xem lại hướng B ở phần V và cách xử lý bộ nhớ khi mất kết nối.</li>
+</ul>
+<p>Các vấn đề như chia sẻ cả một <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Cách gom nhiều nội dung để chia sẻ theo dự án. Nhóm chưa chốt phạm vi của tính năng này.">Project</span>, nơi đặt <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Phần mềm tổ chức các bước xử lý của trợ lý. Đặt nó ở đâu là vấn đề kiến trúc cần nghiên cứu sau.">harness</span> và xử lý tác vụ đang chạy dở có thể tiếp tục nghiên cứu sau khi nhóm thống nhất nhu cầu.</p>
+<h3 id="part-vi-4"><span>4.</span> Từ thiết lập hệ thống sang tài khoản</h3>
+<p>Trong ví dụ gia đình, thầy là người cài hệ thống và gửi lời mời. Bây giờ mình đổi vai. Thầy nhận lời mời tham gia nhóm nghiên cứu của một trường khác. Trường đó đã tự cài một <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Hệ thống của trường vận hành độc lập với hệ thống ở nhà. Dùng lại thông tin đăng nhập không tự đồng bộ bộ nhớ giữa hai nơi.">Instance</span> riêng.</p>
+<p><strong>Thầy dùng lại tài khoản ở nhà hay cần tạo tài khoản mới ở trường?</strong></p>
+<p>Đây là <a href="https://github.com/Ultron-HCMUS/project-docs/blob/main/docs/meetings/issue-5/shared-assumptions/README.md#account">mục 2.1 còn mở ở PR #8</a>. Phần tiếp theo sẽ so sánh các cách đăng nhập khi nhận lời mời, sau đó đi qua việc chọn nhóm, đổi thiết bị và rời nhóm.</p>
+<p>Khi đối chiếu với các phần khác trên PR #6, mình sẽ dùng tình huống A đã sử dụng Ultron ở nhà và được B mời vào nhóm đồ án.</p>
+<ul>
+<li>Với <a href="02-interaction-report.md">Quân</a> và <a href="03-core-workflows.md">Phú</a>, xác định nhóm mà A đang nói tới khi nhắn riêng cho Ultron.</li>
+<li>Với <a href="https://github.com/Ultron-HCMUS/project-docs/blob/docs/issue-9-hermes-research/docs/meetings/issue-5/hermes-research/05-identity.md">Phúc</a>, đối chiếu cách <span class="term" role="button" tabindex="0" aria-expanded="false" data-note="Trợ lý nhóm đang khảo sát để đối chiếu khả năng nhận diện thành viên.">Hermes</span> nhận diện người gửi.</li>
+<li>Với <a href="https://github.com/Ultron-HCMUS/project-docs/blob/docs/issue-9-hermes-research/docs/meetings/issue-5/hermes-research/04-memory.md">Phát</a>, đối chiếu dữ liệu mà A có thể truy cập khi chuyển thiết bị.</li>
+</ul>
+</article>
+</main>
+<div id="hint" role="tooltip" hidden><strong></strong><span></span></div>
+<template id="meeting-controls">
+ <div class="meeting-tools">
+  <div class="counts"><strong>Ghi chú cuộc họp</strong><span id="noted"></span></div>
+  <div class="parts" role="group" aria-label="Đi tới ghi chú từng phần"></div>
+  <label>Ngày họp <input type="date" id="meeting-date" required></label>
+  <button type="button" class="export">
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+   Xuất ghi chú (.md)
+  </button>
+ </div>
+</template>
+<template id="meeting-section">
+ <details class="meeting-note">
+  <summary><strong></strong><span></span></summary>
+  <div class="proposal"></div>
+  <div class="choices" role="group" aria-label="Kết quả thảo luận"></div>
+  <label>Kết luận của nhóm
+   <textarea name="result" rows="2" placeholder="Nhóm chọn gì? Nếu khác với đề xuất, ghi rõ điểm thay đổi và lý do."></textarea>
+  </label>
+  <label>Điểm chưa chốt
+   <textarea name="pending" rows="2" placeholder="Điểm nào chưa thống nhất? Cần làm rõ thêm điều gì?"></textarea>
+  </label>
+  <label>Ý phát sinh
+   <textarea name="ideas" rows="2" placeholder="Câu hỏi mới, trường hợp chưa xét hoặc góp ý cho tài liệu."></textarea>
+  </label>
+  <label>Việc tiếp theo (nếu có)
+   <textarea name="next" rows="2" placeholder="Việc cần làm, người nhận, mốc cập nhật và nơi theo dõi."></textarea>
+  </label>
+  <small role="status"></small>
+ </details>
+</template>
+<script>
+const sidebar=document.querySelector('aside'), list=document.querySelector('.scroller');
+const menu=document.getElementById('toggle'), overlay=document.querySelector('.shade');
+const mobile=matchMedia('(max-width:940px)');
+const items=[...document.querySelectorAll('nav a')], titles=items.map(a=>document.querySelector(a.hash));
+let selected=-1;
+function showCurrent(){
+ const link=items[selected];
+ if(!link||!list.clientHeight)return;
+ const target=link.getBoundingClientRect(),box=list.getBoundingClientRect();
+ if (target.bottom>box.bottom-6) list.scrollTop+=target.bottom-box.bottom+18;
+ if (target.top<box.top+5) list.scrollTop-=box.top-target.top+15;
+ if(selected===0) list.scrollTop=0;
+}
+function update(){
+ const range=document.documentElement.scrollHeight-innerHeight;
+ const progress=Math.max(0,Math.min(1,scrollY/Math.max(1,range)));
+ document.getElementById('percent').textContent=Math.round(progress*100)+'%';
+ document.getElementById('fill').style.transform='scaleX('+progress+')';
+ const edge=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--offset'))+10;
+ let index=0;
+ for (let i=0;i<titles.length;i++) if(titles[i].getBoundingClientRect().top<=edge)index=i;
+ if(scrollY>=range-2){
+  const target=items.findIndex(l=>l.hash===location.hash);
+  index=target>=0&&titles[target].getBoundingClientRect().top>edge&&titles[target].getBoundingClientRect().top<innerHeight/2 ?target:titles.length-1;
+ }
+ if(index===selected)return;
+ selected=index;
+ const active=items[index], parent=active.dataset.parent||active.hash;
+ for(const a of items){
+  if(a===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');
+  a.classList.toggle('parent',a!==active&&a.hash===parent);
+  if(a.dataset.parent)a.hidden=a.dataset.parent!==parent;
+ }
+ document.getElementById('current').textContent=(active.dataset.parent?parent.slice(6).toUpperCase()+' · ':'')+active.textContent.trim();
+ showCurrent();
+}
+function openMenu(on){
+ sidebar.classList.toggle('shown',on);
+ overlay.classList.toggle('shown',on);
+ menu.setAttribute('aria-expanded',String(on));
+ if(on)showCurrent();
+}
+menu.addEventListener('click',()=>openMenu(menu.getAttribute('aria-expanded')!=='true'));
+sidebar.addEventListener('click',e=>{if(e.target.closest('a'))openMenu(false)});
+overlay.addEventListener('click',()=>openMenu(false));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sidebar.classList.contains('shown')){openMenu(false);menu.focus()}});
+mobile.addEventListener('change',()=>openMenu(false));
+let frame=0;
+function schedule(){
+ if(!frame)frame=requestAnimationFrame(()=>{frame=0;update()});
+}
+addEventListener('scroll',schedule,{passive:true});
+addEventListener('resize',()=>{selected=-1;schedule()});
+addEventListener('pageshow',schedule);
+addEventListener('hashchange',schedule);
+document.addEventListener('toggle',schedule,true);
+let restore=[];
+addEventListener('beforeprint',()=>{restore=[...document.querySelectorAll('details:not(.meeting-note):not([open])')];restore.forEach(el=>el.open=true)});
+addEventListener('afterprint',()=>{restore.forEach(el=>el.open=false);restore=[];schedule()});
+update();
+
+
+// One floating explanation, outside the article so the diagrams keep their spacing.
+(()=>{
+ const box=document.getElementById('hint');
+ // On narrow screens the table header becomes a label on each cell.
+ const headers=[...document.querySelectorAll('thead .term')];
+ for(const head of headers){
+  const th=head.closest('th');
+  for(const row of th.closest('table').tBodies[0].rows){
+   const td=row.cells[th.cellIndex];
+   const label=head.cloneNode(false);
+   label.classList.add('column-label');
+   label.dataset.label=td.dataset.field;
+   label.setAttribute('aria-label',td.dataset.field);
+   td.prepend(label);
+  }
+ }
+ const stacked=matchMedia('(max-width:720px)');
+ function updateHeaders(){for(const head of headers) head.tabIndex=stacked.matches?-1:0}
+ stacked.addEventListener('change',updateHeaders);
+ updateHeaders();
+ const terms=document.querySelectorAll('article .term');
+ let active=null, pinned=false, timer;
+ function dismiss(){
+  clearTimeout(timer);
+  if(active){
+   active.classList.remove('active');
+   active.removeAttribute('aria-describedby');
+   active.setAttribute('aria-expanded','false');
+  }
+  active=null; pinned=false; box.hidden=true;
+ }
+ function leave(){
+  clearTimeout(timer);
+  if(!pinned)timer=setTimeout(dismiss,175);
+ }
+ function show(term,lock=false,clientY=null){
+  clearTimeout(timer);
+  if(term===active){pinned=lock||pinned;return}
+  dismiss();
+  active=term;pinned=lock;
+  const rects=[...term.getClientRects()];
+  const rect=rects.find(r=>r.top<=clientY && clientY<=r.bottom)||rects[0];
+  box.firstElementChild.textContent=term.dataset.label||term.textContent;
+  box.lastElementChild.textContent=term.dataset.note;
+  box.hidden=false;
+  const gap=10, minTop=mobile.matches?59:10;
+  const width=box.offsetWidth, height=box.offsetHeight;
+  const above=rect.top-height-gap, below=rect.bottom+gap;
+  const maxTop=innerHeight-height-gap;
+  const beside=term.closest('pre')&&document.documentElement.clientWidth-rect.right>width+38;
+  const y=beside?Math.min(maxTop,rect.top+rect.height/2-height/2):above>=minTop?above:Math.min(below,maxTop);
+  const x=beside?rect.right+gap:Math.min(document.documentElement.clientWidth-width-12,rect.left+(rect.width-width)/2);
+  box.style.left=Math.max(12,x)+'px';
+  box.style.top=Math.max(minTop,y)+'px';
+  term.classList.add('active');
+  term.setAttribute('aria-expanded','true');
+  term.setAttribute('aria-describedby','hint');
+ }
+ for(const term of terms){
+  term.addEventListener('pointerenter',e=>{
+   if(e.pointerType==='mouse'&&(!pinned||active===term))show(term,false,e.clientY);
+  });
+  term.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&active===term)leave()});
+  term.addEventListener('focus',()=>{if(term.matches(':focus-visible'))requestAnimationFrame(()=>{if(document.activeElement===term&&!active)show(term)})});
+  term.addEventListener('blur',()=>{if(active===term)dismiss()});
+  term.addEventListener('click',e=>{
+   if(active===term&&pinned)dismiss();else show(term,true,e.clientY);
+  });
+  term.addEventListener('keydown',e=>{
+   if(e.key==='Enter'||e.key===' '){
+    e.preventDefault();
+    if(pinned&&term===active)dismiss();else show(term,true);
+   }
+  });
+ }
+ box.addEventListener('pointerenter',()=>clearTimeout(timer));
+ box.addEventListener('pointerleave',leave);
+ document.addEventListener('pointerdown',e=>{if(!box.contains(e.target)&&!e.target.closest('.term'))dismiss()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')dismiss()});
+ document.addEventListener('scroll',e=>{if(active&&e.target!==box)dismiss()},true);
+ document.addEventListener('toggle',dismiss,true);
+ addEventListener('resize',dismiss);
+ addEventListener('beforeprint',dismiss);
+})();
+
+
+// Ghi chú ở lại trong trình duyệt. Chỉ xuất tệp khi người dùng bấm nút.
+(()=>{
+ const key='ultron:issue-5:01:notes:v1:'+location.pathname;
+ const headings=[...document.querySelectorAll('article > h2')];
+ const proposals=[...document.querySelectorAll('#part-vi-2 + table tbody tr')];
+ const controls=document.getElementById('meeting-controls').content.firstElementChild.cloneNode(true);
+ sidebar.append(controls);
+ const date=controls.querySelector('input');
+ const count=controls.querySelector('#noted');
+ const download=controls.querySelector('.export');
+ const end=document.createElement('div');
+ end.className='meeting-end';
+ const info=document.createElement('small');
+ info.setAttribute('role','status');
+ end.append(info,download.cloneNode(true));
+ const choices={agree:'Đồng ý với đề xuất',different:'Chọn hướng khác',partial:'Chốt một phần',open:'Chưa chốt'};
+ const fields={result:'Kết luận của nhóm',ideas:'Ý phát sinh'};
+ const now=new Date();
+ const today=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10);
+ let cached={},storageOK=true;
+ try{
+  cached=JSON.parse(localStorage.getItem(key)||'{}')||{};
+  localStorage.setItem(key+':test','1');
+  localStorage.removeItem(key+':test');
+ }catch{storageOK=false}
+ date.value=cached.date||today;
+ if(!date.value)date.value=today;
+ const parts=headings.map((heading,i)=>{
+  const numeral=heading.id.slice(5).toUpperCase();
+  const title=heading.textContent.trim();
+  const last=i===headings.length-1;
+  const suggestions=proposals.filter(row=>row.cells[0].textContent.split(' · ')[0]===numeral)
+   .map(row=>row.cells[1].textContent.trim());
+  const box=document.getElementById('meeting-section').content.firstElementChild.cloneNode(true);
+  box.id='note-'+heading.id;
+  box.querySelector('strong').textContent='Ghi kết quả · Phần '+numeral;
+  const badge=box.querySelector('summary span');
+  const hint=box.querySelector('.proposal');
+  if(last){
+   hint.textContent='Ghi kết luận chung sau khi đối chiếu năm phần trên. Các kết quả từng phần vẫn được giữ riêng.';
+  }else{
+   const intro=document.createElement('strong');
+   intro.textContent='Đề xuất của Vỹ';
+   hint.append(intro);
+   for(const text of suggestions){
+    const line=document.createElement('div');
+    line.textContent=text;
+    hint.append(line);
+   }
+  }
+  const jump=document.createElement('button');
+  jump.textContent=numeral;
+  jump.type='button';
+  jump.addEventListener('click',()=>{
+   openMenu(false);
+   box.open=true;
+   box.querySelector('summary').focus({preventScroll:true});
+   box.scrollIntoView({block:'start'});
+  });
+  controls.querySelector('.parts').append(jump);
+  const stored=cached.parts?.[heading.id]||{};
+  const labels=last?{confirmed:'Đã thống nhất',partial:choices.partial,open:choices.open}:choices;
+  const note={status:Object.hasOwn(labels,stored.status)?stored.status:''};
+  const buttons=[];
+  for(const [value,label] of Object.entries(labels)){
+   const button=document.createElement('button');
+   button.type='button';
+   button.textContent=label;
+   button.value=value;
+   button.addEventListener('click',()=>{
+    note.status=note.status===value?'':value;
+    save();
+   });
+   buttons.push(button);
+   box.querySelector('.choices').append(button);
+  }
+  for(const area of box.querySelectorAll('textarea')){
+   area.value=typeof stored[area.name]==='string'?stored[area.name]:'';
+   if(last&&area.name==='result')area.placeholder='Cả nhóm thống nhất điều gì sau khi xem lại các phần trên?';
+   note[area.name]=area.value;
+   area.addEventListener('input',()=>{note[area.name]=area.value;save()});
+  }
+  box.addEventListener('toggle',()=>{
+   if(box.open&&box.getBoundingClientRect().top>innerHeight*.45)box.scrollIntoView({block:'start'});
+  });
+  if(last)document.querySelector('article').append(box,end);
+  else headings[i+1].before(box);
+  const filled=()=>Object.values(note).some(value=>value.trim());
+  const status=()=>labels[note.status]||(filled()?'Có ghi chú, chưa chọn kết quả':'Chưa ghi nhận');
+  function refresh(){
+   for(const b of buttons)b.setAttribute('aria-pressed',String(b.value===note.status));
+   badge.textContent=status();
+   badge.classList.toggle('recorded',filled());
+   jump.classList.toggle('saved',filled());
+   jump.title='Ghi chú · '+title+' — '+status();
+   jump.setAttribute('aria-label',jump.title);
+   const msg=box.querySelector('small');
+   msg.classList.toggle('save-problem',!storageOK);
+   msg.textContent=!storageOK?'Không thể tự lưu. Hãy xuất ghi chú trước khi tải lại hoặc đóng trang.':
+    filled()?'Đã lưu trên trình duyệt này. Bấm lại lựa chọn để bỏ chọn.':'Tự lưu trên trình duyệt này. Chỉ cần điền những mục có nội dung.';
+  }
+  return {id:heading.id,title,numeral,suggestions,note,filled,status,refresh};
+ });
+ function refresh(){
+  parts.forEach(p=>p.refresh());
+  const total=parts.filter(p=>p.filled()).length;
+  count.textContent=total+'/'+parts.length+' phần';
+  info.textContent=storageOK?'Đã ghi '+total+'/'+parts.length+' phần. Tệp xuất gồm cả các phần chưa ghi nhận.':'Chưa lưu được trên trình duyệt. Hãy xuất tệp trước khi đóng trang.';
+  info.classList.toggle('save-problem',!storageOK);
+  schedule();
+ }
+ function save(){
+  const data={date:date.value,parts:Object.fromEntries(parts.map(p=>[p.id,p.note]))};
+  try{localStorage.setItem(key,JSON.stringify(data));storageOK=true}catch{storageOK=false}
+  refresh();
+ }
+ date.addEventListener('change',save);
+ refresh();
+
+ function exportNotes(){
+  if(!date.value){
+   if(mobile.matches)openMenu(true);
+   date.focus();
+   date.reportValidity();
+   return;
+  }
+  const day=date.value.split('-').reverse().join('/');
+  const lines=['# Nghiệm thu sau họp · '+document.title,'',
+   'Ngày họp '+day+' · [Issue #5](https://github.com/Ultron-HCMUS/project-docs/issues/5) · [PR #6](https://github.com/Ultron-HCMUS/project-docs/pull/6)','',
+   '## Kết quả từng phần','','| Phần | Kết quả | Còn để ngỏ |','| --- | --- | --- |'];
+  for(const p of parts){
+   const open=p.note.pending.trim()||['partial','open'].includes(p.note.status);
+   lines.push('| '+p.title+' | '+p.status()+' | '+(open?'Có':'—')+' |');
+  }
+  // Giữ từng dòng ghi nhanh, kể cả khi người ghi dán mã HTML hoặc tiêu đề.
+  const quote=value=>value.trim().split('\n').map(line=>'> '+line.replace(/&/g,'&amp;').replace(/</g,'&lt;')).join('  \n');
+  for(const p of parts.filter(p=>p.filled())){
+   const n=p.note;
+   lines.push('','## '+p.title,'','**'+p.status()+'**','');
+   if(p.suggestions.length){
+    lines.push(n.status==='agree'?'Nhóm thống nhất các nội dung sau.':'Đề xuất ban đầu của Vỹ để đối chiếu','');
+    for(const text of p.suggestions)lines.push('- '+text);
+    lines.push('');
+   }
+   for(const [key,label] of Object.entries(fields)){
+    if(n[key].trim())lines.push('**'+label+'**','',quote(n[key]),'');
+    else if(key==='result'&&['different','partial','confirmed'].includes(n.status))lines.push('Chưa ghi nội dung kết luận.','');
+
+   }
+  }
+  const tasks=parts.filter(p=>p.note.next.trim()||p.note.pending.trim()||['open','partial'].includes(p.note.status));
+  if(tasks.length){
+   lines.push('','## Theo dõi sau họp','');
+   for(const p of tasks){
+    lines.push('### '+p.title,'');
+    if(p.note.pending.trim())lines.push('**Còn mở**','',quote(p.note.pending),'');
+    else if(['open','partial'].includes(p.note.status))lines.push('Chưa ghi cụ thể điểm còn mở.','');
+    if(p.note.next.trim())lines.push('**Bước tiếp theo**','',quote(p.note.next),'');
+    else lines.push('Chưa ghi bước tiếp theo hoặc người nhận.','');
+   }
+  }
+  const md=lines.join('\n').replace(/\n{3,}/g,'\n\n').trimEnd()+'\n';
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([md],{type:'text/markdown;charset=utf-8'}));
+  link.download='ultron-01-nghiem-thu-'+date.value+'.md';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+ }
+ download.addEventListener('click',exportNotes);
+ end.querySelector('button').addEventListener('click',exportNotes);
+})();
+</script>
+</body>
+</html>
